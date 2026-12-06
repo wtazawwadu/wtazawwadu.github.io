@@ -883,6 +883,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}.ghost
 .pjact{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
 .pjcard h4{margin:12px 0 4px;color:var(--p,#126e6a)}.pjcard p,.pjcard li{font-size:14px;line-height:1.7;margin:3px 0}.pjcard ul{margin:2px 0;padding-right:20px}
 #pjprint{display:none}
+.pjw:active,.pjw.on{background:#0c5454!important;color:#fff!important;border-color:#0c5454!important}
 .pcf{margin:8px 0}.pjfoot{margin-top:18px;border-top:1px solid #9dbdb8;padding-top:6px;font-size:12px}.pjfoot p,.pjfoot li{font-size:12px}
 .pcard{background:#fcfaf4;color:#1f2a2a;font-family:Cairo,Tahoma,sans-serif;padding:18px 22px}.pcard .pcl{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #d2a53c;padding-bottom:10px}.pcard h1{color:#0c5454;font-size:34px;text-align:center;margin:18px 0}.pcard h3{color:#0c246c;font-size:20px;margin:18px 0 6px}.pcard p,.pcard li{font-size:16px;line-height:1.9;margin:2px 0}.pcard ol{padding-right:26px;margin:0}.pcard table{width:100%;border-collapse:collapse}.pcard th{background:#0c5454;color:#fff;padding:7px;border:1px solid #9dbdb8}.pcard td{background:#e3efed;padding:9px;border:1px solid #9dbdb8;font-size:16px;vertical-align:top}
 @media print{body.pjp>*:not(#pjprint){display:none!important}body.pjp #pjprint{display:block!important;direction:rtl;padding:14px;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:14px;line-height:1.7}body.pjp #pjprint h2{color:#126e6a}body.pjp #pjprint h4{color:#126e6a;margin:12px 0 4px}}
@@ -3236,10 +3237,10 @@ function pcPrintHtml(o){const T=x=>String(x||'').trim();const logos=`<div class=
 function pjModal(){const P=S.pj,it=pjItem();if(!it){S.modal=null;return}let body='';
  if(P.l==='proj'){const o=P.pc||(P.pc=pcLoad());
   body=`<p class="sm mut" style="margin-top:0">املأ ما تريد، وما تتركه فارغًا لا يظهر في البطاقة.</p>`+PCF.map(f=>`<div class="pcf"><label class="sm"><b>${f[1]}</b></label><div class="row" style="gap:6px;align-items:flex-start">${f[2]===1?`<input class="in grow" id="pc_${f[0]}" value="${esc(o[f[0]]||'')}">`:`<textarea class="in grow" id="pc_${f[0]}" rows="${f[2]+1}">${esc(o[f[0]]||'')}</textarea>`}<button class="btn l s" data-act="pcclear" data-v="${f[0]}" aria-label="مسح">✕</button></div></div>`).join('')+`<button class="btn g w" style="margin-top:10px" data-act="pcprint">🖨️ إخراج البطاقة</button>`}
- else{body=`<div class="sm"><b>١) اختر تطبيق الذكاء الاصطناعي (ينسخ الأمر ويفتحه):</b></div><div class="row" style="gap:6px;margin:6px 0">${AIAPPS.map(a=>`<button class="btn g s grow" data-act="pjai" data-v="${a[0]}">${a[0]}</button>`).join('')}</div>
+ else{body=`<div class="sm"><b>١) اختر تطبيق الذكاء الاصطناعي (ينسخ الأمر ويفتحه):</b></div><div class="row" style="gap:6px;margin:6px 0">${AIAPPS.map(a=>`<button class="btn o s grow pjw${P.ai===a[0]?' on':''}" data-act="pjai" data-v="${a[0]}">${a[0]}</button>`).join('')}</div>
  <div class="sm" style="margin-top:12px"><b>٢) الصق رد الذكاء الاصطناعي هنا:</b></div>
  <textarea class="in" id="pjtxt" rows="6" placeholder="الصق النتيجة النهائية">${esc(P.txt||'')}</textarea>
- <div class="row" style="margin-top:8px;gap:8px"><button class="btn g grow" data-act="pjapply">✔️ اعتماد</button><button class="btn o grow" data-act="pjdl">⬇️ تنزيل / طباعة</button></div>
+ <div class="row" style="margin-top:8px;gap:8px"><button class="btn o grow pjw" data-act="pjapply">✔️ اعتماد</button><button class="btn o grow pjw" data-act="pjdl">⬇️ تنزيل / طباعة</button></div>
  ${it.card&&!P.redo?`<div class="pjact" style="margin-top:10px"><button class="btn g s" data-act="pjshow">👁️ عرض المعتمد</button><button class="btn o s" data-act="pjprint">⬇️ طباعة المعتمد</button></div><div class="pjcard">${P.show?pjMd(it.card):''}</div>`:''}`}
  S.modal=`<div class="modal" data-act="closemodal"><div class="sheet" data-stop="1"><div class="mhd"><h3>${P.l==='proj'?'📋':'🤖'} ${PJK[P.l].nm}: ${esc(it.title)}</h3><button class="topsave" data-act="closemodal" style="background:#8a97a1">✕</button></div>${body}</div></div>`}
 function pjPrintDiv(html){let d=document.getElementById('pjprint');if(d)d.remove();d=document.createElement('div');d.id='pjprint';d.innerHTML=html;document.body.appendChild(d);document.body.classList.add('pjp');const old=document.title;setTimeout(()=>{try{window.print()}catch(x){}setTimeout(()=>{document.body.classList.remove('pjp');d.remove();document.title=old},500)},150)}
@@ -3250,7 +3251,7 @@ async function pjAct(a,D){const P=S.pj;
  if(!P)return;
  if(a==='pcclear'){const el=document.getElementById('pc_'+D.v);if(el){el.value='';el.focus();pcRead()}return}
  if(a==='pcprint'){const o=pcRead();if(!String(o.title||'').trim()){toast('اكتب العنوان أولًا');return}document.title=String(o.title).replace(/[\\/:*?"<>|]+/g,' ');pjPrintDiv(pcPrintHtml(o));return}
- if(a==='pjai'){const t=pjPrompt();const ap=AIAPPS.find(x=>x[0]===D.v);try{navigator.clipboard.writeText(t).then(()=>toast('نُسخ الأمر، الصقه في '+D.v),()=>toast('تعذّر النسخ'))}catch(x){toast('تعذّر النسخ')}if(ap)window.open(ap[1],'_blank');return}
+ if(a==='pjai'){P.ai=D.v;document.querySelectorAll('.pjw[data-act=pjai]').forEach(b=>b.classList.toggle('on',b.dataset.v===D.v));const t=pjPrompt();const ap=AIAPPS.find(x=>x[0]===D.v);try{navigator.clipboard.writeText(t).then(()=>toast('نُسخ الأمر، الصقه في '+D.v),()=>toast('تعذّر النسخ'))}catch(x){toast('تعذّر النسخ')}if(ap)window.open(ap[1],'_blank');return}
  if(a==='pjshow'){P.show=!P.show;pjModal();rerender();return}
  if(a==='pjnew'){P.redo=true;pjModal();rerender();return}
  if(a==='pjcopy'){const t=pjPrompt();try{await navigator.clipboard.writeText(t);toast('نُسخ الأمر، الصقه في تطبيق الذكاء الاصطناعي')}catch(x){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('نُسخ الأمر')}catch(y){toast('تعذّر النسخ')}ta.remove()}return}
