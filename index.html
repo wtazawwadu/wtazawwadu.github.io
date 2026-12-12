@@ -963,6 +963,8 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}.ghost
 .jdst{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.jdst button{all:unset;cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 4px;text-align:center}.jdst b{display:block;font-size:20px;color:var(--navy);line-height:1.2}.jdst b small{font-size:11px;color:var(--mut);font-weight:600}.jdst span{display:block;font-size:12px;color:var(--mut);margin-top:3px}
 .jddn{all:unset;cursor:pointer}
 .jdt tr.cur td.jdwc{box-shadow:inset -4px 0 0 var(--green);background:#e2f2ec}
+.jdax{margin-top:8px}.jdax summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:13.5px;list-style:none;padding:4px 0}.jdax summary::-webkit-details-marker{display:none}.jdax summary::before{content:'▾ ';color:var(--mut)}.jdax:not([open]) summary::before{content:'◂ '}
+.jddw{display:block;color:var(--green);font-weight:700;font-size:12.5px;margin-top:2px}
 #jprint{display:none}
 @media print{body.jpr>*:not(#jprint){display:none!important}body.jpr #jprint{display:block!important;direction:rtl;-webkit-print-color-adjust:exact;print-color-adjust:exact;page:jdpg;font-size:12px;color:#1d2b36}@page jdpg{size:A4;margin:10mm}}
 #jprint .jph{display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid #184777;padding-bottom:6px;margin-bottom:10px}
@@ -1735,10 +1737,10 @@ function vHome(){const g=myGroup();if(!g)return vLogin();
  const open=S.domOpen;
  return `<div class="nx fm app">${nxTop(g)}<main class="pad">${banner()}
  ${jdWeekCard(g)}
- <section class="domc"><div class="dh2"><div><small>الميدان الحالي</small><h2><button class="jddn" data-act="go" data-to="domain" data-st="${g.stage}" data-n="${g.domain}">${esc(domName(g.stage,g.domain))}</button></h2></div><button class="pill" data-act="domopen">${open?'إغلاق':'تغيير'}</button></div>
+ <section class="domc"><div class="dh2"><div><small>الميدان الحالي</small><h2><button class="jddn" data-act="go" data-to="domain" data-st="${g.stage}" data-n="${g.domain}">${esc(domName(g.stage,g.domain))}</button></h2>${jdDomWkTxt(g)}</div><button class="pill" data-act="domopen">${open?'إغلاق':'تغيير'}</button></div>
   ${open?`<div class="dsel">${ysSel(g.stage,ysOf(g),'setys')}${domSel(g.stage,g.domain,'setdom')}</div>`:''}
   <div class="cov-h"><span>تغطية المحاور</span><b>${nc?an(nc)+' من '+an(axes.length):'لم يُغطَّ محور بعد'}</b></div>${track}
-  <ol class="axl">${axes.map(a=>`<li class="${cov.has(a)?'on':''}">${esc(a)}</li>`).join('')}</ol>
+  <details class="jdax"><summary>المحاور (${an(axes.length)})</summary><ol class="axl">${axes.map(a=>`<li class="${cov.has(a)?'on':''}">${esc(a)}</li>`).join('')}</ol></details>
   <div class="lnks"><button class="lnk" data-act="go" data-to="domain" data-st="${g.stage}" data-n="${g.domain}">بطاقة الميدان ${ic('chev',16)}</button><button class="lnk" data-act="opendomrep">تقرير الميدان ${ic('chev',16)}</button></div></section>
  <button class="jdhome" data-act="go" data-to="jadwal"><span class="qi">${ic('cal',22)}</span><span class="grow"><b>الجدول</b><small>جدول الفصل، وأسابيع الميدان، ولقاءات مَعين القيم</small></span>${ic('chev',16)}</button>
  ${jdStatTiles(g,rs)}
@@ -3751,6 +3753,7 @@ function jdWeekCard(g){const link=`<button class="btn l w s" style="margin-top:1
  const mnNext=[];(R.mn||[]).forEach((m,j)=>{const rr=jdMeetRows(g,m).find(z=>z.d>=t);if(rr)mnNext.push(`<div class="jdwm"><b>📖 لقاء معين القيم: ${esc(JD_DAYS[+m.day||0])} ${esc(jdH(rr.d))}</b><span>${rr.t?esc(JD_TR[rr.t]+': '+((rr.v[0][1]||[]).map(x=>an(x)).join('، ')||'مراجعة')):'مراجعة وتثبيت'}</span></div>`)});
  const body=r.a?`<button class="jdwd" data-act="go" data-to="domain" data-st="${g.stage}" data-n="${r.a.n}" style="--c:${ci[r.a.n]}"><b>${esc(domName(g.stage,r.a.n))} ‹</b><small>أسبوعه ${an(r.a.wi+1)} من ٣ · اضغط لبطاقة الميدان</small></button>${[...r.it.m,...r.it.w,...r.it.p].map(bt).join('')}`:`<p class="sm mut">أسبوع حر (مراجعة أو رحلة).</p>`;
  return box(`${esc(note&&!r.off&&i===0&&tw<rows[0].w?'أول أسبوع':(note&&rows[i].off?'الأسبوع القادم':'هذا الأسبوع'))}: ${esc(JD_ORD[r.wn]||an(r.wn))}<small class="jdwdt">${esc(jdRange(r.w))} · ${esc(jdRangeG(r.w))}م</small>`,`${note?`<div class="jdwn">${note}</div>`:''}${body}${mnNext.join('')}`)}
+function jdDomWkTxt(g){try{if(!jdCfg(g).start)return'';const tw=jdWk(jdToday());const r=jdSemRows(g).rows.find(x=>x.w===tw);if(r&&r.a&&r.a.n===+g.domain)return `<small class="jddw">الأسبوع ${an(r.a.wi+1)} من ٣ في هذا الميدان</small>`;return ''}catch(e){return''}}
 function jdStats(g,rs){const c=jdCfg(g);const out={wk:null,dm:null,mt:null,mn:null};const t=jdToday();const tw=jdWk(t);
  const doms=jdDoms(g);let planned=0;doms.forEach(n=>{const e=jdEff(g,n);if(e)planned+=(e.meet||[]).length});
  const held=collect(rs.filter(r=>r.kind==='day'&&!r.noSession||r.kind==='trip')).filter(o=>o.it.type==='meet'||o.it.type==='student').length;out.mt=[held,planned];
