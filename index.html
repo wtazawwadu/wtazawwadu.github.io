@@ -3701,7 +3701,7 @@ function jdSemView(g){const c=jdCfg(g);if(S.jdd||!c.start){if(!S.jdd)S.jdd={star
  return `<div class="card jdsum"><div class="grow"><b>${esc(jdH(c.start,1))} ← ${esc(jdH(c.end,1))}</b><small>${esc(jdGF(c.start))} ← ${esc(jdGF(c.end))}</small><small>${an(P.weeks.length)} أسبوعًا${offN?` · ${an(offN)} توقف`:''} · ${an(P.doms.length)} ميادين</small></div><button class="pill2" data-act="jdsetedit">تعديل</button></div>
  ${P.over.length||P.part?`<div class="warn">${P.part?`لا يتسع الفصل لأسابيع «${esc(domName(g.stage,P.part))}» الثلاثة. `:''}${P.over.filter(n=>n!==P.part).length?`لا يتسع لـ: ${P.over.filter(n=>n!==P.part).map(n=>'«'+esc(domName(g.stage,n))+'»').join('، ')}.`:''} قلّل أسابيع التوقف أو مدّ نهاية الفصل.</div>`:''}
  <div class="jdscroll">${jdSemTable(g,jdSemRows(g))}</div>
- <button class="jdhome" data-act="go" data-to="mueen"><span class="qi">📖</span><span class="grow"><b>مَعين القيم</b><small>${mn.length?an(mn.length)+' لقاء وسط الأسبوع · تعديل':'لقاءات معين القيم: غير مفعّلة'}</small></span>${ic('chev',16)}</button>
+ <button class="jdhome" data-act="go" data-to="mueen"><span class="qi">📖</span><span class="grow"><b>مَعين القيم</b><small>${mn.length?an(mn.length)+' من لقاءات معين القيم · تعديل':'لقاءات معين القيم: غير مفعّلة'}</small></span>${ic('chev',16)}</button>
  <p class="sm mut" style="margin:8px 2px">الترتيب يتبع «ترتيب الميادين» في مجموعتك، ويتحدث تلقائيًا إذا غيّرته. اضغط اسم الميدان لتفتح بطاقته، وأي عنوان لترى محتواه.</p>
  <div class="row" style="gap:8px"><button class="btn o grow" data-act="jdprint" data-v="sem">🖨️ طباعة</button><button class="btn o grow" data-act="jdxl">⬇️ تنزيل Excel</button></div>`}
 function jdDomView(g){const doms=jdDoms(g);let n=+S.jdN;if(!doms.includes(n))n=S.jdN=doms.includes(+g.domain)?+g.domain:doms[0];if(n==null)return `<div class="card empty">لا ميادين لهذا الفصل.</div>`;
@@ -3735,7 +3735,7 @@ function jdCurForm(st,key){const cur=maeenCur(st,key)||{};const ov=((jdCurDoc().
  return `<div class="warn" style="background:var(--goldL)">وضع التعديل: ما تحفظه يصير مقرر الجميع.</div>${Object.keys(MSEC).map(k=>{const c=cur[k]||{label:'',items:[]};return `<div class="card"><div class="jdh">${JD_TR[k]}</div><label class="f">العنوان</label><input class="in" id="mc_l_${k}" value="${esc(c.label)}"><label class="f">المقرر مرتبًا <small class="mut" style="font-weight:400">(بند في كل سطر، بترتيب التدريس)</small></label><textarea class="in" id="mc_i_${k}" rows="${Math.min(12,Math.max(4,c.items.length+1))}">${esc(c.items.join('\n'))}</textarea></div>`}).join('')}
  <div class="row" style="gap:8px"><button class="btn g grow" data-act="mcsave">حفظ المقرر</button>${ov?`<button class="btn d" data-act="mcreset">إرجاع الأصل</button>`:''}<button class="btn l" data-act="mued">إلغاء</button></div>`}
 function jdMnView(g){const c=jdCfg(g);const mn=c.mn||{};const on=!!mn.on;const ms=mn.meets||[];
- let h=`<div class="card jdsum"><div class="grow"><b>لقاءات مَعين القيم وسط الأسبوع</b><small>القرآن والحديث والسيرة، لقاء إلى ثلاثة لقاءات</small></div><button class="jdtog ${on?'on':''}" data-act="jdmnon" aria-label="تشغيل"><i></i></button></div>`;
+ let h=`<div class="card jdsum"><div class="grow"><b>لقاءات معين القيم</b><small>القرآن والحديث والسيرة، لقاء إلى ثلاثة لقاءات</small></div><button class="jdtog ${on?'on':''}" data-act="jdmnon" aria-label="تشغيل"><i></i></button></div>`;
  if(!on)return h+`<p class="sm mut jdlead">شغّله إن كانت لمجموعتك لقاءات وسط الأسبوع.</p>`;
  if(!c.start)h+=`<div class="warn">حدّد تواريخ الفصل في «جدول الفصل» ليتوزع المقرر على التواريخ.</div>`;
  const opts=jdCurOpts(g);
@@ -3748,7 +3748,7 @@ function jdMnView(g){const c=jdCfg(g);const mn=c.mn||{};const on=!!mn.on;const m
   <label class="f">المقرر</label><select class="in" data-jdcur="${i}">${opts.map(([v,l])=>`<option value="${v}" ${m.cur===v?'selected':''}>${esc(l)}</option>`).join('')}</select>
   ${cur&&(m.tr||[]).length?`<div class="jdcl">${(m.tr||[]).filter(t=>cur[t]).map(t=>`<div><b>${MSEC[t]}:</b> ${esc(an(cur[t].label))}</div>`).join('')}</div>`:''}
   ${c.start?jdMeetTable(g,m):''}</div>`}).join('');
- if(ms.length<3)h+=`<button class="btn o w" data-act="jdmadd">＋ إضافة لقاء وسط الأسبوع</button>`;
+ if(ms.length<3)h+=`<button class="btn o w" data-act="jdmadd">＋ إضافة لقاء معين القيم</button>`;
  if(ms.length&&c.start)h+=`<button class="btn o w" style="margin-top:8px" data-act="jdprint" data-v="mn">🖨️ طباعة لقاءات مَعين القيم</button>`;
  if(jdCanCur())h+=`<button class="btn l w s" style="margin-top:8px" data-act="go" data-to="maeencur">✏️ تعديل المقررات</button>`;
  return h}
