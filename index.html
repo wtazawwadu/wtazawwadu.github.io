@@ -3667,9 +3667,9 @@ function jdMeetRows(g,m){return jdMeetInfo(g,m).rows}
 function jdCohLab(g,m){const c=m.coh||[];if(c.includes('all'))return 'الجميع';return c.map(i=>GRADES[g.stage][i-1]).join(' + ')||'—'}
 function jdMeetTitle(g,m,i){return `لقاء ${an(i+1)}: ${JD_DAYS[+m.day||0]} · ${jdCohLab(g,m)}`}
 // ---------- العرض ----------
-function vJadwal(){const g=myGroup();if(!g)return vHome();const tab=['sem','dom'].includes(S.jdTab)?S.jdTab:(S.jdTab='sem');
- const seg=`<div class="jdseg">${[['sem','جدول الفصل'],['dom','جدول الميدان']].map(([k,v])=>`<button class="${tab===k?'on':''}" data-act="jdtab" data-v="${k}">${v}</button>`).join('')}</div>`;
- const body=tab==='sem'?jdSemView(g):jdDomView(g);
+function vJadwal(){const g=myGroup();if(!g)return vHome();const tab=['sem','dom','mnt'].includes(S.jdTab)?S.jdTab:(S.jdTab='sem');
+ const seg=`<div class="jdseg">${[['sem','جدول الفصل'],['dom','جدول الميدان'],['mnt','جدول معين القيم']].map(([k,v])=>`<button class="${tab===k?'on':''}" data-act="jdtab" data-v="${k}">${v}</button>`).join('')}</div>`;
+ const body=tab==='sem'?jdSemView(g):tab==='dom'?jdDomView(g):jdMntView(g);
  return `${appBar('الجدول',g.name+' — '+termLabel(g.term),'home')}<div class="wrap jd">${seg}${body}<div style="height:90px"></div></div>${S.jdSel?`<div class="jdbar"><span class="grow">اختر العنصر الذي يتبادل معه، أو «انقل هنا» في أسبوع آخر</span><button class="btn l s" data-act="jdselx">إلغاء</button></div>`:''}`}
 function jdSetForm(g){const d=S.jdd;const ws=jdWeeks(d);
  return `<div class="card"><div class="jdh">تواريخ الفصل</div>
@@ -3723,6 +3723,11 @@ function jdItemSheet(g,n,r){const e=jdEff(g,n);const it=e&&jdItem(e,r);if(!it)re
  <button class="btn o w" data-act="jdswfrom" data-r="${r}" data-n="${n}">⇄ انقل أو بدّل</button>
  ${it.k==='m'?`<div class="jdbag">🎒 حقيبة اللقاء <small>قريبًا</small></div>`:''}</div>
  <div style="height:16px"></div></div></div>`}
+function jdMntView(g){const c=jdCfg(g);const ms=c.mn&&c.mn.on?(c.mn.meets||[]):[];
+ if(!c.start)return `<div class="warn">حدّد تواريخ الفصل في «جدول الفصل» أولًا.</div>`;
+ if(!ms.length)return `<div class="card empty">لقاءات معين القيم غير مفعّلة لمجموعتك.</div><button class="btn o w" data-act="go" data-to="mueen">⚙️ إعداد لقاءات معين القيم</button>`;
+ return ms.map((m,i)=>{const cur=jdMeetCur(g,m)||{};const tr=(m.tr||[]).filter(t=>MSEC[t]);return `<div class="card jdm"><b style="color:var(--navy)">${esc(jdMeetTitle(g,m,i))}</b>${tr.length?`<div class="jdcl">${tr.filter(t=>cur[t]).map(t=>`<div><b>${MSEC[t]}:</b> ${esc(an(cur[t].label))}</div>`).join('')}</div>`:''}${jdMeetTable(g,m)}</div>`}).join('')+
+ `<div class="row" style="gap:8px"><button class="btn o grow" data-act="jdprint" data-v="mn">🖨️ طباعة</button><button class="btn o grow" data-act="jdxl">⬇️ تنزيل Excel</button></div><button class="btn l w s" style="margin-top:8px" data-act="go" data-to="mueen">⚙️ تعديل اللقاءات أو المقرر</button>`}
 function vMueen(){const g=myGroup();if(!g)return vHome();const tab=S.muTab==='cur'?'cur':'mt';
  const seg=`<div class="jdseg">${[['mt','لقاءات معين القيم'],['cur','المقرر']].map(([k,v])=>`<button class="${tab===k?'on':''}" data-act="mutab" data-v="${k}">${v}</button>`).join('')}</div>`;
  const pen=jdCanCur()?`<button class="ghost${S.muEd?' on':''}" data-act="mued" aria-label="تعديل" title="تعديل المقرر">${ic('xedit',19)}</button>`:'';
