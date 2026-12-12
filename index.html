@@ -1735,6 +1735,7 @@ function vHome(){const g=myGroup();if(!g)return vLogin();
   <div class="cov-h"><span>تغطية المحاور</span><b>${nc?an(nc)+' من '+an(axes.length):'لم يُغطَّ محور بعد'}</b></div>${track}
   <ol class="axl">${axes.map(a=>`<li class="${cov.has(a)?'on':''}">${esc(a)}</li>`).join('')}</ol>
   <div class="lnks"><button class="lnk" data-act="go" data-to="domain" data-st="${g.stage}" data-n="${g.domain}">بطاقة الميدان ${ic('chev',16)}</button><button class="lnk" data-act="opendomrep">تقرير الميدان ${ic('chev',16)}</button></div></section>
+ <button class="jdhome" data-act="go" data-to="jadwal"><span class="qi">${ic('cal',22)}</span><span class="grow"><b>الجدول</b><small>جدول الفصل، وأسابيع الميدان، ولقاءات مَعين القيم</small></span>${ic('chev',16)}</button>
  ${jdWeekCard(g)}
  <div class="kp">${[[days.length,'يوم تنفيذ'],[items.length,'برنامجًا'],[photoCount(dr),'صورة']].map(([v,l])=>`<div><b>${v?an(v):'—'}</b><small>${l}</small></div>`).join('')}</div>
  <div class="sect"><h2>تقرير جديد</h2></div>
