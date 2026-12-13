@@ -926,7 +926,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}.ghost
 .bl{background:#fff;padding:12px 10px;color:#1d2b36}.blh{display:flex;align-items:center;gap:10px;border-bottom:3px solid #108078;padding-bottom:6px;margin-bottom:8px}.blh img{height:38px}.blh b{display:block;color:#108078;font-size:15px}.blh small{display:block;color:#56636d;font-size:11.5px}
 .blT{width:100%;border-collapse:collapse;table-layout:fixed;font-size:11px;line-height:1.45}.blT th{background:#184777;color:#fff;padding:4px 3px;font-size:11px;border:1px solid #184777}.blT td{border:1px solid #c9d3dc;padding:3px 4px;vertical-align:top}.blT tr.blt td{background:var(--t)}
 .blT td.blw{text-align:center;background:#f4f7fa!important}.blT td.blw b{display:block;color:#184777;font-size:11px}.blT td.blw small{display:block;color:#56636d;font-size:9.5px}
-.blT td.bldm{background:var(--c)!important;color:#fff;font-weight:800;text-align:center;vertical-align:middle;font-size:12px}
+.blT td.bldm{background:var(--d)!important;color:var(--c);font-weight:800;text-align:center;vertical-align:middle;font-size:12px}
 .blT tr.blo td{background:#fbe3e0;color:#9b2c24;font-weight:700;text-align:center;vertical-align:middle}.blT tr.blx td{background:#f8ecd2;color:#7a5410;font-weight:700;text-align:center;vertical-align:middle}.blT tr.blo td.blw,.blT tr.blx td.blw{background:inherit!important}
 .blT td>div+div{border-top:1px dotted #c9d3dc;margin-top:2px;padding-top:2px}.blT i{display:block;font-style:normal;font-size:10px;font-weight:700;margin-top:2px}.blT i.bte{color:#00508f}.blT i.bto{color:#00508f}.blT i.bth{color:#b4443c}.blT i.btx{color:#9a6817}.blT td.blmn{color:#5d2236}
 .blf{text-align:center;color:#8a97a1;font-size:10px;margin-top:6px}
@@ -4082,7 +4082,7 @@ function blHtml(g){const c=jdCfg(g);if(!c.start)return'';const t=jdTerm(g);const
  const rows=R.rows.map(r=>{const wk=`<td class="blw"><b>${r.off?'—':esc(JD_ORD[r.wn]||an(r.wn))}</b><small>${esc(jdRange(r.w))}</small><small>${esc(jdRangeG(r.w))}</small></td>`;
   if(r.off){const h=calRange(r.w,jdAdd(r.w,4),CAL_OFF);const ex=h.length&&h.every(x=>x.t==='exam');const ev=calEvOn(g,r.w,jdAdd(r.w,6)).map(x=>(CAL_EV[x.t]||CAL_EV.other)[1]+' '+x.n);return `<tr class="${ex?'blx':'blo'}">${wk}<td colspan="${nc-1}">${ex?'📝 ':'🏖 '}${esc(jdOffLab(r.w))}${ev.length?' – '+esc(ev.join('، ')):''}</td></tr>`}
   const tags=jdWkTagL(g,r.w).filter(x=>x[0]==='e'||x[0]==='o'||x[0]==='h'||x[0]==='x').map(x=>`<i class="bt${x[0]}">${esc(x[1])}</i>`).join('');
-  const dc=r.span===0?'':`<td class="bldm" rowspan="${r.span}" style="--c:${r.a?ci[r.a.n]:'#9aa7b2'}">${r.a?esc(domName(g.stage,r.a.n)):'أسبوع حر'}</td>`;
+  const dc=r.span===0?'':`<td class="bldm" rowspan="${r.span}" style="--c:${r.a?ci[r.a.n]:'#6b7b86'};--d:${r.a?jdTint(ci[r.a.n],.24):'#eef1f3'}">${r.a?esc(domName(g.stage,r.a.n)):'أسبوع حر'}</td>`;
   const mt=(r.mt||[]).map(x=>{const[a,...b]=x.split('\n');return a.split(' ')[0]+': '+b.join(' ')});
   return `<tr style="${r.a?`--t:${jdTint(ci[r.a.n],.12)}`:''}" class="${r.a?'blt':''}">${wk}${dc}<td>${li(r.it.m.map(x=>x.title))}${tags}${!r.a&&jdFN(c,r.w)?`<div>📝 ${esc(jdFN(c,r.w))}</div>`:''}</td><td>${li(r.it.p.map(x=>x.title))}</td>${hasM?`<td class="blmn">${li(mt)}</td>`:''}</tr>`}).join('');
  return `<div class="bl"><div class="blh"><img src="${LOGO.w}" alt=""><div class="grow"><b>خطة ${esc(termLabel(t))} – ${esc(g.name)}</b><small>${esc(jdH(c.start,1))} ← ${esc(jdH(c.end,1))} – لولي الأمر والطالب</small></div></div>
