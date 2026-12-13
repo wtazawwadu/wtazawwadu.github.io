@@ -991,6 +991,19 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}.ghost
 #jprint .jpmn td small{display:block;font-size:9.5px;color:#666}
 #jprint .jpmn .jdwc{width:110px}
 #jprint .jpml{font-size:10.5px;color:#333;margin-top:6px}
+.jdt{min-width:0!important;font-size:12.5px}
+.jdt td,.jdt th{padding:6px 6px}
+.jdt td:nth-child(n+3){min-width:0!important}
+.jdt:not(.jdmt){table-layout:fixed}
+.jdt:not(.jdmt) col.ck{width:92px}.jdt:not(.jdmt) col.cd{width:70px}.jdt:not(.jdmt) col.cm{width:180px}.jdt:not(.jdmt) col.cw{width:160px}.jdt:not(.jdmt) col.cp{width:110px}.jdt:not(.jdmt) col.cq{width:150px}
+.jdt .jdwc{width:auto}
+.jdt td.jdwc small{font-size:10.5px}
+#jprint .jpsem{table-layout:fixed;font-size:10.5px}
+#jprint .jpsem td,#jprint .jpsem th{padding:3px 4px}
+#jprint .jpsem col.ck{width:10%}#jprint .jpsem col.cd{width:7%}#jprint .jpsem col.cm{width:25%}#jprint .jpsem col.cw{width:21%}#jprint .jpsem col.cp{width:14%}#jprint .jpsem col.cq{width:23%}
+#jprint .jpmn{table-layout:fixed;font-size:10.5px}
+#jprint .jpmn td,#jprint .jpmn th{padding:3px 5px}
+#jprint .jpmn td:first-child,#jprint .jpmn th:first-child{width:16%}
 </style>
 <style>
 .czg{align-items:start}.czc{display:flex;flex-direction:column;gap:8px;min-width:0}
@@ -3708,11 +3721,13 @@ function jdSetForm(g){const d=S.jdd;const ws=jdWeeks(d);
 function jdSemRows(g){const P=jdPlan(g);const c=P.c;const mn=c.mn&&c.mn.on?(c.mn.meets||[]):[];const mrows=mn.map(m=>{const o={};jdMeetRows(g,m).forEach(r=>o[jdWk(r.d)]=r);return o});const EC={};let wn=0;
  const rows=P.weeks.map(w=>{if(w.off)return{w:w.d,off:true};wn++;const a=P.at[w.d]||null;let it={m:[],w:[],p:[]};
   if(a){const e=EC[a.n]||(EC[a.n]=jdEff(g,a.n));if(e){const L=(jdArr(g,a.n,e)[a.wi]||[]).map(r=>{const x=jdItem(e,r);return x&&Object.assign(x,{r})}).filter(Boolean);it={m:L.filter(x=>x.k==='m'||x.k==='c'),w:L.filter(x=>x.k==='w'),p:L.filter(x=>x.k==='p')}}}
-  const mt=mrows.map((o,i)=>{const r=o[w.d];if(!r)return'';return (mn.length>1?JD_DAYS[+mn[i].day||0]+' · ':'')+(r.t?r.v.map(([k,x])=>JD_TR[k]+': '+(x.length?x.map(y=>an(y)).join('، '):'مراجعة')).join(' · '):'مراجعة وتثبيت')}).filter(Boolean);
+  const mt=mrows.map((o,i)=>{const r=o[w.d];if(!r)return'';return (mn.length>1?JD_DAYS[+mn[i].day||0]+' · ':'')+(r.t?r.v.map(([k,x])=>JD_TRS[k]+': '+(x.length?x.map(y=>an(y)).join('، '):'مراجعة')).join(' · '):'مراجعة وتثبيت')}).filter(Boolean);
   return{w:w.d,wn,a,it,mt}});
  for(let i=0;i<rows.length;i++){const r=rows[i];if(r.off||r.span!=null)continue;let k=i+1;while(k<rows.length&&!rows[k].off&&rows[k].a&&r.a&&rows[k].a.n===r.a.n)k++;if(!r.a){r.span=1;continue}r.span=k-i;for(let j=i+1;j<k;j++)rows[j].span=0}
  return{P,mn,rows}}
-const JD_TRC={quran:'#1f6f5c',hadith:'#9a6817',seerah:'#7b2d45'},JD_TRX={quran:4,hadith:2,seerah:3},JD_MHC=['#00508f','#1f6f5c','#7b2d45'];
+const JD_SHORT={"من صلى علي صلاة صلى الله عليه بها عشرًا": "من صلى علي صلاة…", "من قرأ حرفًا من كتاب الله فله به حسنة": "من قرأ حرفًا من كتاب الله…", "من سبح الله دبر كل صلاة ثلاثًا وثلاثين": "من سبح الله دبر كل صلاة…", "إذ يقول لصاحبه لا تحزن إن الله معنا": "…لا تحزن إن الله معنا", "من كان يؤمن بالله واليوم الآخر فليقل خيرًا أو ليصمت": "من كان يؤمن بالله… فليقل خيرًا", "من كان يؤمن بالله واليوم الآخر فليكرم ضيفه": "من كان يؤمن بالله… فليكرم ضيفه", "ليس منا من لم يرحم صغيرنا ويوقر كبيرنا": "ليس منا من لم يرحم صغيرنا…", "من أحب أن يبسط له في رزقه فليصل رحمه": "من أحب أن يبسط له في رزقه…", "احرص على ما ينفعك واستعن بالله ولا تعجز": "احرص على ما ينفعك…", "لا تزول قدما عبد يوم القيامة حتى يسأل عن عمره": "لا تزول قدما عبد يوم القيامة…", "لا تزول قدما عبد يوم القيامة حتى يسأل عن ماله": "لا تزول قدما عبد يوم القيامة…", "إن في خلق السماوات والأرض لآيات لأولي الألباب": "إن في خلق السماوات والأرض…", "يا أيها الذين آمنوا إن جاءكم فاسق بنبأ فتبينوا": "…إن جاءكم فاسق بنبأ فتبينوا", "كفى بالمرء كذبًا أن يحدث بكل ما سمع": "كفى بالمرء كذبًا…", "يا أيها الذين آمنوا اتقوا الله وكونوا مع الصادقين": "…اتقوا الله وكونوا مع الصادقين", "ما أكل أحد طعامًا قط خيرًا من أن يأكل من عمل يده": "ما أكل أحد طعامًا قط خيرًا…", "ما أكل أحد طعامًا خيرًا من أن يأكل من عمل يده": "ما أكل أحد طعامًا خيرًا…", "لو أنكم توكلون على الله حق توكله لرزقكم": "لو أنكم توكلون على الله…", "ولا تجعل يدك مغلولة إلى عنقك ولا تبسطها كل البسط": "ولا تجعل يدك مغلولة إلى عنقك…", "لا يؤمن أحدكم حتى أكون أحب إليه من والده وولده": "لا يؤمن أحدكم حتى أكون أحب إليه…", "قد أفلح المؤمنون الذين هم في صلاتهم خاشعون": "قد أفلح المؤمنون…", "صلاة الجماعة تفضل صلاة الفذ بسبع وعشرين درجة": "صلاة الجماعة تفضل صلاة الفذ…", "ومن أحسن قولًا ممن دعا إلى الله وعمل صالحًا": "ومن أحسن قولًا ممن دعا إلى الله…", "وأما من خاف مقام ربه ونهى النفس عن الهوى": "وأما من خاف مقام ربه…", "الذين قال لهم الناس إن الناس قد جمعوا لكم": "الذين قال لهم الناس…", "من كذب علي متعمدًا فليتبوأ مقعده من النار": "من كذب علي متعمدًا…", "وقال الرسول يا رب إن قومي اتخذوا هذا القرآن مهجورًا": "…إن قومي اتخذوا هذا القرآن مهجورًا", "ما من عبد مسلم يصلي لله كل يوم ثنتي عشرة ركعة": "…يصلي لله كل يوم ثنتي عشرة ركعة", "مثل الذي يذكر ربه والذي لا يذكر ربه مثل الحي والميت": "مثل الذي يذكر ربه والذي لا يذكر…", "ورجل دعته امرأة ذات منصب وجمال فقال إني أخاف الله": "ورجل دعته امرأة ذات منصب وجمال…", "ليس منا من لم يجل كبيرنا ويرحم صغيرنا": "ليس منا من لم يجل كبيرنا…", "ليس المؤمن بالطعان ولا اللعان ولا الفاحش ولا البذيء": "ليس المؤمن بالطعان ولا اللعان…", "لأن يهدي الله بك رجلًا واحدًا خير لك من حمر النعم": "لأن يهدي الله بك رجلًا واحدًا…", "قل سيروا في الأرض فانظروا كيف كان عاقبة المجرمين": "قل سيروا في الأرض فانظروا…", "إن الله لا يغير ما بقوم حتى يغيروا ما بأنفسهم": "إن الله لا يغير ما بقوم…", "ورجلان تحابا في الله اجتمعا عليه وتفرقا عليه": "ورجلان تحابا في الله…", "إنما نطعمكم لوجه الله لا نريد منكم جزاءً ولا شكورًا": "إنما نطعمكم لوجه الله…", "ادفع بالتي هي أحسن فإذا الذي بينك وبينه عداوة": "ادفع بالتي هي أحسن…", "إن الله رفيق يحب الرفق في الأمر كله": "إن الله رفيق يحب الرفق…", "وسخر لكم ما في السماوات وما في الأرض جميعًا": "وسخر لكم ما في السماوات…", "كذلك يبين الله لكم الآيات لعلكم تتفكرون": "كذلك يبين الله لكم الآيات…"};
+function jdShort(t){return JD_SHORT[t]||t}
+const JD_TRS={quran:'تفسير',hadith:'حديث',seerah:'سيرة'};const JD_TRC={quran:'#1f6f5c',hadith:'#9a6817',seerah:'#7b2d45'},JD_TRX={quran:4,hadith:2,seerah:3},JD_MHC=['#00508f','#1f6f5c','#7b2d45'];
 function jdMnRows(g){const R=jdSemRows(g);const ms=R.mn;const mr=ms.map(m=>{const o={};jdMeetRows(g,m).forEach(r=>o[jdWk(r.d)]=r);return o});
  const rows=R.rows.map(r=>r.off?{w:r.w,off:true}:{w:r.w,wn:r.wn,c:mr.map(o=>{const x=o[r.w];if(!x)return null;return x.t?{t:x.t,tr:JD_TR[x.t],cur:(x.v[0][1]||[]).map(y=>an(y)).join('، ')||'مراجعة'}:{t:'',tr:'مراجعة وتثبيت',cur:''}})});
  return{ms,rows}}
@@ -3724,12 +3739,12 @@ function jdMnTable(g,pr){const{ms,rows}=jdMnRows(g);const n=ms.length;
 function jdTint(h,a){const n=parseInt(h.slice(1),16);const r=n>>16&255,g=n>>8&255,b=n&255;const m=c=>Math.round(c*a+255*(1-a));return '#'+[m(r),m(g),m(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 function jdSemTable(g,R,pr){const{mn,rows}=R;const ci={};R.P.doms.forEach((n,i)=>ci[n]=JD_COL[i%JD_COL.length]);const nc=5+(mn.length?1:0);
  const li=(L,f)=>L.length?`<ul>${L.map(x=>`<li>${f(x)}</li>`).join('')}</ul>`:'';
- return `<table class="${pr?'jpt jpsem':'jdt'}"><thead><tr><th class="hk">الأسبوع</th><th class="hk">الميدان</th><th class="hm">اللقاءات والبرامج</th><th class="hw">كلمات بعد الصلاة</th><th class="hp">المشاريع</th>${mn.length?'<th class="hq">مَعين القيم</th>':''}</tr></thead><tbody>${rows.map(r=>{
+ return `<table class="${pr?'jpt jpsem':'jdt'}"${pr?'':` style="width:${mn.length?762:612}px"`}><colgroup><col class="ck"><col class="cd"><col class="cm"><col class="cw"><col class="cp">${mn.length?'<col class="cq">':''}</colgroup><thead><tr><th class="hk">الأسبوع</th><th class="hk">الميدان</th><th class="hm">اللقاءات والبرامج</th><th class="hw">كلمات بعد الصلاة</th><th class="hp">المشاريع</th>${mn.length?'<th class="hq">مَعين القيم</th>':''}</tr></thead><tbody>${rows.map(r=>{
   const wk=`<td class="jdwc">${r.off?'—':`<b>${esc(JD_ORD[r.wn]||an(r.wn))}</b>`}<small>${esc(jdRange(r.w))}</small><small class="jdg">${esc(jdRangeG(r.w))}م</small></td>`;
   if(r.off)return `<tr class="off">${wk}<td colspan="${nc-1}">توقف</td></tr>`;
   const dc=r.span===0?'':`<td class="jddc" rowspan="${r.span}" ${!pr&&r.a?`data-act="go" data-to="domain" data-st="${g.stage}" data-n="${r.a.n}" style="--c:${ci[r.a.n]}"`:(r.a?`style="--c:${ci[r.a.n]}"`:'')}>${r.a?`<b>${esc(domName(g.stage,r.a.n))}</b>`:'<span class="mut">أسبوع حر</span>'}</td>`;
   const bt=x=>pr||!r.a?esc(x.title):`<button class="jdlk" data-act="jdinfo" data-n="${r.a.n}" data-r="${x.r}">${esc(x.title)}</button>`;
-  return `<tr ${r.a?`style="--t:${jdTint(ci[r.a.n],.13)};--c:${ci[r.a.n]}"`:''} class="${r.a?'tn':''}${!pr&&r.w===jdWk(jdToday())?' cur':''}">${wk}${dc}<td>${li(r.it.m,x=>`<small>${esc(x.k==='c'?'المسابقة':x.lab.replace(/^لقاء /,''))}:</small> ${bt(x)}`)}</td><td>${li(r.it.w,bt)}</td><td>${li(r.it.p,bt)}</td>${mn.length?`<td class="jdmc">${li(r.mt,x=>esc(x))}</td>`:''}</tr>`}).join('')}</tbody></table>`}
+  return `<tr ${r.a?`style="--t:${jdTint(ci[r.a.n],.13)};--c:${ci[r.a.n]}"`:''} class="${r.a?'tn':''}${!pr&&r.w===jdWk(jdToday())?' cur':''}">${wk}${dc}<td>${li(r.it.m,x=>`<small>${esc(x.k==='c'?'المسابقة':x.lab.replace(/^لقاء /,''))}:</small> ${bt(x)}`)}</td><td>${li(r.it.w,x=>bt(Object.assign({},x,{title:jdShort(x.title)})))}</td><td>${li(r.it.p,bt)}</td>${mn.length?`<td class="jdmc">${li(r.mt,x=>esc(x))}</td>`:''}</tr>`}).join('')}</tbody></table>`}
 function jdSemView(g){const c=jdCfg(g);if(S.jdd||!c.start){if(!S.jdd)S.jdd={start:c.start||'',end:c.end||'',off:(c.off||[]).slice()};return `<p class="sm mut jdlead">حدّد بداية الفصل ونهايته وأسابيع التوقف، فتتوزع ميادين فصلك بترتيب مجموعتك: لكل ميدان ثلاثة أسابيع.</p>`+jdSetForm(g)}
  const P=jdPlan(g);const mn=c.mn&&c.mn.on?(c.mn.meets||[]):[];const mrows=mn.map(m=>{const o={};jdMeetRows(g,m).forEach(r=>o[jdWk(r.d)]=r);return o});
  const ci={};P.doms.forEach((n,i)=>ci[n]=JD_COL[i%JD_COL.length]);let wn=0;
@@ -3849,7 +3864,7 @@ function jdExcel(g){const R=jdSemRows(g);if(!R.rows.length){toast('حدّد تو
   if(r.span>1)merges.push('B'+ri+':B'+(ri+r.span-1));
   const T=r.a?(t=>({v:t,s:9+di[r.a.n]})):W,TB=r.a?(t=>({v:t,s:16+di[r.a.n]})):B;
   rows.push([TB(wk),r.span===0?T(''):(r.a?TB(domName(g.stage,r.a.n)):W('أسبوع حر')),T(r.it.m.map(x=>(x.k==='c'?'المسابقة':x.lab.replace(/^لقاء /,''))+': '+x.title).join('\n')),T(r.it.w.map(x=>x.title).join('\n')),T(r.it.p.map(x=>x.title).join('\n')),...(mn.length?[T(r.mt.join('\n'))]:[])])});
- const sheets=[{name:'جدول الفصل',rows,widths:[15,12,30,24,22,...(mn.length?[28]:[])],merges}];
+ const sheets=[{name:'جدول الفصل',rows,widths:[13,10,28,22,18,...(mn.length?[26]:[])],merges}];
  if(mn.length){const M=jdMnRows(g);const r2=[[H('التاريخ',8),...M.ms.map((m,i)=>H(jdCohLab(g,m)+' ('+JD_DAYS[+m.day||0]+')',[5,7,6][i%3]))]];const mg=[];
   M.rows.forEach(r=>{const ri=r2.length+1;const wk=(r.off?'توقف':(JD_ORD[r.wn]||r.wn))+'\n'+jdRange(r.w)+'\n'+jdRangeG(r.w)+'م';
    if(r.off){r2.push([O(wk),O('توقف'),...M.ms.slice(1).map(()=>O(''))]);if(M.ms.length>1)mg.push('B'+ri+':'+col(M.ms.length)+ri);return}
