@@ -906,6 +906,10 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}.ghost
 .plts{display:flex;gap:6px;overflow-x:auto;margin:10px -2px 2px;padding:0 2px 2px}.plts button{flex:0 0 auto;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:6px 10px;font:inherit;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer;text-align:center}.plts button small{display:block;font-weight:500;font-size:11px;color:var(--mut)}.plts button.on{background:var(--green);border-color:var(--green);color:#fff}.plts button.on small{color:#e6f4f2}
 .plx{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}.plx span{background:#f4f7f9;border-radius:10px;padding:4px 9px;font-size:12.5px;font-weight:600}.plx small{display:inline;color:var(--mut);font-weight:500}
 .plst{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}.plstt b{font-size:15px;color:var(--green)}.plbar{display:flex;gap:3px;margin-top:7px;direction:rtl}.plbar i{flex:1;height:9px;border-radius:5px;background:#e3e8ec}.plbar i.d{background:var(--c)}.plbar i.c{background:var(--c);box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--c)}
+.pls{margin:12px 0}.plsy{font-weight:800;color:var(--navy);font-size:17px;margin:14px 4px 6px}.plsy small{color:var(--mut);font-weight:600;font-size:13px}
+.plst2{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:10px}.plsh{margin-bottom:6px}.plsh b{display:block;color:var(--green);font-size:15px}.plsh small{color:var(--mut);font-size:12px}
+.plsd{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid #eef1f3}.plsd .pln{flex:0 0 26px;height:26px;border-radius:50%;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}.plsd b{display:block;font-size:14px}.plsd small{display:block;font-size:12px;color:var(--mut)}.plsd small.plmv{color:#b4443c}.plsd i{font-style:normal;font-weight:800;color:var(--green)}.plsd i.nw2{background:var(--green);color:#fff;border-radius:8px;padding:2px 8px;font-size:12px}.plsd.done b{color:#56636d}
+#jprint.plpr .plst2{break-inside:avoid;border-radius:8px;padding:6px 10px;margin-bottom:8px}#jprint.plpr .plsy{font-size:15px;margin:8px 0 4px;color:#184777}#jprint.plpr .plsd{padding:4px 0}#jprint.plpr .plsd .pln{flex-basis:20px;height:20px;font-size:11px}#jprint.plpr .plsd b{font-size:12.5px}#jprint.plpr .plsd small{font-size:10.5px}#jprint.plpr .pls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:0}#jprint.plpr .plsy{grid-column:1/-1}
 .plr{margin:8px 0;padding:8px 10px;background:#f7f9fa;border-radius:12px}.plr b{display:block;font-size:13.5px;margin-bottom:6px}.jdsum b{display:block;color:var(--navy)}.jdsum small{display:block;color:var(--mut);font-size:12.5px}
 .pill2{border:1.5px solid var(--line);background:#fff;border-radius:20px;padding:5px 14px;font-weight:700;color:var(--navy);cursor:pointer}
 .jdtbl,.jdmt{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-bottom:8px}
@@ -3666,7 +3670,7 @@ function savedAcc(){try{return localStorage.getItem('tz_acc_'+MODE)}catch(e){ret
 function saveView(){try{if(S.acc&&!PUBLIC.includes(S.view)&&!FORMS.includes(S.view)&&!FREE.includes(S.view))sessionStorage.setItem('tz_view',JSON.stringify({v:S.view,p:S.param,t:S.tab,s:S.sub,me:S.me}))}catch(e){}}
 function loadView(){try{const o=JSON.parse(sessionStorage.getItem('tz_view')||'null');if(o&&o.me===S.me&&o.v){S.view=o.v;S.param=o.p||{};if(o.t)S.tab=o.t;if(o.s)S.sub=o.s}}catch(e){}}
 function render(){if(S.view!=='public'&&!S.acc&&GAS&&TOK&&!LOADED.a&&savedAcc()){document.getElementById('app').innerHTML=`<div class="resume"><img src="${LOGO.w}" alt="وتزوّدوا">${dhikrBox()}</div>`;return}
- if(!S.acc&&!PUBLIC.includes(S.view))S.view='login';if(S.acc&&!FREE.includes(S.view)&&!PUBLIC.includes(S.view)&&!me())S.view='roles';const V={login:vLogin,signup:vSignup,home:vHome,groupset:vGroupSet,newkind:vNewKind,day:vDayForm,trip:vTripForm,honor:vHonorForm,maeen:vMaeenForm,open:vOpen,prog:vProg,domains:vDomains,help:vHelp,domorder:vOrder,dompub:vPub,bulk:vBulk,domrebuild:vRebuild,domain:vDomain,signin:vSignin,adminsetup:vAdminSetup,claim:vClaim,roles:vRoles,addgroup:vAddGroup,hved:vHvEdit,extrep:vExtRep,public:vPublic,adminrep:vAdmin,accounts:vAdmin,domrep:vDomRep,admin:vAdmin,admingroup:vAdminGroup,share:vShare,jadwal:vJadwal,taqweem:vTaqweem,maeencur:vMaeenCur,mueen:vMueen};
+ if(!S.acc&&!PUBLIC.includes(S.view))S.view='login';if(S.acc&&!FREE.includes(S.view)&&!PUBLIC.includes(S.view)&&!me())S.view='roles';const V={login:vLogin,signup:vSignup,home:vHome,groupset:vGroupSet,newkind:vNewKind,day:vDayForm,trip:vTripForm,honor:vHonorForm,maeen:vMaeenForm,open:vOpen,prog:vProg,domains:vDomains,help:vHelp,domorder:vOrder,dompub:vPub,bulk:vBulk,domrebuild:vRebuild,domain:vDomain,signin:vSignin,adminsetup:vAdminSetup,claim:vClaim,roles:vRoles,addgroup:vAddGroup,hved:vHvEdit,extrep:vExtRep,public:vPublic,adminrep:vAdmin,accounts:vAdmin,domrep:vDomRep,admin:vAdmin,admingroup:vAdminGroup,share:vShare,jadwal:vJadwal,plansum:vPlanSum,taqweem:vTaqweem,maeencur:vMaeenCur,mueen:vMueen};
  let h;try{h=(V[S.view]||vLogin)()}catch(err){console.error(err);const u=me();S.view=u?(u.role==='admin'?'admin':'home'):'login';S.param={};h=V[S.view]()}saveView();if(S.view!=='home'&&S.modal)h+=S.modal;if(S.lb)h+=lbHtml();document.getElementById('app').innerHTML=h;document.documentElement.classList.toggle('mopen',!!document.querySelector('.modal')||!!S.lb);if(typeof maybeTour==='function')maybeTour();if(typeof enhanceSel==='function')enhanceSel();
  if(S.focus!=null&&FORMS.includes(S.view)){const f=S.focus;S.focus=null;setTimeout(()=>{const its=document.querySelectorAll('.it');its[f]&&its[f].scrollIntoView({block:'start'})},40)}
 }
@@ -3711,12 +3715,12 @@ function jdCurDoc(){return (DB.edits&&DB.edits['maeen__cur'])||{}}
 function maeenCur(st,key){const b=((META.maeen||{})[st]||{})[key];if(!b)return null;const ov=jdCurDoc().ov;const o=ov&&ov[st]&&ov[st][key];if(!o)return b;const r={};Object.keys(MSEC).forEach(k=>r[k]=(o[k]&&o[k].items&&o[k].items.length)?o[k]:b[k]);return r}
 function jdCanCur(){const u=me();if(u&&u.role==='admin')return true;const a=curAcc();return !!(a&&(jdCurDoc().eds||[]).includes(a.id))}
 // إعدادات المجموعة للفصل الحالي (تُحفظ في سجل المجموعة مثل ترتيب الميادين)
-function jdTerm(g){if(JDT_O)return JDT_O;if(S.jdT&&S.view==='jadwal'&&g&&plHasT(g,S.jdT))return S.jdT;return g.term||'t'}
+function jdTerm(g){if(JDT_O)return JDT_O;if(S.jdT&&(S.view==='jadwal'||S.view==='mueen')&&g&&plHasT(g,S.jdT))return S.jdT;return g.term||'t'}
 function jdCfg(g){return (g.jd&&g.jd[jdTerm(g)])||{}}
 function jdSetCfg(g,c){g.jd=Object.assign({},g.jd||{});g.jd[jdTerm(g)]=c}
 function jdWeeks(c){if(!c.start||!c.end||c.end<c.start)return[];const off=c.off||[];const out=[];let w=jdWk(c.start);if(jdD(c.start).getDay()>=5)w=jdAdd(w,7);while(w<=c.end&&out.length<JD_MAXW){out.push({d:w,off:off.includes(w)});w=jdAdd(w,7)}return out}
 function jdDoms(g){if(plOn(g)){const x=plT(g,jdTerm(g));if(x)return x.doms.slice()}try{const[y,si]=ysOf(g).split('-').map(Number);const D=distOf(g.stage,g);return(((D[y]||[])[si-1])||[]).slice()}catch(e){return[]}}
-function jdSemNo(g){const s=+String(g.term||'').split('-')[1];return s===2?2:1}
+function jdSemNo(g){const s=+String(jdTerm(g)||'').split('-')[1];return s===2?2:1}
 function jdFC(c,n){const o=(c.dom||{})[n]||{};const num=(v,d,a,b)=>{v=+v;return v>=a&&v<=b?Math.round(v):d};const w=num(o.w!=null?o.w:c.fw,3,1,10);const pw=num(o.pw!=null?o.pw:c.fpw,1,1,4);
  let d=((o.d||c.fd||[4]).map(Number).filter(x=>x>=0&&x<=6));d=[...new Set(d)];for(const x of [4,1,2,3,0,5,6]){if(d.length>=pw)break;if(!d.includes(x))d.push(x)}d=d.slice(0,pw).sort((a,b)=>a-b);return{w,pw,d,own:!!(c.dom||{})[n]}}
 function jdPlan(g){const c=jdCfg(g);return Object.assign({c},jdCore(c,jdDoms(g)))}
@@ -3764,6 +3768,32 @@ function jdFreeze(g){const tw=jdWk(jdToday());const ts=plOn(g)?plFlow(g).filter(
  ts.forEach(t=>{const c=(g.jd||{})[t];if(!c||!c.start||c.start>=tw)return;const P=plWith(t,()=>jdPlan(g));const fix=Object.assign({},c.fix||{});let ch=false;
   P.weeks.forEach(w=>{if(w.d<tw&&!w.off&&P.at[w.d]&&fix[w.d]==null){fix[w.d]=P.at[w.d].n;ch=true}});if(ch){g.jd=Object.assign({},g.jd);g.jd[t]=Object.assign({},c,{fix})}});
  PLC=null}
+// معين القيم عبر الفصول: الفصل الجديد يأخذ لقاءات الفصل الذي قبله، وكل لقاء يكمل مقرر دفعته لهذا الفصل
+function jdMnCarry(g,t){let pc=null;if(plOn(g)){const T=plFlow(g).filter(x=>!x.x);const i=T.findIndex(x=>x.t===t);for(let k=i-1;k>=0&&!pc;k--){const c=(g.jd||{})[T[k].t];if(c&&c.mn&&c.mn.on)pc=c}}
+ if(!pc&&t!==g.term){const c=(g.jd||{})[g.term];if(c&&c.mn&&c.mn.on&&g.term<t)pc=c}if(!pc)return null;const se=+String(t).split('-')[1]===2?2:1;
+ return{on:true,meets:pc.mn.meets.map(m=>{const n=deep(m);delete n.hist;n.cnt={};const[st,k]=String(m.cur||'').split('|');const gr=(m.coh||[]).find(x=>x!=='all')||+String(k||'1').split('-')[0]||1;n.cur=(st||g.stage)+'|'+gr+'-'+se;return n})}}
+// ---------- ملخص الخطة: كل الفصول وميادينها في صفحة واحدة، للطباعة والواتساب ----------
+function plSum(g){const tw=jdWk(jdToday());const T=plFlow(g)||[{t:g.term,h:+String(g.term).split('-')[0],s:+String(g.term).split('-')[1],cy:String(ysOf(g)).split('-')[0],yi:0,doms:jdDoms(g),cin:[],cout:[],c:(g.jd||{})[g.term]}];
+ const Y=[];T.forEach(x=>{let y=Y.find(z=>z.h===x.h);if(!y){y={h:x.h,cy:x.cy,terms:[],extra:[]};Y.push(y)}
+  if(x.x){y.extra=x.doms.map(n=>({n,k:plRest(g,n)}));return}
+  const c=x.c&&x.c.start?x.c:null;const P=c?(x.P||plWith(x.t,()=>jdPlan(g))):null;
+  const ds=x.doms.map((n,i)=>{let a=null,b=null;if(P)P.weeks.forEach(w=>{const z=P.at[w.d];if(z&&z.n===n){if(!a)a=w.d;b=w.d}});return{n,i,a,b,cin:(x.cin||[]).includes(n),cout:(x.cout||[]).includes(n),done:!!(b&&b<tw),now:!!(a&&a<=tw&&b>=tw)}});
+  y.terms.push({t:x.t,s:x.s,c,est:!!(c?c.est||c._est:calTermT(x.t)&&calTermT(x.t)._est),set:!!((g.jd||{})[x.t]||{}).start,ds})});return Y}
+function plSumHtml(g,pr){const Y=plSum(g);const on=plOn(g);const dr=d=>d.a?`من ${jdH(jdAdd(d.a,4))} إلى ${jdH(jdAdd(d.b,4))}`:'';
+ return Y.map(y=>`<div class="pls">${on?`<div class="plsy">السنة ${YN[+y.cy]} <small>${an(y.h)}</small></div>`:''}
+ ${y.terms.map(t=>`<div class="plst2"><div class="plsh"><b>${esc(SEMS[t.s])} ${an(+String(t.t).split('-')[0])}</b><small>${t.c?esc(jdH(t.c.start,1)+' ← '+jdH(t.c.end,1)):'لم تُحدَّد تواريخه'}${t.est?' · تقديري':''}</small></div>
+  ${t.ds.map(d=>`<div class="plsd${d.done?' done':''}${d.now?' now':''}" style="--c:${JD_COL[d.i%JD_COL.length]}"><span class="pln">${an(d.i+1)}</span><span class="grow"><b>${esc(domName(g.stage,d.n))}</b>${dr(d)?`<small>${esc(dr(d))}</small>`:''}${d.cin?'<small class="plmv">↪ منقول من الفصل السابق</small>':''}${d.cout?'<small class="plmv">↩ لا يتسع، ينتقل للفصل التالي</small>':''}</span>${d.done?'<i>✓</i>':d.now?'<i class="nw2">الآن</i>':''}</div>`).join('')}</div>`).join('')}
+ ${y.extra.length?`<div class="plst2"><div class="plsh"><b>الرحلات والإجازة الصيفية</b></div>${y.extra.map(e=>`<div class="plsd" style="--c:#9aa7b2"><span class="pln">${PL_R[e.k][1]}</span><span class="grow"><b>${esc(domName(g.stage,e.n))}</b><small>${esc(PL_R[e.k][0])}</small></span></div>`).join('')}</div>`:''}</div>`).join('')}
+function plWaText(g){const Y=plSum(g);const p=g.plan;const L=[`📋 *خطة ${g.name}*`+(plOn(g)?` (${PL_N[+p.n]})`:'')];
+ Y.forEach(y=>{if(plOn(g))L.push('',`*السنة ${YN[+y.cy]} ${an(y.h)}*`);y.terms.forEach(t=>{L.push('',`📘 *${SEMS[t.s]} ${an(+String(t.t).split('-')[0])}*${t.est?' (تقديري)':''}`);t.ds.forEach(d=>L.push(`${an(d.i+1)}. ${domName(g.stage,d.n)}${d.a?` (من ${jdH(jdAdd(d.a,4))} إلى ${jdH(jdAdd(d.b,4))})`:''}${d.done?' ✓':''}`))});
+  y.extra.forEach(e=>L.push(`${PL_R[e.k][1]} ${PL_R[e.k][0]}: ${domName(g.stage,e.n)}`))});return L.join('\n')}
+function vPlanSum(){const g=myGroup();if(!g)return vHome();const W=plWhere(g);
+ return `${appBar('ملخص الخطة',g.name,'jadwal')}<div class="wrap jd"><div class="card plc">${plOn(g)?`<small class="mut">مدة الخطة</small><b>${PL_N[+g.plan.n]} · من السنة ${YN[+g.plan.cy]}</b>`:`<small class="mut">مدة الخطة</small><b>فصل واحد</b>`}${plStrip(g)}</div>
+ ${plSumHtml(g)}
+ <div class="row" style="gap:8px;margin-top:12px"><button class="btn o grow" data-act="plprint">🖨️ طباعة</button><a class="btn wa grow" href="https://wa.me/?text=${encodeURIComponent(plWaText(g))}" target="_blank" rel="noopener">${ic('wa',18)} واتساب</a></div><div style="height:90px"></div></div>`}
+function plPrint(g){let d=document.getElementById('jprint');if(d)d.remove();d=document.createElement('div');d.id='jprint';d.className='plpr';
+ d.innerHTML=`<div class="jph"><div><b>ملخص الخطة</b><small>${esc(g.name)} · ${esc(STAGES[g.stage])}${plOn(g)?' · '+PL_N[+g.plan.n]:''}</small></div><img src="${LOGO.w}" alt=""></div>`+plSumHtml(g,1);document.body.appendChild(d);
+ const old=document.title;document.title=('ملخص الخطة - '+g.name).replace(/[\\/:*?"<>|]+/g,' ');document.body.classList.add('jpr');let done=0;const fin=()=>{if(done++)return;document.body.classList.remove('jpr');document.title=old;d.remove()};window.addEventListener('afterprint',fin,{once:true});setTimeout(()=>{try{window.print()}catch(x){}setTimeout(fin,60000)},200)}
 // أين وصل المشرف: ميادين السنة بالترتيب، والحالي منها
 function plWhere(g){const tw=jdWk(jdToday());const T=plFlow(g);let L,all=null,yl='',lab='';
  if(T){const ct=T.find(x=>x.t===g.term)||null;const h=ct?ct.h:T[0].h;const Y=T.filter(x=>x.h===h);L=[...new Set(Y.flatMap(x=>x.doms))];all=[...new Set(T.flatMap(x=>x.doms))];yl='السنة '+YN[+Y[0].cy];if(!ct)return{L,all,yl,cur:null,i:-1,pre:T[0].t}}
@@ -3780,12 +3810,13 @@ function plStrip(g){const W=plWhere(g);if(!W.L||!W.L.length)return'';const n=W.L
  return `<div class="plst"><div class="plstt">${head}${sub?`<small>${esc(sub)}</small>`:''}${tot}</div><div class="plbar">${W.L.map((m,k)=>`<i class="${k<i||(k===i&&W.st==='end')?'d':k===i?'c':''}" style="--c:${JD_COL[k%JD_COL.length]}" title="${esc(domName(g.stage,m))}"></i>`).join('')}</div></div>`}
 // بطاقة الخطة أعلى «جدول الفصل»: المدة، وفصول الخطة، والشريط
 function plCard(g){const on=plOn(g);const t=jdTerm(g);
- if(!on)return `<div class="card plc"><div class="row" style="gap:8px"><div class="grow"><small class="mut">مدة الخطة</small><b>فصل واحد · ${esc(termLabel(g.term))}</b></div><button class="pill2" data-act="plopen">سنة أو أكثر</button></div>${plStrip(g)}</div>`;
+ if(!on)return `<div class="card plc"><div class="row" style="gap:8px"><div class="grow"><small class="mut">مدة الخطة</small><b>فصل واحد · ${esc(termLabel(g.term))}</b></div><button class="pill2" data-act="plopen">سنة أو أكثر</button></div>${plStrip(g)}${plSumBtn()}</div>`;
  const p=g.plan;const T=plFlow(g);const x=plT(g,t);const xs=T.find(y=>y.x&&x&&y.h===x.h);
  return `<div class="card plc"><div class="row" style="gap:8px"><div class="grow"><small class="mut">مدة الخطة</small><b>${PL_N[+p.n]} · من السنة ${YN[+p.cy]} · ${an(+p.h)}${+p.n>1?' إلى '+an(+p.h+(+p.n)-1):''}</b></div><button class="pill2" data-act="plopen">تغيير</button></div>
  <div class="plts">${T.filter(y=>!y.x).map(y=>`<button class="${y.t===t?'on':''}" data-act="plterm" data-v="${y.t}">${esc(SEMS[y.s])}<small>${an(y.h)}${y.est?' · تقديري':''}${y.t===g.term?' · الحالي':''}</small></button>`).join('')}</div>
  ${xs&&xs.doms.length?`<div class="plx">${xs.doms.map(n=>`<span>${PL_R[plRest(g,n)][1]} ${esc(domName(g.stage,n))} <small>(${PL_R[plRest(g,n)][0]})</small></span>`).join('')}</div>`:''}
- ${plStrip(g)}</div>`}
+ ${plStrip(g)}${plSumBtn()}</div>`}
+function plSumBtn(){return `<button class="btn l s w" style="margin-top:10px" data-act="go" data-to="plansum">📋 ملخص الخطة: طباعة وواتساب</button>`}
 // تنبيه التزحزح
 function plNote(g,P){const x=plOn(g)&&plT(g,jdTerm(g));const nm=n=>'«'+esc(domName(g.stage,n))+'»';let h='';
  if(x&&x.cin.length){const T=plFlow(g).filter(y=>!y.x);const pv=T[T.indexOf(x)-1];h+=`<div class="clok">↪ ${x.cin.map(nm).join('، ')} ${x.cin.length>1?'انتقلت':'انتقل'} إلى أول هذا الفصل لأن ${pv?esc(termLabel(pv.t)):'الفصل السابق'} لم يتسع له.</div>`}
@@ -3810,6 +3841,7 @@ async function plAct(a,D,g){
  case'plrest':S.pld.rest[D.n]=D.v;S.modal=plSheet(g);rerender();return true;
  case'plsave':{const d=S.pld;jdFreeze(g);if(!+d.n)delete g.plan;else{const r={};Object.keys(d.rest||{}).forEach(k=>{if(d.rest[k]!=='sum')r[k]=d.rest[k]});g.plan={n:+d.n,cy:+d.cy,h:+d.h,rest:r}}
   S.pld=null;S.jdT=null;S.jdd=null;PLC=null;S.modal=null;if(S.modalH){S.modalH=false;S.skipPop=true;history.back()}rerender();await jdSave(g);rerender();return true}
+ case'plprint':plPrint(g);return true;
  case'plterm':S.jdT=D.v===g.term?null:D.v;S.jdd=null;S.jdSel=null;PLC=null;rerender();return true;
  }return false}
 function jdDomWeeks(g,n){const P=jdPlan(g);return P.weeks.filter(w=>P.at[w.d]&&P.at[w.d].n===n).map(w=>w.d)}
@@ -4005,7 +4037,7 @@ function jdStatTiles(g,rs){const S2=jdStats(g,rs);const f=v=>v?`${an(v[0])}<smal
 function vMueen(){const g=myGroup();if(!g)return vHome();const tab=S.muTab==='cur'?'cur':'mt';
  const seg=`<div class="jdseg">${[['mt','لقاءات معين القيم'],['cur','المقرر']].map(([k,v])=>`<button class="${tab===k?'on':''}" data-act="mutab" data-v="${k}">${v}</button>`).join('')}</div>`;
  const pen=jdCanCur()?`<button class="ghost${S.muEd?' on':''}" data-act="mued" aria-label="تعديل" title="تعديل المقرر">${ic('xedit',19)}</button>`:'';
- return `${appBar('مَعين القيم',g.name+' — '+termLabel(g.term),'home',pen)}<div class="wrap jd">${seg}${tab==='mt'?jdMnView(g):jdCurView(g)}<div style="height:90px"></div></div>`}
+ return `${appBar('مَعين القيم',g.name+' — '+termLabel(jdTerm(g)),'home',pen)}<div class="wrap jd">${seg}${tab==='mt'?jdMnView(g):jdCurView(g)}<div style="height:90px"></div></div>`}
 function jdCurView(g){const st=g.stage;const M=(META.maeen||{})[st]||{};const keys=Object.keys(M);const def=Math.min(3,Math.max(1,+g.grade||1))+'-'+jdSemNo(g);const key=keys.includes(S.muK)?S.muK:(S.muK=keys.includes(def)?def:keys[0]);const cur=maeenCur(st,key)||{};
  return `<p class="sm mut jdlead">مقرر ${esc(STAGES[st])}: القرآن وتفسيره، والحديث وشرحه، والسيرة النبوية، لكل صف فصلان.</p><div class="chips jdchips">${keys.map(k=>{const[gr,se]=k.split('-');return `<button class="chip ${k===key?'on':''}" data-act="muk" data-v="${k}">${esc(GRADES[st][gr-1])} · ${se==='1'?'ف١':'ف٢'}</button>`}).join('')}</div>
  ${S.muEd&&jdCanCur()?(S.mcSt=st,S.mcK=key,jdCurForm(st,key)):Object.keys(MSEC).map(k=>{const c=cur[k];if(!c)return'';return `<div class="card"><div class="jdh">${JD_TR[k]}</div><div class="sm" style="color:var(--green);font-weight:600;margin-bottom:6px">${esc(an(c.label))}</div><ol class="jdol">${c.items.map(x=>`<li>${esc(an(x))}</li>`).join('')}</ol></div>`}).join('')}
@@ -4334,7 +4366,7 @@ async function jdAct(a,D){const g=myGroup();
  case'jdsetx':S.jdd=null;rerender();return true;
  case'jdcal':S.jdCal=D.v;rerender();return true;
  case'jdoff':{const d=S.jdd;if(!d)return true;const i=d.off.indexOf(D.d);if(i>=0)d.off.splice(i,1);else d.off.push(D.d);rerender();return true}
- case'jdsetsave':{const d=S.jdd;if(!d||!d.start){toast('أكمل تاريخ البداية: اليوم والشهر والسنة');return true}if(!d.end){toast('أكمل تاريخ النهاية: اليوم والشهر والسنة');return true}if(d.end<d.start){toast('النهاية قبل البداية');return true}jdFreeze(g);const ws=jdWeeks(d).map(w=>w.d);const c=Object.assign({},jdCfg(g),{start:d.start,end:d.end,off:d.off.filter(x=>ws.includes(x)).sort()});if(d._est)c.est=1;else if(d._cal)delete c.est;if(d.fw!=null)c.fw=d.fw;if(d.fpw!=null)c.fpw=d.fpw;if(d.fd)c.fd=jdFC({fd:d.fd,fpw:c.fpw||1},-1).d;jdSetCfg(g,c);S.jdd=null;await jdSave(g);rerender();return true}
+ case'jdsetsave':{const d=S.jdd;if(!d||!d.start){toast('أكمل تاريخ البداية: اليوم والشهر والسنة');return true}if(!d.end){toast('أكمل تاريخ النهاية: اليوم والشهر والسنة');return true}if(d.end<d.start){toast('النهاية قبل البداية');return true}jdFreeze(g);const ws=jdWeeks(d).map(w=>w.d);const c0=jdCfg(g);const c=Object.assign({},c0,{start:d.start,end:d.end,off:d.off.filter(x=>ws.includes(x)).sort()});if(!c0.start&&!c0.mn){const mn=jdMnCarry(g,jdTerm(g));if(mn){c.mn=mn;toast('نُقلت لقاءات معين القيم من الفصل السابق، ويكمل كل لقاء مقرر هذا الفصل')}}if(d._est)c.est=1;else if(d._cal)delete c.est;if(d.fw!=null)c.fw=d.fw;if(d.fpw!=null)c.fpw=d.fpw;if(d.fd)c.fd=jdFC({fd:d.fd,fpw:c.fpw||1},-1).d;jdSetCfg(g,c);S.jdd=null;await jdSave(g);rerender();return true}
  case'jdgodom':S.jdN=+D.n;S.jdTab='dom';S.jdSel=null;rerender();window.scrollTo(0,0);return true;
  case'jddom':S.jdN=+D.n;S.jdSel=null;rerender();return true;
  case'jdsw':S.jdSw=!S.jdSw;S.jdSel=null;rerender();return true;
