@@ -995,15 +995,15 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}.ghost
 .jdt td,.jdt th{padding:6px 6px}
 .jdt td:nth-child(n+3){min-width:0!important}
 .jdt:not(.jdmt){table-layout:fixed}
-.jdt:not(.jdmt) col.ck{width:92px}.jdt:not(.jdmt) col.cd{width:70px}.jdt:not(.jdmt) col.cm{width:180px}.jdt:not(.jdmt) col.cw{width:160px}.jdt:not(.jdmt) col.cp{width:110px}.jdt:not(.jdmt) col.cq{width:150px}
+.jdt:not(.jdmt) col.ck{width:118px}.jdt:not(.jdmt) col.cd{width:96px}.jdt:not(.jdmt) col.cm{width:180px}.jdt:not(.jdmt) col.cw{width:160px}.jdt:not(.jdmt) col.cp{width:110px}.jdt:not(.jdmt) col.cq{width:150px}
 .jdt .jdwc{width:auto}
 .jdt td.jdwc small{font-size:10.5px}
 #jprint .jpsem{table-layout:fixed;font-size:10.5px}
 #jprint .jpsem td,#jprint .jpsem th{padding:3px 4px}
-#jprint .jpsem col.ck{width:10%}#jprint .jpsem col.cd{width:7%}#jprint .jpsem col.cm{width:25%}#jprint .jpsem col.cw{width:21%}#jprint .jpsem col.cp{width:14%}#jprint .jpsem col.cq{width:23%}
+#jprint .jpsem col.ck{width:12.5%}#jprint .jpsem col.cd{width:9.5%}#jprint .jpsem col.cm{width:23.5%}#jprint .jpsem col.cw{width:20%}#jprint .jpsem col.cp{width:13%}#jprint .jpsem col.cq{width:21.5%}
 #jprint .jpmn{table-layout:fixed;font-size:10.5px}
 #jprint .jpmn td,#jprint .jpmn th{padding:3px 5px}
-#jprint .jpmn td:first-child,#jprint .jpmn th:first-child{width:16%}
+#jprint .jpmn td:first-child,#jprint .jpmn th:first-child{width:18%}
 </style>
 <style>
 .czg{align-items:start}.czc{display:flex;flex-direction:column;gap:8px;min-width:0}
@@ -3739,7 +3739,7 @@ function jdMnTable(g,pr){const{ms,rows}=jdMnRows(g);const n=ms.length;
 function jdTint(h,a){const n=parseInt(h.slice(1),16);const r=n>>16&255,g=n>>8&255,b=n&255;const m=c=>Math.round(c*a+255*(1-a));return '#'+[m(r),m(g),m(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 function jdSemTable(g,R,pr){const{mn,rows}=R;const ci={};R.P.doms.forEach((n,i)=>ci[n]=JD_COL[i%JD_COL.length]);const nc=5+(mn.length?1:0);
  const li=(L,f)=>L.length?`<ul>${L.map(x=>`<li>${f(x)}</li>`).join('')}</ul>`:'';
- return `<table class="${pr?'jpt jpsem':'jdt'}"${pr?'':` style="width:${mn.length?762:612}px"`}><colgroup><col class="ck"><col class="cd"><col class="cm"><col class="cw"><col class="cp">${mn.length?'<col class="cq">':''}</colgroup><thead><tr><th class="hk">الأسبوع</th><th class="hk">الميدان</th><th class="hm">اللقاءات والبرامج</th><th class="hw">كلمات بعد الصلاة</th><th class="hp">المشاريع</th>${mn.length?'<th class="hq">مَعين القيم</th>':''}</tr></thead><tbody>${rows.map(r=>{
+ return `<table class="${pr?'jpt jpsem':'jdt'}"${pr?'':` style="width:${mn.length?814:664}px"`}><colgroup><col class="ck"><col class="cd"><col class="cm"><col class="cw"><col class="cp">${mn.length?'<col class="cq">':''}</colgroup><thead><tr><th class="hk">الأسبوع</th><th class="hk">الميدان</th><th class="hm">اللقاءات والبرامج</th><th class="hw">كلمات بعد الصلاة</th><th class="hp">المشاريع</th>${mn.length?'<th class="hq">مَعين القيم</th>':''}</tr></thead><tbody>${rows.map(r=>{
   const wk=`<td class="jdwc">${r.off?'—':`<b>${esc(JD_ORD[r.wn]||an(r.wn))}</b>`}<small>${esc(jdRange(r.w))}</small><small class="jdg">${esc(jdRangeG(r.w))}م</small></td>`;
   if(r.off)return `<tr class="off">${wk}<td colspan="${nc-1}">توقف</td></tr>`;
   const dc=r.span===0?'':`<td class="jddc" rowspan="${r.span}" ${!pr&&r.a?`data-act="go" data-to="domain" data-st="${g.stage}" data-n="${r.a.n}" style="--c:${ci[r.a.n]}"`:(r.a?`style="--c:${ci[r.a.n]}"`:'')}>${r.a?`<b>${esc(domName(g.stage,r.a.n))}</b>`:'<span class="mut">أسبوع حر</span>'}</td>`;
@@ -3864,7 +3864,7 @@ function jdExcel(g){const R=jdSemRows(g);if(!R.rows.length){toast('حدّد تو
   if(r.span>1)merges.push('B'+ri+':B'+(ri+r.span-1));
   const T=r.a?(t=>({v:t,s:9+di[r.a.n]})):W,TB=r.a?(t=>({v:t,s:16+di[r.a.n]})):B;
   rows.push([TB(wk),r.span===0?T(''):(r.a?TB(domName(g.stage,r.a.n)):W('أسبوع حر')),T(r.it.m.map(x=>(x.k==='c'?'المسابقة':x.lab.replace(/^لقاء /,''))+': '+x.title).join('\n')),T(r.it.w.map(x=>x.title).join('\n')),T(r.it.p.map(x=>x.title).join('\n')),...(mn.length?[T(r.mt.join('\n'))]:[])])});
- const sheets=[{name:'جدول الفصل',rows,widths:[13,10,28,22,18,...(mn.length?[26]:[])],merges}];
+ const sheets=[{name:'جدول الفصل',rows,widths:[18,14,28,22,18,...(mn.length?[26]:[])],merges}];
  if(mn.length){const M=jdMnRows(g);const r2=[[H('التاريخ',8),...M.ms.map((m,i)=>H(jdCohLab(g,m)+' ('+JD_DAYS[+m.day||0]+')',[5,7,6][i%3]))]];const mg=[];
   M.rows.forEach(r=>{const ri=r2.length+1;const wk=(r.off?'توقف':(JD_ORD[r.wn]||r.wn))+'\n'+jdRange(r.w)+'\n'+jdRangeG(r.w)+'م';
    if(r.off){r2.push([O(wk),O('توقف'),...M.ms.slice(1).map(()=>O(''))]);if(M.ms.length>1)mg.push('B'+ri+':'+col(M.ms.length)+ri);return}
