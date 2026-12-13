@@ -910,6 +910,11 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}.ghost
 .plst2{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:10px}.plsh{margin-bottom:6px}.plsh b{display:block;color:var(--green);font-size:15px}.plsh small{color:var(--mut);font-size:12px}
 .plsd{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid #eef1f3}.plsd .pln{flex:0 0 26px;height:26px;border-radius:50%;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}.plsd b{display:block;font-size:14px}.plsd small{display:block;font-size:12px;color:var(--mut)}.plsd small.plmv{color:#b4443c}.plsd i{font-style:normal;font-weight:800;color:var(--green)}.plsd i.nw2{background:var(--green);color:#fff;border-radius:8px;padding:2px 8px;font-size:12px}.plsd.done b{color:#56636d}
 #jprint.plpr .plst2{break-inside:avoid;border-radius:8px;padding:6px 10px;margin-bottom:8px}#jprint.plpr .plsy{font-size:15px;margin:8px 0 4px;color:#184777}#jprint.plpr .plsd{padding:4px 0}#jprint.plpr .plsd .pln{flex-basis:20px;height:20px;font-size:11px}#jprint.plpr .plsd b{font-size:12.5px}#jprint.plpr .plsd small{font-size:10.5px}#jprint.plpr .pls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:0}#jprint.plpr .plsy{grid-column:1/-1}
+.jdwr{display:flex;gap:8px;align-items:stretch}.jdwr>.jdwi,.jdwr>.jdwm{flex:1;min-width:0}.jdok{flex:0 0 40px;border:1.5px solid var(--line);background:#fff;border-radius:12px;font-size:19px;font-weight:900;color:#c3ccd3;cursor:pointer;margin:4px 0}.jdok.on{background:var(--green);border-color:var(--green);color:#fff}
+.jdck{font-style:normal;color:#fff;background:var(--green);border-radius:50%;display:inline-flex;width:15px;height:15px;align-items:center;justify-content:center;font-size:10px;margin-inline-end:3px;vertical-align:1px}
+.jdpg{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 14px;margin:0 0 10px}.jdpg b{color:var(--green)}.jdpg small{font-size:12px}.jdpgb{height:8px;background:#e3e8ec;border-radius:5px;margin:6px 0 4px;overflow:hidden}.jdpgb i{display:block;height:100%;background:var(--green);border-radius:5px}.jdlate{display:block;color:#b4443c}
+.jdrem{display:block;width:100%;text-align:start;font:inherit;background:#fff7e6;border:1.5px solid #e7c27a;border-radius:12px;padding:8px 12px;margin:8px 0;cursor:pointer;color:var(--ink)}.jdrem b{display:block;color:#8a5a00;font-size:14px;margin-bottom:2px}.jdrem span{display:block;font-size:13px}
+.pag{cursor:pointer;border-inline-start:5px solid #9aa7b2}.pag.l{border-inline-start-color:#b4443c}.pag.o{border-inline-start-color:var(--green)}.pag b{color:var(--navy)}.pag small{display:block;color:var(--mut);font-size:12px}.pagt{font-size:12px;font-weight:800;border-radius:9px;padding:3px 9px;background:#eef1f3;color:#56636d;white-space:nowrap}.pagt.l{background:#fbe9e7;color:#b4443c}.pagt.o{background:#e3f3f1;color:var(--green)}.pagw{font-size:13px;margin-top:6px}.pagw b{color:var(--ink)}
 .plr{margin:8px 0;padding:8px 10px;background:#f7f9fa;border-radius:12px}.plr b{display:block;font-size:13.5px;margin-bottom:6px}.jdsum b{display:block;color:var(--navy)}.jdsum small{display:block;color:var(--mut);font-size:12.5px}
 .pill2{border:1.5px solid var(--line);background:#fff;border-radius:20px;padding:5px 14px;font-weight:700;color:var(--navy);cursor:pointer}
 .jdtbl,.jdmt{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-bottom:8px}
@@ -1469,7 +1474,7 @@ function vAdmin(){lbc=0;const f=S.af;const rs=filtered();const terms=[...new Set
  return `${appBar(T[0],T[1])}<div class="wrap">
  ${mode==='admin'?` <div class="noprint"><button class="btn o w" data-act="go" data-to="addgroup">＋ مجموعة أشرف عليها</button></div>
 <div style="margin-top:12px">${tiles([[groups.length,'مجموعة'],[students,'طالبًا'],[days.length,'يوم تنفيذ'],[items.length,'برنامجًا','g']])}</div>
- <button class="btn w" style="margin-bottom:10px" data-act="go" data-to="adminrep">📄 التقرير الداخلي</button><button class="btn o w" style="margin-bottom:10px" data-act="go" data-to="extrep">🌍 التقرير الخارجي (للجهات المانحة)</button>
+ <button class="btn w" style="margin-bottom:10px" data-act="go" data-to="planadmin">🧭 متابعة الخطط: أين وصلت كل مجموعة</button><button class="btn w" style="margin-bottom:10px" data-act="go" data-to="adminrep">📄 التقرير الداخلي</button><button class="btn o w" style="margin-bottom:10px" data-act="go" data-to="extrep">🌍 التقرير الخارجي (للجهات المانحة)</button>
  <div class="card sec"><div class="sech">👥 المجموعات <small class="mut" style="font-weight:400">اضغط المجموعة لعرض تقاريرها</small></div><div style="overflow-x:auto"><table class="tbl"><tr><th>المجموعة</th><th>المرحلة</th><th>الميدان الحالي</th><th>أيام</th><th>برامج</th><th>مَعين (أتمّوا القرآن)</th></tr>
  ${groups.map(g=>{const gr=rs.filter(r=>r.groupId===g.id);const gd=gr.filter(r=>r.kind==='day'&&!r.noSession);const gi=collect([...gd,...gr.filter(r=>r.kind==='trip')]);const mq=gr.filter(r=>r.kind==='maeen').reduce((a,r)=>{a.f+=+r.secs.quran.lv.full||0;a.t+=lvSum(r.secs.quran.lv);return a},{f:0,t:0});
   return `<tr data-act="go" data-to="admingroup" data-id="${g.id}" style="cursor:pointer"><td><b style="color:var(--navy)">${esc(g.name)}</b></td><td>${STAGES[g.stage]}</td><td>${esc(domName(g.stage,g.domain))}${offPlan(g)?`<div class="offp">من خارج فصلها</div>`:''}</td><td>${an(gd.length)}</td><td>${an(gi.length)}</td><td>${mq.t?an(Math.round(mq.f/mq.t*100))+'٪':'—'}</td></tr>`}).join('')}</table></div></div>
@@ -3670,7 +3675,7 @@ function savedAcc(){try{return localStorage.getItem('tz_acc_'+MODE)}catch(e){ret
 function saveView(){try{if(S.acc&&!PUBLIC.includes(S.view)&&!FORMS.includes(S.view)&&!FREE.includes(S.view))sessionStorage.setItem('tz_view',JSON.stringify({v:S.view,p:S.param,t:S.tab,s:S.sub,me:S.me}))}catch(e){}}
 function loadView(){try{const o=JSON.parse(sessionStorage.getItem('tz_view')||'null');if(o&&o.me===S.me&&o.v){S.view=o.v;S.param=o.p||{};if(o.t)S.tab=o.t;if(o.s)S.sub=o.s}}catch(e){}}
 function render(){if(S.view!=='public'&&!S.acc&&GAS&&TOK&&!LOADED.a&&savedAcc()){document.getElementById('app').innerHTML=`<div class="resume"><img src="${LOGO.w}" alt="وتزوّدوا">${dhikrBox()}</div>`;return}
- if(!S.acc&&!PUBLIC.includes(S.view))S.view='login';if(S.acc&&!FREE.includes(S.view)&&!PUBLIC.includes(S.view)&&!me())S.view='roles';const V={login:vLogin,signup:vSignup,home:vHome,groupset:vGroupSet,newkind:vNewKind,day:vDayForm,trip:vTripForm,honor:vHonorForm,maeen:vMaeenForm,open:vOpen,prog:vProg,domains:vDomains,help:vHelp,domorder:vOrder,dompub:vPub,bulk:vBulk,domrebuild:vRebuild,domain:vDomain,signin:vSignin,adminsetup:vAdminSetup,claim:vClaim,roles:vRoles,addgroup:vAddGroup,hved:vHvEdit,extrep:vExtRep,public:vPublic,adminrep:vAdmin,accounts:vAdmin,domrep:vDomRep,admin:vAdmin,admingroup:vAdminGroup,share:vShare,jadwal:vJadwal,plansum:vPlanSum,taqweem:vTaqweem,maeencur:vMaeenCur,mueen:vMueen};
+ if(!S.acc&&!PUBLIC.includes(S.view))S.view='login';if(S.acc&&!FREE.includes(S.view)&&!PUBLIC.includes(S.view)&&!me())S.view='roles';const V={login:vLogin,signup:vSignup,home:vHome,groupset:vGroupSet,newkind:vNewKind,day:vDayForm,trip:vTripForm,honor:vHonorForm,maeen:vMaeenForm,open:vOpen,prog:vProg,domains:vDomains,help:vHelp,domorder:vOrder,dompub:vPub,bulk:vBulk,domrebuild:vRebuild,domain:vDomain,signin:vSignin,adminsetup:vAdminSetup,claim:vClaim,roles:vRoles,addgroup:vAddGroup,hved:vHvEdit,extrep:vExtRep,public:vPublic,adminrep:vAdmin,accounts:vAdmin,domrep:vDomRep,admin:vAdmin,admingroup:vAdminGroup,share:vShare,jadwal:vJadwal,plansum:vPlanSum,planadmin:vPlanAdmin,taqweem:vTaqweem,maeencur:vMaeenCur,mueen:vMueen};
  let h;try{h=(V[S.view]||vLogin)()}catch(err){console.error(err);const u=me();S.view=u?(u.role==='admin'?'admin':'home'):'login';S.param={};h=V[S.view]()}saveView();if(S.view!=='home'&&S.modal)h+=S.modal;if(S.lb)h+=lbHtml();document.getElementById('app').innerHTML=h;document.documentElement.classList.toggle('mopen',!!document.querySelector('.modal')||!!S.lb);if(typeof maybeTour==='function')maybeTour();if(typeof enhanceSel==='function')enhanceSel();
  if(S.focus!=null&&FORMS.includes(S.view)){const f=S.focus;S.focus=null;setTimeout(()=>{const its=document.querySelectorAll('.it');its[f]&&its[f].scrollIntoView({block:'start'})},40)}
 }
@@ -3794,6 +3799,37 @@ function vPlanSum(){const g=myGroup();if(!g)return vHome();const W=plWhere(g);
 function plPrint(g){let d=document.getElementById('jprint');if(d)d.remove();d=document.createElement('div');d.id='jprint';d.className='plpr';
  d.innerHTML=`<div class="jph"><div><b>ملخص الخطة</b><small>${esc(g.name)} · ${esc(STAGES[g.stage])}${plOn(g)?' · '+PL_N[+g.plan.n]:''}</small></div><img src="${LOGO.w}" alt=""></div>`+plSumHtml(g,1);document.body.appendChild(d);
  const old=document.title;document.title=('ملخص الخطة - '+g.name).replace(/[\\/:*?"<>|]+/g,' ');document.body.classList.add('jpr');let done=0;const fin=()=>{if(done++)return;document.body.classList.remove('jpr');document.title=old;d.remove()};window.addEventListener('afterprint',fin,{once:true});setTimeout(()=>{try{window.print()}catch(x){}setTimeout(fin,60000)},200)}
+// علامة «تم»: c.done{مفتاح:1} لكل فصل. مفتاح الميدان «ميدان|عنصر»، ومفتاح معين القيم «mn|رقم اللقاء|التاريخ»
+function jdDK(n,r){return n+'|'+r}
+function jdIsDone(c,k){return !!((c&&c.done)||{})[k]}
+function jdWkKeys(g,R,r){const L=[];if(r.off)return L;if(r.a)[...r.it.m,...r.it.w,...r.it.p].forEach(x=>L.push(jdDK(r.a.n,x.r)));(R.mn||[]).forEach((m,i)=>jdMeetRows(g,m).forEach(z=>{if(jdWk(z.d)===r.w)L.push('mn|'+i+'|'+z.d)}));return L}
+function jdProg(g){const c=jdCfg(g);if(!c.start)return null;const R=jdSemRows(g);const tw=jdWk(jdToday());let tot=0,dn=0,due=0,dd=0;
+ R.rows.forEach(r=>jdWkKeys(g,R,r).forEach(k=>{tot++;const x=jdIsDone(c,k);if(x)dn++;if(r.w<tw){due++;if(x)dd++}}));
+ return{tot,dn,due,dd,late:due-dd,pc:tot?Math.round(dn*100/tot):0}}
+function jdProgLine(g){const P=jdProg(g);if(!P||!P.tot)return'';const any=P.dn>0;
+ return `<div class="jdpg"><div class="row" style="gap:8px"><b class="grow">✓ الإنجاز ${an(P.pc)}٪</b><small>${an(P.dn)} من ${an(P.tot)}</small></div><div class="jdpgb"><i style="width:${P.pc}%"></i></div>${P.late>0&&any?`<small class="jdlate">${an(P.late)} من عناصر الأسابيع الماضية بلا «تم»</small>`:!any?`<small class="mut">المس الأسبوع في الجدول ثم ✓ عند كل ما نفّذته.</small>`:''}</div>`}
+async function jdDoneSet(g,keys,v){const c=Object.assign({},jdCfg(g));c.done=Object.assign({},c.done||{});keys.forEach(k=>{if(v)c.done[k]=1;else delete c.done[k]});jdSetCfg(g,c);PLC=null;rerender();await saveGroup(g)}
+// صفحة المدير: كل المجموعات، أين وصلت، ومن تأخر
+function plGrpRow(g){let W=null,P=null;try{W=plWhere(g);P=plWith(g.term,()=>jdProg(g))}catch(e){}const set=!!((g.jd||{})[g.term]||{}).start;
+ let sh=[];try{const T=plFlow(g);if(T)sh=T.filter(x=>!x.x&&x.cout.length&&x.t===g.term)}catch(e){}
+ const late=P&&P.late>0&&P.dn>0?P.late:0;const st=!set?['لم يُعدّ الجدول','n']:(late>=3||sh.length)?['متأخر','l']:['على الخطة','o'];
+ return{g,W,P,set,sh,late,st}}
+function vPlanAdmin(){const u=me();if(!u||u.role!=='admin')return vHome();const f=S.paSt||'';const gs=DB.groups.filter(g=>!f||g.stage===f).slice().sort((a,b)=>a.name.localeCompare(b.name,'ar'));
+ const R=gs.map(plGrpRow);const ord={l:0,n:1,o:2};R.sort((a,b)=>ord[a.st[1]]-ord[b.st[1]]);const cnt=k=>R.filter(x=>x.st[1]===k).length;
+ return `${appBar('متابعة الخطط','كل المجموعات','admin')}<div class="wrap jd">
+ <div class="chips" style="margin:10px 0">${[['','الكل'],...Object.entries(STAGES)].map(([k,v])=>`<button class="chip ${f===k?'on':''}" data-act="pastage" data-v="${k}">${esc(v)}</button>`).join('')}</div>
+ <div class="jdst">${[['l','متأخر'],['o','على الخطة'],['n','لم يُعدّ']].map(([k,l])=>`<button style="cursor:default"><b>${an(cnt(k))}</b><span>${l}</span></button>`).join('')}</div>
+ ${R.map(x=>{const g=x.g;const W=x.W;const n=W&&W.L?W.L.length:0;return `<div class="card pag ${x.st[1]}" data-act="go" data-to="admingroup" data-id="${g.id}"><div class="row" style="gap:8px;align-items:flex-start"><div class="grow"><b>${esc(g.name)}</b><small>${esc(STAGES[g.stage])} · ${esc(g.supervisor||'')} · ${plOn(g)?PL_N[+g.plan.n]:'فصل'}</small></div><span class="pagt ${x.st[1]}">${x.st[0]}</span></div>
+  ${W&&W.i>=0?`<div class="pagw">${W.st==='end'?'أنهى':'الميدان'} ${an(W.i+1)} من ${an(n)}: <b>${esc(domName(g.stage,W.cur))}</b></div><div class="plbar">${W.L.map((m,k)=>`<i class="${k<W.i||(k===W.i&&W.st==='end')?'d':k===W.i?'c':''}" style="--c:${JD_COL[k%JD_COL.length]}"></i>`).join('')}</div>`:''}
+  ${x.P&&x.P.tot?`<div class="pagw">الإنجاز ${an(x.P.pc)}٪ (${an(x.P.dn)} من ${an(x.P.tot)})${x.late?` · <b style="color:#b4443c">${an(x.late)} بلا «تم» من الماضي</b>`:''}</div>`:''}
+  ${x.sh.length?`<div class="pagw" style="color:#b4443c">↪ تزحزح: ${x.sh.map(t=>t.cout.map(n=>esc(domName(g.stage,n))).join('، ')).join('، ')}</div>`:''}</div>`}).join('')||'<div class="card empty">لا مجموعات.</div>'}
+ <p class="sm mut" style="margin:8px 2px">«متأخر»: ميدان تزحزح إلى فصل بعده، أو ثلاثة عناصر فأكثر من الأسابيع الماضية لم يُعلَّم عليها «تم».</p><div style="height:90px"></div></div>`}
+// تنبيه قبل يوم: لقاء الغد ومناسبته
+function jdRemind(g){const t1=jdAdd(jdToday(),1);const L=[];let x=null;try{x=jdCfg(g).start?calDayMap(g,t1,t1)[t1]:null}catch(e){}
+ calRange(t1,t1).filter(z=>z.f===t1).forEach(z=>L.push((z.t==='hol'?'🏖 ':z.t==='exam'?'📝 ':'📌 ')+z.n));
+ calEvOn(g,t1).filter(z=>z.f===t1).forEach(z=>L.push((CAL_EV[z.t]||CAL_EV.other)[1]+' '+z.n));
+ if(x){x.m.forEach(o=>L.push('📖 معين القيم ('+jdCohLab(g,o.m)+'): '+(o.r.t?JD_TR[o.r.t]+': '+((o.r.v[0][1]||[]).map(y=>an(y)).join('، ')||'مراجعة'):'مراجعة وتثبيت')));x.f.forEach(o=>o.its.filter(it=>it.k==='m'||it.k==='c').forEach(it=>L.push('🧭 '+it.title)))}
+ if(!L.length)return'';return `<button class="jdrem" data-act="clgo" data-d="${t1}"><b>🔔 غدًا ${JD_DAYS[jdD(t1).getDay()]}</b>${L.map(t=>`<span>${esc(t)}</span>`).join('')}</button>`}
 // أين وصل المشرف: ميادين السنة بالترتيب، والحالي منها
 function plWhere(g){const tw=jdWk(jdToday());const T=plFlow(g);let L,all=null,yl='',lab='';
  if(T){const ct=T.find(x=>x.t===g.term)||null;const h=ct?ct.h:T[0].h;const Y=T.filter(x=>x.h===h);L=[...new Set(Y.flatMap(x=>x.doms))];all=[...new Set(T.flatMap(x=>x.doms))];yl='السنة '+YN[+Y[0].cy];if(!ct)return{L,all,yl,cur:null,i:-1,pre:T[0].t}}
@@ -3928,7 +3964,8 @@ function jdSemTable(g,R,pr){const{mn,rows}=R;const ci={};R.P.doms.forEach((n,i)=
   const wk=`<td class="jdwc"${pr?'':` data-act="jdweek" data-w="${r.w}"`}>${r.off?'—':`<b>${esc(JD_ORD[r.wn]||an(r.wn))}</b>`}<small>${esc(jdRange(r.w))}</small><small class="jdg">${esc(jdRangeG(r.w))}</small>${r.off?'':jdWkTags(g,r.w)+jdClBtns(g,r.w,r.a,pr)}</td>`;
   if(r.off)return `<tr class="off">${wk}<td colspan="${nc-1}">${esc(jdOffLab(r.w))}${jdWkTagL(g,r.w).filter(x=>x[0]==='e').map(x=>` · ${esc(x[1])}`).join('')}</td></tr>`;
   const dc=r.span===0?'':`<td class="jddc" rowspan="${r.span}" ${!pr&&r.a?`data-act="go" data-to="domain" data-st="${g.stage}" data-n="${r.a.n}" style="--c:${ci[r.a.n]}"`:(r.a?`style="--c:${ci[r.a.n]}"`:'')}>${r.a?`<b>${esc(domName(g.stage,r.a.n))}</b>`:'<span class="mut">أسبوع حر</span>'}</td>`;
-  const bt=x=>pr||!r.a?esc(x.title):`<button class="jdlk" data-act="jdinfo" data-n="${r.a.n}" data-r="${x.r}">${esc(x.title)}</button>`;
+  const dk=x=>r.a&&jdIsDone(R.P.c,jdDK(r.a.n,x.r))?'<i class="jdck">✓</i>':'';
+  const bt=x=>dk(x)+(pr||!r.a?esc(x.title):`<button class="jdlk" data-act="jdinfo" data-n="${r.a.n}" data-r="${x.r}">${esc(x.title)}</button>`);
   return `<tr ${r.a?`style="--t:${jdTint(ci[r.a.n],.13)};--c:${ci[r.a.n]};--b:${jdTint(ci[r.a.n],.4)}"`:''} class="${r.a?'tn':''}${r.span>0?' ds':''}${!pr&&r.w===jdWk(jdToday())?' cur':''}">${wk}${dc}<td>${li(r.it.m,x=>`<small>${esc(x.k==='c'?'المسابقة':x.lab.replace(/^لقاء /,''))}:</small> ${bt(x)}`)}</td><td>${li(r.it.w,x=>bt(Object.assign({},x,{title:jdShort(x.title)})))}</td><td>${li(r.it.p,bt)}</td>${mn.length?`<td class="jdmc"${pr?'':` data-act="jdmninfo" data-w="${r.w}"`}>${li(r.mt,x=>{const[a,...b]=x.split('\n');return `<small class="jdmd">${esc(a)}</small>${esc(b.join(' '))}`})}</td>`:''}</tr>`}).join('')}</tbody></table>`}
 function jdSemView(g){const c=jdCfg(g);if(S.jdd||!c.start){if(!S.jdd){S.jdd=(!c.start&&calTermT(jdTerm(g)))||{start:c.start||'',end:c.end||'',off:(c.off||[]).slice()};if(!c.start){const x=plOn(g)&&plT(g,jdTerm(g));const pc=x&&x.c;if(pc){['fw','fpw','fd'].forEach(k=>{if(pc[k]!=null)S.jdd[k]=pc[k]})}}}
   const x=plOn(g)&&plT(g,jdTerm(g));
@@ -3937,7 +3974,7 @@ function jdSemView(g){const c=jdCfg(g);if(S.jdd||!c.start){if(!S.jdd){S.jdd=(!c.
  const ci={};P.doms.forEach((n,i)=>ci[n]=JD_COL[i%JD_COL.length]);let wn=0;
  const offN=P.weeks.filter(w=>w.off).length;
  return `${plCard(g)}<div class="card jdsum"><div class="grow"><b>${esc(jdH(c.start,1))} ← ${esc(jdH(c.end,1))}</b><small>${esc(jdGF(c.start))} ← ${esc(jdGF(c.end))}</small><small>${an(P.weeks.length)} أسبوعًا${offN?` · ${an(offN)} توقف`:''} · ${an(P.doms.length)} ميادين</small></div><button class="pill2" data-act="jdsetedit">تعديل</button></div>
- ${plNote(g,P)}
+ ${plNote(g,P)}${jdProgLine(g)}
  <div class="jdscroll">${jdSemTable(g,jdSemRows(g))}</div>
  <button class="jdhome" data-act="go" data-to="mueen"><span class="qi">📖</span><span class="grow"><b>مَعين القيم</b><small>${mn.length?an(mn.length)+' من لقاءات معين القيم · تعديل':'لقاءات معين القيم: غير مفعّلة'}</small></span>${ic('chev',16)}</button>
  <button class="jdhome" data-act="go" data-to="taqweem"><span class="qi">📅</span><span class="grow"><b>التقويم</b><small>الإجازات والاختبارات ولقاءاتك يومًا بيوم</small></span>${ic('chev',16)}</button>
@@ -3988,8 +4025,10 @@ function jdWeekSheet(g,w){const R=jdSemRows(g);const r=R.rows.find(x=>x.w===w);i
  const head=`<small class="mut">${r.off?'أسبوع توقف':'الأسبوع'}</small><h3 style="margin:2px 0 2px">${r.off?esc(jdOffLab(w)):esc(JD_ORD[r.wn]||an(r.wn))}</h3><small class="mut">الخميس <span class="nw">${esc(jdRange(w))}</span> · <span class="nw">${esc(jdRangeG(w))}</span></small>${jdWkTags(g,w)}`;
  if(r.off)return jdSheet(head,`<p class="sm mut">لا لقاءات في هذا الأسبوع.</p>${jdWaBtn(g,w)}`);
  const clb=jdClBtns(g,w,r.a,0,1);
- const bt=x=>`<button class="jdwi w${x.k}" data-act="jdinfo" data-n="${r.a.n}" data-r="${x.r}"><span>${x.ic}</span><span class="grow"><small>${esc(x.lab)}</small><b>${esc(x.title)}</b></span></button>`;
- const body=(r.a?`<button class="jdwd" data-act="go" data-to="domain" data-st="${g.stage}" data-n="${r.a.n}" style="--c:${ci[r.a.n]}"><b>${esc(domName(g.stage,r.a.n))} ‹</b><small>أسبوعه ${an(r.a.wi+1)} من ${an(jdFC(jdCfg(g),r.a.n).w)} · اضغط لبطاقة الميدان</small></button>${[...r.it.m,...r.it.w,...r.it.p].map(bt).join('')}`:`<p class="sm mut">أسبوع حر (مراجعة أو رحلة).</p>`)+jdMnWeek(g,w).map(o=>jdMnLine(g,o)).join('');
+ const cc=jdCfg(g);const ok=k=>`<button class="jdok ${jdIsDone(cc,k)?'on':''}" data-act="jddone" data-k="${esc(k)}" aria-label="تم">✓</button>`;
+ const bt=x=>`<div class="jdwr">${ok(jdDK(r.a.n,x.r))}<button class="jdwi w${x.k}" data-act="jdinfo" data-n="${r.a.n}" data-r="${x.r}"><span>${x.ic}</span><span class="grow"><small>${esc(x.lab)}</small><b>${esc(x.title)}</b></span></button></div>`;
+ const wks=jdWkKeys(g,R,r);const allD=wks.length&&wks.every(k=>jdIsDone(cc,k));
+ const body=(r.a?`<button class="jdwd" data-act="go" data-to="domain" data-st="${g.stage}" data-n="${r.a.n}" style="--c:${ci[r.a.n]}"><b>${esc(domName(g.stage,r.a.n))} ‹</b><small>أسبوعه ${an(r.a.wi+1)} من ${an(jdFC(jdCfg(g),r.a.n).w)} · اضغط لبطاقة الميدان</small></button>${[...r.it.m,...r.it.w,...r.it.p].map(bt).join('')}`:`<p class="sm mut">أسبوع حر (مراجعة أو رحلة).</p>`)+jdMnWeek(g,w).map(o=>`<div class="jdwr">${ok('mn|'+o.i+'|'+o.r.d)}${jdMnLine(g,o)}</div>`).join('')+(wks.length?`<button class="btn ${allD?'l':'g'} w s" style="margin-top:8px" data-act="jddonew" data-w="${w}" data-v="${allD?0:1}">${allD?'إلغاء «تم» للأسبوع كله':'✓ تم الأسبوع كله'}</button>`:'');
  return jdSheet(head,`${clb?`<div style="margin-top:8px">${clb}</div>`:''}<div class="jdwkc" style="box-shadow:none;border:0;padding:0;margin:8px 0 0">${body}</div><div style="margin-top:10px">${jdWaBtn(g,w)}</div>`)}
 function jdMnSheet(g,w,only){const L=jdMnWeek(g,w).filter(o=>only==null||o.i===only);if(!L.length)return'';
  const head=`<small class="mut">لقاءات معين القيم</small><h3 style="margin:2px 0 2px">الأسبوع ${esc(JD_ORD[(jdSemRows(g).rows.find(x=>x.w===w)||{}).wn]||'')}</h3>`;
@@ -4012,14 +4051,16 @@ function jdMntView(g){const c=jdCfg(g);const ms=c.mn&&c.mn.on?(c.mn.meets||[]):[
  `<div class="row" style="gap:8px"><button class="btn o grow" data-act="jdprint" data-v="mn">🖨️ طباعة</button><button class="btn o grow" data-act="jdxl">⬇️ تنزيل Excel</button></div><button class="btn l w s" style="margin-top:8px" data-act="go" data-to="mueen">⚙️ تعديل اللقاءات أو المقرر</button>`}
 function jdToday(){return window.JD_TODAY||jdS(new Date())}
 function jdWeekCard(g){const link=`<button class="btn l w s" style="margin-top:10px" data-act="go" data-to="jadwal">الجدول كاملًا ←</button>`;const c=jdCfg(g);
- const box=(h,b)=>`<section class="jdwkc"><div class="jdwkh"><span class="qi">${ic('cal',20)}</span><b class="grow">${h}</b></div>${calHolLine()}${b}${link}</section>`;
+ const box=(h,b)=>`<section class="jdwkc"><div class="jdwkh"><span class="qi">${ic('cal',20)}</span><b class="grow">${h}</b></div>${jdRemind(g)}${calHolLine()}${b}${link}</section>`;
  if(!c.start)return box('هذا الأسبوع',`<p class="sm mut" style="margin:6px 0 0">حدّد تواريخ الفصل في «الجدول» ليظهر هنا ما عليك هذا الأسبوع.</p>`);
  const R=jdSemRows(g);const t=jdToday();const tw=jdWk(t);const rows=R.rows;
  let i=rows.findIndex(r=>r.w===tw);let note='';
  if(i<0){if(rows.length&&tw<rows[0].w){i=0;note=`يبدأ الفصل ${esc(jdH(c.start,1))}`}else return box('هذا الأسبوع',`<p class="sm mut" style="margin:6px 0 0">انتهى الفصل. حدّد تواريخ الفصل القادم من «الجدول».</p>`)}
  let r=rows[i];if(r.off){let k=i+1;while(k<rows.length&&rows[k].off)k++;note=`هذا الأسبوع توقف: ${esc(jdOffLab(r.w))} (${esc(jdRange(r.w))})`+(k<rows.length?'، وهذا الأسبوع القادم:':'');if(k>=rows.length)return box('هذا الأسبوع',`<p class="sm" style="margin:6px 0 0">${note}</p>`);r=rows[k]}
  const ci={};R.P.doms.forEach((n,j)=>ci[n]=JD_COL[j%JD_COL.length]);
- const bt=x=>`<button class="jdwi w${x.k}" data-act="jdinfo" data-n="${r.a.n}" data-r="${x.r}"><span>${x.ic}</span><span class="grow"><small>${esc(x.lab)}</small><b>${esc(x.title)}</b></span></button>`;
+ const cc=jdCfg(g);const ok=k=>`<button class="jdok ${jdIsDone(cc,k)?'on':''}" data-act="jddone" data-k="${esc(k)}" aria-label="تم">✓</button>`;
+ const bt=x=>`<div class="jdwr">${ok(jdDK(r.a.n,x.r))}<button class="jdwi w${x.k}" data-act="jdinfo" data-n="${r.a.n}" data-r="${x.r}"><span>${x.ic}</span><span class="grow"><small>${esc(x.lab)}</small><b>${esc(x.title)}</b></span></button></div>`;
+ const wks=jdWkKeys(g,R,r);const allD=wks.length&&wks.every(k=>jdIsDone(cc,k));
  const mnNext=[];(R.mn||[]).forEach((m,j)=>{const rr=jdMeetRows(g,m).find(z=>z.d>=t);if(rr)mnNext.push(`<div class="jdwm"><b>📖 لقاء معين القيم: ${esc(JD_DAYS[+m.day||0])} ${esc(jdH(rr.d))}</b><span>${rr.t?esc(JD_TR[rr.t]+': '+((rr.v[0][1]||[]).map(x=>an(x)).join('، ')||'مراجعة')):'مراجعة وتثبيت'}</span></div>`)});
  const body=r.a?`<button class="jdwd" data-act="go" data-to="domain" data-st="${g.stage}" data-n="${r.a.n}" style="--c:${ci[r.a.n]}"><b>${esc(domName(g.stage,r.a.n))} ‹</b><small>أسبوعه ${an(r.a.wi+1)} من ${an(jdFC(jdCfg(g),r.a.n).w)} · اضغط لبطاقة الميدان</small></button>${[...r.it.m,...r.it.w,...r.it.p].map(bt).join('')}`:`<p class="sm mut">أسبوع حر (مراجعة أو رحلة).</p>`;
  const waB=`<div style="margin-top:10px">${jdWaBtn(g,r.w)}</div>`;return box(`${esc(note&&!r.off&&i===0&&tw<rows[0].w?'أول أسبوع':(note&&rows[i].off?'الأسبوع القادم':'هذا الأسبوع'))}: ${esc(JD_ORD[r.wn]||an(r.wn))}<small class="jdwdt">${esc(jdRange(r.w))} · ${esc(jdRangeG(r.w))}</small>`,`${note?`<div class="jdwn">${note}</div>`:''}${jdWkTags(g,r.w)}${jdClBtns(g,r.w,r.a,0,1)}${body}${mnNext.join('')}${waB}`)}
@@ -4331,6 +4372,7 @@ async function jdAct(a,D){const g=myGroup();
    if(!it.length){toast('لا يصح أن يكون مقرر «'+MSEC[k]+'» فارغًا');return true}
    const b=base[k];if(l.trim()!==b.label||JSON.stringify(it)!==JSON.stringify(b.items)){o[k]={label:l.trim()||b.label,items:it};ch=true}}
   if(ch)doc.ov[st][key]=o;else delete doc.ov[st][key];S.muEd=false;await jdSaveCurDoc(doc,'عدّل مقرر '+STAGES[st]+' '+key);return true}
+ if(a==='pastage'){S.paSt=D.v||'';rerender();return true}
  if(!g)return false;
  if(a.indexOf('pl')===0&&await plAct(a,D,g))return true;
  switch(a){
@@ -4339,6 +4381,8 @@ async function jdAct(a,D){const g=myGroup();
  case'muk':if(S.muEd){toast('احفظ أو ألغِ التعديل أولًا');return true}S.muK=D.v;rerender();return true;
  case'mucured':S.mcSt=g.stage;S.mcK=D.k;go('maeencur');return true;
  case'jdinfo':jdOpen(jdItemSheet(g,+D.n,D.r));return true;
+ case'jddone':{const k=D.k;const v=!jdIsDone(jdCfg(g),k);const w=(document.querySelector('[data-act=jddonew]')||{}).dataset;await jdDoneSet(g,[k],v);if(S.modal&&w&&w.w){S.modal=jdWeekSheet(g,w.w);rerender()}return true}
+ case'jddonew':{const R=jdSemRows(g);const r=R.rows.find(x=>x.w===D.w);if(!r)return true;await jdDoneSet(g,jdWkKeys(g,R,r),D.v==='1');if(S.modal){S.modal=jdWeekSheet(g,D.w);rerender()}return true}
  case'jdweek':jdOpen(jdWeekSheet(g,D.w));return true;
  case'jdmninfo':jdOpen(jdMnSheet(g,D.w,D.i==null||D.i===''?null:+D.i));return true;
  case'jdwkgo':S.jdTab='sem';S.jdd=null;S.jdT=null;go('jadwal');setTimeout(()=>{const r=document.querySelector('.jdt tr.cur');r&&r.scrollIntoView({block:'center'})},80);return true;
