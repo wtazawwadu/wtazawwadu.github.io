@@ -1108,6 +1108,8 @@ td.jdwc[data-act] b::after{content:' ‹';color:var(--mut);font-weight:400}
 .vm .hmvt{background:#00508f}.vm li{background:#e7eef7;color:#00406f}
 .vh .hmvt{background:#9a6817}.vh li{background:#f8f0e0;color:#6a470c}
 .hmch{display:flex;gap:6px;flex-wrap:wrap;position:relative;z-index:1}.hmch button{border:0;background:#ffffff26;color:#fff;border-radius:20px;padding:6px 12px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.hmchg{position:absolute;top:14px;left:14px;z-index:2;border:0;background:#ffffff2e;color:#fff;border-radius:20px;padding:6px 14px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.hmrl{background:var(--bg);border-radius:12px;padding:9px 12px;margin-top:8px}.hmrl b{color:var(--navy);font-size:14px}.hmrl p{margin:4px 0 0;font-size:13.5px;line-height:1.7}
 .hmsel{background:#fff;border-radius:14px;padding:8px;margin-bottom:10px;position:relative;z-index:1}
 .hmwc,.hmroad{background:#fff;border:1px solid var(--line);border-radius:20px;padding:12px 14px}
 .hmwh{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:0;font:inherit;text-align:start;cursor:pointer;color:var(--ink)}
@@ -3298,7 +3300,8 @@ async function pubRun(a,auds){const {st,n,e}=pubCtx();if(!(await pubFE())){toast
 async function pubAct(a,D){
  switch(a){
  case'pubopen':S.pubD=null;S.pubAiRes=null;S.pubAiIn='';S.pubAiNote='';S.pubAud='st';S.pubPg=0;S.pubSh=false;S.pubTab='c';go('dompub',{st:D.st,n:D.n});return true;
- case'hmrole':S.pubD=null;S.pubAiRes=null;S.pubAiIn='';S.pubAiNote='';S.pubAud='sp';S.pubPg=0;S.pubSh=false;S.pubTab='c';go('dompub',{st:D.st,n:D.n});try{const x=pubCtx();const R=pubPages(x.st,x.n,'sp',x.e,pubDraft());const i=R.keys.indexOf('sp2');if(i>0){S.pubPg=i;rerender()}}catch(e){}return true;
+ case'hmrole':jdOpen(hmRoleSheet(D.st,+D.n));return true;
+ case'hmrolefull':S.modal=null;S.pubD=null;S.pubAiRes=null;S.pubAiIn='';S.pubAiNote='';S.pubAud='sp';S.pubPg=0;S.pubSh=false;S.pubTab='c';go('dompub',{st:D.st,n:D.n});try{const x=pubCtx();const R=pubPages(x.st,x.n,'sp',x.e,pubDraft());const i=R.keys.indexOf('sp2');if(i>0){S.pubPg=i;rerender()}}catch(e){}return true;
  case'pubaud':S.pubAud=D.v;S.pubPg=0;pubRr();return true;
  case'pubdes':{const v=D.k==='n'?+D.v:D.v;S.pubD.design[D.k]=v;if(D.k==='n')S.pubD.design.cols=[];S.pubDirty=true;pubRr();return true}
  case'pubshuf':S.pubD.design.seed=(+S.pubD.design.seed||0)+1;S.pubD.design.cols=[];S.pubDirty=true;pubRr();return true;
@@ -4390,9 +4393,12 @@ function hmDom(g){const n=+g.domain;const ci=hmCi(g);const col=ci[n]||'#108078';
   wk=`<div class="hmwk"><span>الأسبوع <b>${an(k)}</b> من ${an(tot)}</span><span>${left<=0?'آخر أسبوع فيه':left===1?'يبقى أسبوع واحد':left===2?'يبقى أسبوعان':'يبقى '+an(left)+' أسابيع'}</span></div><div class="hmseg">${Array.from({length:tot},(_,i)=>`<i class="${i<k-1?'d':i===k-1?'n':''}"></i>`).join('')}</div>`}
  let zd='';try{const e=jdEff(g,n);const Z=hmZad(e);const cnt=Z.reduce((a,z)=>a+z.L.length,0);if(cnt){const zo=!!H.zd;
   zd=`<button class="hmzr" data-act="hmtog" data-k="zd"><span class="grow">الزاد القيمي والروافد <b>${an(cnt)}</b></span>${hmTog('zd',zo)}</button>${zo?`<div class="hmzp"><h4>القيم التي نتزود بها</h4>${Z.map(z=>`<div class="hmvg v${z.t}"><span class="hmvt">${z.n}</span><ul>${z.L.map(v=>`<li>${esc(v)}</li>`).join('')}</ul></div>`).join('')}</div>`:''}`}}catch(e){}
- return `<section class="hmdom" style="--c:${col}"><small>الميدان الحالي</small><h2><button data-act="go" data-to="domain" data-st="${g.stage}" data-n="${n}">${esc(domName(g.stage,n))}</button></h2>${wk}${jdMisBtn(g)}${zd}
+ return `<section class="hmdom" style="--c:${col}"><button class="hmchg" data-act="domopen">${open?'إغلاق':'تغيير'}</button><small>الميدان الحالي</small><h2><button data-act="go" data-to="domain" data-st="${g.stage}" data-n="${n}">${esc(domName(g.stage,n))}</button></h2>${wk}${jdMisBtn(g)}${zd}
  ${open?`<div class="dsel hmsel">${ysSel(g.stage,ysOf(g),'setys')}${domSel(g.stage,n,'setdom')}</div>`:''}
- <div class="hmch"><button data-act="hmrole" data-st="${g.stage}" data-n="${n}">دورك ‹</button><button data-act="go" data-to="domain" data-st="${g.stage}" data-n="${n}">بطاقة الميدان ‹</button><button data-act="opendomrep">تقرير الميدان ‹</button><button data-act="domopen">${open?'إغلاق':'تغيير'}</button></div></section>`}
+ <div class="hmch"><button data-act="hmrole" data-st="${g.stage}" data-n="${n}">دورك ‹</button><button data-act="go" data-to="domain" data-st="${g.stage}" data-n="${n}">بطاقة الميدان ‹</button><button data-act="opendomrep">تقرير الميدان ‹</button></div></section>`}
+function hmRoleSheet(st,n){const e=jdEff(myGroup(),n);if(!e)return'';let P=null;try{P=pubGet(st,n,e)}catch(x){}const sp=(P&&P.sp)||{};const M=(e.meet||[]).map((m,i)=>({m,t:String((sp.meet||[])[i]||'').trim()})).filter(x=>x.t);
+ const body=M.length?M.map((x,i)=>`<div class="hmrl"><b>${an(i+1)}. ${esc(x.m.title)}</b><p>${esc(x.t)}</p></div>`).join(''):`<p class="sm mut">لا يوجد نص «دورك» لهذا الميدان بعد.</p>`;
+ return jdSheet(`<small class="mut">دورك في الميدان</small><h3 style="margin:2px 0">${esc(domName(st,n))}</h3>`,body+`<button class="btn l w s" style="margin-top:10px" data-act="hmrolefull" data-st="${st}" data-n="${n}">المنشور كاملًا للطباعة والمشاركة</button>`)}
 function hmHol(){const h=calHolNext();if(!h)return'';return `<button class="hmhol" data-act="clgo" data-d="${h.on?jdToday():h.x.f}" data-v="1">🏖 ${h.on?`أنت في ${esc(h.x.n)}، ${h.n?'تنتهي '+calDaysTxt(h.n):'آخر يوم فيها اليوم'}`:`${esc(h.x.n)} ${calDaysTxt(h.n)}`}</button>`}
 function hmWeek(g){const c=jdCfg(g);const H=S.hm||{};const sec=b=>`<div class="sect"><h2>هذا الأسبوع</h2></div><section class="hmwc">${jdRemind(g)}${b}${hmHol()}</section>`;
  if(!c.start)return sec(`<p class="sm mut" style="margin:2px 0">حدّد تواريخ الفصل في «الجدول» ليظهر هنا ما عليك هذا الأسبوع.</p><button class="btn l w s" style="margin-top:8px" data-act="go" data-to="jadwal">الجدول</button>`);
