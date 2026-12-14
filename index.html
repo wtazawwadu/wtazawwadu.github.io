@@ -964,6 +964,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}.ghost
 .jdm .x2{border:0;background:transparent;color:#b3261e;font-weight:700;cursor:pointer}
 .jdcl{font-size:12.5px;color:var(--green);margin:8px 0}
 .plpick{padding:8px 10px}.plpr{display:flex;align-items:center;gap:8px;padding:4px 0}.plpr+.plpr{border-top:1px solid var(--line)}.plpr>b{min-width:78px;font-size:13.5px;color:var(--navy)}.plpr>b small{display:block;font-weight:400;color:#777;font-size:11px}.plpr .jdseg{flex:1;margin:0}.plpr .jdseg button{font-size:12.5px;padding:7px 4px}.blbrk{height:18px}#jprint .blbrk{break-before:page;height:0}.pmap th.pmy{cursor:pointer}.pmap th.pmy.sel{background:#184777;color:#fff}.pmap th.pmy .pmt{display:block}
+.jdts .jdtsr{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:6px}.jdtsd{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;padding:0 0 4px;font:inherit;cursor:pointer;text-align:start}.jdtsd b{color:#5b2a86}.jdtsd span{flex:1}.jdtsd small{color:#777}.cltg i.ct{background:#ece2f5;color:#5b2a86}.blT i.btt{color:#5b2a86}i.jdtsm{display:block;font-style:normal;font-size:10.5px;font-weight:700;color:#5b2a86;background:#ece2f5;border-radius:6px;padding:2px 4px;margin-top:4px;line-height:1.35}
 .jdlvs{display:flex;flex-direction:column;gap:6px}.jdlv{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:6px 10px}.jdlv button{width:32px;height:32px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-size:18px;font-weight:700;color:var(--navy);cursor:pointer}.jdlv .jdlvn{min-width:20px;text-align:center;font-size:17px}.jdlv .jdtr{min-width:42px}.jdnext{margin-top:10px;background:#eef5fb;border-inline-start:4px solid var(--navy);border-radius:8px;padding:8px 10px;font-weight:700;color:var(--navy);font-size:14px}.jdpromo{border:2px solid #9a6817;background:#fff8ea}.jdmsum .jdmsr{padding:6px 0;border-bottom:1px solid var(--line)}.jdmsum .jdmsr small{display:block;color:#555}.jdm .chip small{font-weight:400;opacity:.75}
 .jdcnts{display:flex;flex-direction:column;gap:6px}.jdcnt{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:5px 10px}.jdcnt button{width:34px;height:34px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-size:18px;font-weight:700;color:var(--navy);cursor:pointer}.jdcnt b{min-width:22px;text-align:center}
 .jdtr{font-size:12px;padding:1px 7px;border-radius:8px;margin-inline-end:4px;color:#fff}.jdtr.tquran{background:#108078}.jdtr.thadith{background:#00508f}.jdtr.tseerah{background:#9a6817}.jdmr.rv{background:#f7f8fa}
@@ -3899,6 +3900,7 @@ function vPlanAdmin(){const u=me();if(!u||u.role!=='admin')return vHome();const 
 function jdRemind(g){const t1=jdAdd(jdToday(),1);const L=[];let x=null;try{x=jdCfg(g).start?calDayMap(g,t1,t1)[t1]:null}catch(e){}
  calRange(t1,t1).filter(z=>z.f===t1).forEach(z=>L.push((z.t==='hol'?'🏖 ':z.t==='exam'?'📝 ':'📌 ')+z.n));
  calEvOn(g,t1).filter(z=>z.f===t1).forEach(z=>L.push((CAL_EV[z.t]||CAL_EV.other)[1]+' '+z.n));
+ try{tsList(g).filter(z=>z.d===t1).forEach(z=>L.push('🎙 '+tsLab(g)+': '+tsAmt(g,z).map(a=>(a.coh?a.coh+': ':'')+a.txt).join(' | ')))}catch(e){}
  if(x){x.m.forEach(o=>L.push('📖 معين القيم ('+jdCohLab(g,o.m)+'): '+(o.r.t?JD_TR[o.r.t]+': '+((o.r.v[0][1]||[]).map(y=>an(y)).join('، ')||'مراجعة'):'مراجعة وتثبيت')));x.f.forEach(o=>o.its.filter(it=>it.k==='m'||it.k==='c').forEach(it=>L.push('🧭 '+it.title)))}
  if(!L.length)return'';return `<button class="jdrem" data-act="clgo" data-d="${t1}"><b>🔔 غدًا ${JD_DAYS[jdD(t1).getDay()]}</b>${L.map(t=>`<span>${esc(t)}</span>`).join('')}</button>`}
 // أين وصل المشرف: ميادين السنة بالترتيب، والحالي منها
@@ -4052,7 +4054,8 @@ function jdMnRows(g){const R=jdSemRows(g);const ms=R.mn;const mr=ms.map(m=>{cons
 function jdMnTable(g,pr){const{ms,rows,one}=jdMnRows(g);const n=ms.length;const fq=m=>m.freq==='alt'?' · أسبوع وأسبوع':'';
  return `<table class="${pr?'jpt jpmn':'jdt jdmt'}" style="${pr?'':`width:${96+150*n}px;min-width:100%;table-layout:fixed`}"><thead><tr><th style="background:#184777;width:${pr?80:96}px">${one!=null?'التاريخ'+`<small>${JD_DAYS[one]}</small>`:'الأسبوع'}</th>${ms.map((m,i)=>`<th style="background:${JD_MHC[i%3]}">${esc(JD_DAYS[+m.day||0])}: ${esc(jdCohLab(g,m))}${m.freq==='alt'?'<small>أسبوع وأسبوع</small>':''}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>{
   const dd=one!=null?jdAdd(r.w,one):(r.off?null:jdAdd(r.w,4));
-  const wk=`<td class="jdwc"${pr?'':` data-act="jdweek" data-w="${r.w}"`}>${r.off?'<b>توقف</b>':`<b>${esc(JD_ORD[r.wn]||an(r.wn))}</b>`}${dd?`<small>${esc(jdHD(dd))}</small><small class="jdg">${esc(jdG(dd))}</small>`:''}</td>`;
+  const tg=r.off?'':tsList(g).filter(x=>x.w===r.w).map(x=>`<i class="jdtsm">🎙 ${esc(tsLab(g).replace('تسميع ','تسميع: '))}<br>${esc(JD_DAYS[jdD(x.d).getDay()])}</i>`).join('');
+  const wk=`<td class="jdwc"${pr?'':` data-act="jdweek" data-w="${r.w}"`}>${r.off?'<b>توقف</b>':`<b>${esc(JD_ORD[r.wn]||an(r.wn))}</b>`}${dd?`<small>${esc(jdHD(dd))}</small><small class="jdg">${esc(jdG(dd))}</small>`:''}${tg}</td>`;
   if(r.off)return `<tr class="off">${wk}<td colspan="${n}">${esc(jdOffLab(r.w))}</td></tr>`;
   return `<tr>${wk}${r.c.map((x,ci)=>!x?'<td></td>':`<td class="jdmc"${pr?'':` data-act="jdmninfo" data-w="${r.w}" data-i="${ci}"`} style="${x.t?`--c:${JD_TRC[x.t]};background:${jdTint(JD_TRC[x.t],.12)}`:''}"><b>${esc(x.tr)}</b>${x.cur?`<div>${esc(x.cur)}</div>`:''}${one==null?`<small class="jdmd">${esc(JD_DAYS[jdD(x.d).getDay()])} ${esc(jdHD(x.d))}</small>`:''}${(()=>{const h=calOn(x.d,CAL_OFF);return h.length?`<small class="clx">⚠ ${esc(h[0].n)}</small>`:''})()}</td>`).join('')}</tr>`}).join('')}</tbody></table>`}
 function jdTint(h,a){const n=parseInt(h.slice(1),16);const r=n>>16&255,g=n>>8&255,b=n&255;const m=c=>Math.round(c*a+255*(1-a));return '#'+[m(r),m(g),m(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
@@ -4110,7 +4113,7 @@ function blHtml(g){const c=jdCfg(g);if(!c.start)return'';const t=jdTerm(g);const
  const li=L=>L.length?L.map(x=>`<div>${esc(x)}</div>`).join(''):'';
  const rows=R.rows.map(r=>{const wk=`<td class="blw"><b>${r.off?'—':esc(JD_ORD[r.wn]||an(r.wn))}</b><small>${esc(jdRange(r.w))}</small><small>${esc(jdRangeG(r.w))}</small></td>`;
   if(r.off){const h=calRange(r.w,jdAdd(r.w,4),CAL_OFF);const ex=h.length&&h.every(x=>x.t==='exam');const ev=calEvOn(g,r.w,jdAdd(r.w,6)).map(x=>(CAL_EV[x.t]||CAL_EV.other)[1]+' '+x.n);return `<tr class="${ex?'blx':'blo'}">${wk}<td colspan="${nc-1}">${ex?'📝 ':'🏖 '}${esc(jdOffLab(r.w))}${ev.length?' – '+esc(ev.join('، ')):''}</td></tr>`}
-  const tags=jdWkTagL(g,r.w).filter(x=>x[0]==='e'||x[0]==='o'||x[0]==='h'||x[0]==='x').map(x=>`<i class="bt${x[0]}">${esc(x[1])}</i>`).join('');
+  const tags=jdWkTagL(g,r.w).filter(x=>x[0]==='e'||x[0]==='o'||x[0]==='h'||x[0]==='x'||x[0]==='t').map(x=>`<i class="bt${x[0]}">${esc(x[1])}</i>`).join('');
   const dc=r.span===0?'':`<td class="bldm" rowspan="${r.span}" style="--c:${r.a?ci[r.a.n]:'#6b7b86'};--d:${r.a?jdTint(ci[r.a.n],.24):'#eef1f3'}">${r.a?esc(domName(g.stage,r.a.n)):'أسبوع حر'}</td>`;
   const mt=(r.mt||[]).map(x=>{const[a,...b]=x.split('\n');return a.split(' ')[0]+': '+b.join(' ')});
   return `<tr style="${r.a?`--t:${jdTint(ci[r.a.n],.12)}`:''}" class="${r.a?'blt':''}">${wk}${dc}<td>${li(r.it.m.map(x=>x.title))}${tags}${!r.a&&jdFN(c,r.w)?`<div>📝 ${esc(jdFN(c,r.w))}</div>`:''}</td><td>${li(r.it.p.map(x=>x.title))}</td>${hasM?`<td class="blmn">${li(mt)}</td>`:''}</tr>`}).join('');
@@ -4131,7 +4134,7 @@ function blPrint(g){let d=document.getElementById('jprint');if(d)d.remove();d=do
 // بطاقة الأسبوع: صورة تُرسل لولي الأمر
 function bwData(g,w){const R=jdSemRows(g);const r=R.rows.find(x=>x.w===w);if(!r)return null;const ci={};R.P.doms.forEach((n,j)=>ci[n]=JD_COL[j%JD_COL.length]);
  const soon=[...calRange(w,jdAdd(w,13)).filter(x=>x.t!=='s1'&&x.t!=='s2'&&x.t!=='e1'&&x.t!=='e2').map(x=>(x.t==='hol'?'🏖 ':x.t==='exam'?'📝 ':'📌 ')+x.n+' – '+jdH(x.f)),...calEvOn(g,w,jdAdd(w,13)).map(x=>(CAL_EV[x.t]||CAL_EV.other)[1]+' '+x.n+' – '+jdH(x.f))];
- return{r,col:r.a?ci[r.a.n]:'#184777',dom:r.a?domName(g.stage,r.a.n):'',mn:jdMnWeek(g,w),soon:[...new Set(soon)].slice(0,3)}}
+ const ts=tsList(g).filter(x=>x.w===w).map(x=>tsLine(g,x));return{r,col:r.a?ci[r.a.n]:'#184777',dom:r.a?domName(g.stage,r.a.n):'',mn:jdMnWeek(g,w),soon:[...new Set(ts.concat(soon))].slice(0,3)}}
 async function bwCanvas(g,w){const D=bwData(g,w);if(!D)return null;try{await document.fonts.ready}catch(x){}const W=1080;const c=document.createElement('canvas');const x=c.getContext('2d');
  const F=(sz,wt)=>`${wt||400} ${sz}px Plex, system-ui, sans-serif`;const lines=[];const r=D.r;
  const add=(t,o)=>lines.push(Object.assign({t},o||{}));
@@ -4311,7 +4314,7 @@ function jdCurForm(st,key){const cur=maeenCur(st,key)||{};const ov=((jdCurDoc().
  <div class="row" style="gap:8px"><button class="btn g grow" data-act="mcsave">حفظ المقرر</button>${ov?`<button class="btn d" data-act="mcreset">إرجاع الأصل</button>`:''}<button class="btn l" data-act="mued">إلغاء</button></div>`}
 function jdMnView(g){const c=jdCfg(g);const mn=c.mn||{};const on=!!mn.on;const ms=mn.meets||[];
  let h=`<div class="card jdsum"><div class="grow"><b>لقاءات معين القيم</b><small>التفسير والحديث والسيرة، من لقاء إلى أربعة لقاءات</small></div><button class="jdtog ${on?'on':''}" data-act="jdmnon" aria-label="تشغيل"><i></i></button></div>`;
- if(!on)return h+`<p class="sm mut jdlead">شغّله إن كانت لمجموعتك لقاءات معين القيم.</p>`;
+ if(!on)return h+`<p class="sm mut jdlead">شغّله إن كانت لمجموعتك لقاءات معين القيم.</p>`+tsView(g);
  if(!c.start)h+=`<div class="warn">حدّد تواريخ الفصل في «جدول الفصل» ليتوزع المقرر على التواريخ.</div>`;
  if(jdSemNo(g)===1&&mn.pv&&!mn.pr)h+=`<div class="card jdpromo"><b>سنة جديدة: كل صف يأخذ المستوى التالي من منهجه؟</b><p class="sm mut" style="margin:4px 0 8px">ارتقى الطلاب صفًّا، فيأخذ ${esc(gsh(g,2))} منهج ${esc(gsh(g,1))} بمستواه التالي، و${esc(gsh(g,3))} منهج ${esc(gsh(g,2))}، ويبدأ ${esc(gsh(g,1))} الجديد من المستوى ١.</p><div class="row" style="gap:8px"><button class="btn g grow" data-act="jdmpromo" data-v="1">نعم</button><button class="btn l" data-act="jdmpromo" data-v="0">لا، أبقها</button></div></div>`;
  const sig=ms.map(m=>(m.coh||[]).length?mnSig(m):null);const owner=v=>ms.findIndex(o=>((o.coh||[]).includes('all')?[1,2,3]:(o.coh||[])).includes(v));
@@ -4331,6 +4334,7 @@ function jdMnView(g){const c=jdCfg(g);const mn=c.mn||{};const on=!!mn.on;const m
   ${c.start&&coh.length&&tr.length?`<div class="jdnext">${esc(jdMnNextTxt(g,m))}</div>`:''}
   ${!coh.length?`<p class="sm mut">اختر الصف الذي يحضر هذا اللقاء.</p>`:twin>=0?`<p class="sm mut">منهجه وموعده مثل اللقاء ${an(twin+1)}، فلهما جدول واحد هناك.</p>`:c.start?jdMeetTable(g,m)+(tr.length?`<div class="row" style="gap:8px;margin-top:8px"><button class="btn o grow s" data-act="jdmprint" data-i="${i}">🖨️ طباعة / PDF</button><button class="btn o grow s" data-act="jdmxl" data-i="${i}">📊 Excel</button></div>`:''):''}</div>`}).join('');
  if(ms.length<4)h+=`<button class="btn o w" data-act="jdmadd">＋ إضافة لقاء</button>`;
+ h+=tsView(g);
  const L=jdMnList(c);if(L.length)h+=`<div class="card jdmsum"><b>الخلاصة</b>${L.map(m=>{const lv=mnLv(m);const tr=(m.tr||[]).filter(t=>MSEC[t]);return `<div class="jdmsr"><b>${esc(jdCohLab(g,m))}</b><small>${esc(JD_DAYS[+m.day||0])}، ${m.freq==='alt'?'أسبوع وأسبوع':'كل أسبوع'}، ${m.mode==='one'?'مسار واحد':'تناوب'}: ${tr.map(t=>JD_TRS[t]+' '+an(lv[t]||1)).join('، ')}${c.start?' – '+an(jdMeetRows(g,m).filter(r=>r.t).length)+' لقاءً':''}</small></div>`}).join('')}<p class="sm mut" style="margin:6px 0 0">${L.length===1?'جدول لقاءات واحد':'جداول لقاءات: '+an(L.length)}</p></div>`;
  if(L.length&&c.start)h+=`<div class="jdh" style="margin:16px 2px 6px">جدول اللقاءات كلها</div><p class="sm mut" style="margin:0 2px 6px">سطر لكل أسبوع، وعمود لكل لقاء.</p><div class="jdscroll">${jdMnTable(g)}</div><div class="row" style="gap:8px;margin-top:8px"><button class="btn o grow s" data-act="jdprint" data-v="mn">🖨️ طباعة / PDF</button><button class="btn o grow s" data-act="jdmxlall">📊 Excel</button></div>`;
  if(jdCanCur())h+=`<button class="btn l w s" style="margin-top:8px" data-act="go" data-to="maeencur">✏️ تعديل المقررات</button>`;
@@ -4418,7 +4422,36 @@ function calSpanG(x){const a=x.f,b=x.to||x.f;return a===b?jdGF(a):`${jdGF(a)} �
 // الأسبوع في الجدول: إجازات واختبارات أيام الدراسة، والمناسبات، ومناسبات المجموعة
 function jdWkCal(g,w){const h=calRange(w,jdAdd(w,4),CAL_OFF);const o=calRange(w,jdAdd(w,6),['occ']).filter(x=>!h.some(y=>y.f<=x.f&&y.to>=x.f));return{h,o,e:calEvOn(g,w,jdAdd(w,6)),full:calWkFull(w)}}
 function jdOffLab(w){const h=calRange(w,jdAdd(w,4),CAL_OFF);return h.length?h.map(x=>x.n).join('، '):'توقف'}
-function jdWkTagL(g,w){const k=jdWkCal(g,w);return[...k.h.map(x=>[x.t==='exam'?'x':'h',(x.t==='exam'?'📝 ':'🏖 ')+x.n]),...k.o.map(x=>['o','📌 '+x.n]),...k.e.map(x=>['e',(CAL_EV[x.t]||CAL_EV.other)[1]+' '+x.n])]}
+// التسميع: c.ts={on,n:1-4,day,ty:[quran,hadith,nazm],w:{رقم:أسبوع},nt}؛ يُضاف إلى البرنامج ولا يحل محل الدرس
+const TS_T={quran:'القرآن',hadith:'الحديث',nazm:'المنظومة'};
+function tsCfg(c){const t=(c&&c.ts)||{};return{on:!!t.on,n:Math.min(4,Math.max(1,+t.n||3)),day:t.day==null?4:+t.day,ty:(t.ty&&t.ty.length?t.ty:['quran','hadith']).filter(k=>TS_T[k]),w:t.w||{},nt:t.nt||''}}
+let TSC=null,TSK='';
+function tsList(g){const c=jdCfg(g);const T=tsCfg(c);if(!T.on||!c.start)return[];const key=g.id+'|'+jdTerm(g)+'|'+JSON.stringify(c)+'|'+EDV;if(TSK===key)return TSC;
+ const P=jdPlan(g);const W=P.weeks.filter(w=>!w.off&&!calOn(jdAdd(w.d,T.day),['exam']).length).map(w=>w.d);let out=[];
+ if(W.length)for(let k=1;k<=T.n;k++){const i=Math.max(0,Math.round(k*W.length/T.n)-1);const w=T.w[k]||W[i];out.push({k,w,d:jdAdd(w,T.day)})}
+ out.sort((a,b)=>a.d<b.d?-1:1);out=out.map((x,i)=>Object.assign(x,{from:i?out[i-1].d:'',i}));TSK=key;TSC=out;return out}
+function tsLab(g){const T=tsCfg(jdCfg(g));return 'تسميع '+T.ty.map(k=>TS_T[k]).join(' و')}
+function tsSpan(L){if(!L.length)return'';const a=L.map(x=>an(String(x).replace(' (تابع)','')));const u=[...new Set(a)];return u.length<=3?u.join('، '):u[0]+' … '+u[u.length-1]}
+// مقدار القرآن والحديث: ما دُرس منذ التسميع السابق، لكل لقاء
+function tsAmt(g,x){const T=tsCfg(jdCfg(g));const out=[];jdMnList(jdCfg(g)).forEach(m=>{const by={};jdMeetRows(g,m).forEach(r=>{if(r.t&&T.ty.includes(r.t)&&r.d<x.d&&r.d>=x.from)(by[r.t]=by[r.t]||[]).push(...(r.v[0][1]||[]))});
+ const p=['quran','hadith'].filter(t=>by[t]&&by[t].length).map(t=>TS_T[t]+': '+tsSpan(by[t]));if(p.length)out.push({coh:jdCohLab(g,m),txt:p.join('؛ ')})});
+ if(T.ty.includes('nazm'))out.push({coh:'',txt:'المنظومة'+(T.nt?': '+T.nt:'')});return out}
+function tsLine(g,x){return '🎙 '+tsLab(g)+' – '+JD_DAYS[jdD(x.d).getDay()]+' '+jdH(x.d)}
+function tsView(g){const c=jdCfg(g);const T=tsCfg(c);
+ let h=`<div class="card jdts"><div class="row" style="align-items:center"><div class="grow"><b>🎙 التسميع</b><small class="mut" style="display:block">يُضاف إلى البرنامج، ويظهر في الجدول والنشرة وبطاقة الأسبوع</small></div><button class="jdtog ${T.on?'on':''}" data-act="jdtson" aria-label="تشغيل"><i></i></button></div>`;
+ if(!T.on)return h+'</div>';
+ h+=`<label class="f">ماذا يُسمَّع</label><div class="chips">${Object.entries(TS_T).map(([k,v])=>`<button class="chip ${T.ty.includes(k)?'on':''}" data-act="jdtsty" data-v="${k}">${v}</button>`).join('')}</div>
+ ${T.ty.includes('nazm')?`<input class="in" style="margin-top:6px" data-tsnt="1" placeholder="المنظومة: ما يُسمَّع منها (اختياري)" value="${esc(T.nt)}">`:''}
+ <label class="f">كم مرة في الفصل</label><div class="chips">${[1,2,3,4].map(k=>`<button class="chip ${T.n===k?'on':''}" data-act="jdtsn" data-v="${k}">${an(k)}</button>`).join('')}</div>
+ <label class="f">اليوم</label><div class="chips">${[0,1,2,3,4,5,6].map(d=>`<button class="chip ${T.day===d?'on':''}" data-act="jdtsday" data-v="${d}">${JD_DAYS[d]}</button>`).join('')}</div>`;
+ if(!c.start)return h+`<p class="sm mut">حدّد تواريخ الفصل لتظهر مواعيد التسميع.</p></div>`;
+ const L=tsList(g);const rows=jdSemRows(g).rows;
+ h+=`<label class="f">المواعيد <small class="mut" style="font-weight:400">(موزعة على الفصل بالتساوي، والمس الموعد لتغيير أسبوعه)</small></label>`+L.map(x=>{const wn=(rows.find(r=>r.w===x.w)||{}).wn;return `<div class="jdtsr"><button class="jdtsd" data-act="jdtswopen" data-k="${x.k}"><b>التسميع ${an(x.i+1)}</b><span>${esc(JD_DAYS[jdD(x.d).getDay()])} ${esc(jdHD(x.d))}</span><small>${wn?'الأسبوع '+esc(JD_ORD[wn]||an(wn)):''} ‹</small></button>${tsAmt(g,x).map(a=>`<div class="sm">${a.coh?`<b>${esc(a.coh)}:</b> `:''}${esc(a.txt)}</div>`).join('')||'<div class="sm mut">لم يُدرس شيء قبله بعد</div>'}</div>`}).join('');
+ return h+'</div>'}
+function tsWeekSheet(g,k){const T=tsCfg(jdCfg(g));const x=tsList(g).find(z=>z.k===k);const rows=jdSemRows(g).rows.filter(r=>!r.off);
+ return jdSheet(`<h3 style="margin:2px 0">أسبوع التسميع</h3>`,`<div class="chips">${rows.map(r=>`<button class="chip ${x&&x.w===r.w?'on':''}" data-act="jdtsw" data-k="${k}" data-v="${r.w}">${esc(JD_ORD[r.wn]||an(r.wn))} <small>${esc(jdHD(jdAdd(r.w,T.day)))}</small></button>`).join('')}</div>${T.w[k]?`<button class="btn l w s" style="margin-top:10px" data-act="jdtsw" data-k="${k}" data-v="">الرجوع إلى التوزيع التلقائي</button>`:''}`)}
+function jdTs(g){const c=Object.assign({},jdCfg(g));c.ts=Object.assign({on:false},c.ts||{});c.ts.w=Object.assign({},c.ts.w||{});return c}
+function jdWkTagL(g,w){const k=jdWkCal(g,w);return[...k.h.map(x=>[x.t==='exam'?'x':'h',(x.t==='exam'?'📝 ':'🏖 ')+x.n]),...k.o.map(x=>['o','📌 '+x.n]),...k.e.map(x=>['e',(CAL_EV[x.t]||CAL_EV.other)[1]+' '+x.n]),...tsList(g).filter(x=>x.w===w).map(x=>['t','🎙 '+tsLab(g)+' – '+JD_DAYS[jdD(x.d).getDay()]])]}
 function jdWkTags(g,w){const L=jdWkTagL(g,w);return L.length?`<span class="cltg">${L.map(([c,n])=>`<i class="c${c}">${esc(n)}</i>`).join('')}</span>`:''}
 // نقل لقاء وافق إجازة: c.mv['f:تاريخ' أو 'm:تاريخ'] = التاريخ الجديد، أو 'k' للإبقاء
 function jdMvTo(c,k,d){const v=((c&&c.mv)||{})[k+':'+d];return v&&v!=='k'?v:d}
@@ -4680,6 +4713,12 @@ async function jdAct(a,D){const g=myGroup();
   XL.download('معين القيم '+jdCohLab(g,m)+' '+g.name,[{name:'لقاء معين القيم',rows,widths:[16,22,40],merges:[]}]);return true}
  case'jdmxlall':{const sh=jdExcelSheets(g);const m=sh&&sh.find(x=>x.name==='جدول معين القيم');if(!m){toast('لا لقاءات');return true}XL.download('لقاءات معين القيم '+g.name,[m]);return true}
  case'jdmpromo':{const c=jdMn(g);if(D.v==='1'){c.mn.meets.forEach(m=>{m.coh=((m.coh||[]).includes('all')?[1,2,3]:(m.coh||[])).map(x=>x+1).filter(x=>x<=3)});c.mn.meets=c.mn.meets.filter(m=>m.coh.length);if(c.mn.meets.length<4)c.mn.meets.push(jdNewMeet(g,[1]));else c.mn.meets[0].coh=[1].concat(c.mn.meets[0].coh).sort();toast('أخذ كل صف منهج الصف الذي قبله، وبدأ '+gsh(g,1)+' الجديد من المستوى ١')}c.mn.pr=1;jdSetCfg(g,c);await jdSave(g);rerender();return true}
+ case'jdtson':case'jdtsn':case'jdtsday':case'jdtsty':case'jdtsw':{const c=jdTs(g);const t=c.ts;
+  if(a==='jdtson')t.on=!t.on;if(a==='jdtsn'){t.n=+D.v;t.w={}}if(a==='jdtsday')t.day=+D.v;
+  if(a==='jdtsty'){const ty=tsCfg(c).ty.slice();const i=ty.indexOf(D.v);if(i>=0){if(ty.length===1){toast('اختر نوعًا واحدًا على الأقل');return true}ty.splice(i,1)}else ty.push(D.v);t.ty=Object.keys(TS_T).filter(k=>ty.includes(k))}
+  if(a==='jdtsw'){if(D.v)t.w[+D.k]=D.v;else delete t.w[+D.k];S.modal=null;if(S.modalH){S.modalH=false;S.skipPop=true;history.back()}}
+  jdSetCfg(g,c);await jdSave(g);rerender();return true}
+ case'jdtswopen':jdOpen(tsWeekSheet(g,+D.k));return true;
  case'jdmnon':{const c=jdMn(g);c.mn.on=!c.mn.on;if(c.mn.on&&!c.mn.meets.length)c.mn.meets.push(jdNewMeet(g));jdSetCfg(g,c);await jdSave(g);rerender();return true}
  case'jdmadd':{const c=jdMn(g);if(c.mn.meets.length>=4)return true;c.mn.meets.push(jdNewMeet(g,[]));jdSetCfg(g,c);await jdSave(g);rerender();return true}
  case'jdmdel':{const c=jdMn(g);c.mn.meets.splice(+D.i,1);if(!c.mn.meets.length)c.mn.on=false;jdSetCfg(g,c);await jdSave(g);rerender();return true}
@@ -4701,6 +4740,7 @@ document.addEventListener('change',async ev=>{const el=ev.target;if(!el||!el.dat
   const pk='_h'+k;const cur=Object.assign({},S.jdd[k]?jdHP(S.jdd[k]):{},S.jdd[pk]||{});const hp=Object.assign(cur,{[el.dataset.p]:+el.value});S.jdd[pk]=hp;
   if(hp.y&&hp.m&&hp.d){const g=jdFromH(hp.y,hp.m,hp.d);if(g)S.jdd[k]=g}rerender();return}
  if(el.dataset.jdcur!=null){const g=myGroup();if(!g)return;const c=jdMn(g);const m=c.mn.meets[+el.dataset.jdcur];if(!m)return;m.cur=el.value;jdSetCfg(g,c);await jdSave(g);rerender();return}
+ if(el.dataset.tsnt!=null){const g=myGroup();if(!g)return;const c=jdTs(g);c.ts.nt=el.value.trim();jdSetCfg(g,c);await jdSave(g);rerender();return}
  if(el.dataset.mcacc!=null){const u=me();if(!u||u.role!=='admin')return;const doc=deep(jdCurDoc());const s=new Set(doc.eds||[]);if(el.checked)s.add(el.dataset.mcacc);else s.delete(el.dataset.mcacc);doc.eds=[...s];await jdSaveCurDoc(doc,(el.checked?'منح':'سحب')+' صلاحية المقررات: '+el.dataset.mcacc);return}
 });
 document.addEventListener('click',async e=>{
