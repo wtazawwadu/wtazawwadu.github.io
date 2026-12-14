@@ -1086,6 +1086,14 @@ td.jdwc[data-act] b::after{content:' ‹';color:var(--mut);font-weight:400}
 .jdaddp{margin-top:8px;border-style:dashed}
 .btn.wa{background:#25d366;color:#fff;border-color:#25d366;display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
 .jdfill{margin-top:10px;background:#e2f2ec;color:#1f6f5c;border-radius:10px;padding:8px 10px;font-size:12.5px;font-weight:600}
+.accn{display:flex;align-items:center;gap:10px;background:#fff8e6;border:1px solid #ecdcb3;border-radius:14px;padding:10px 12px;margin:0 0 10px}
+.accn>span{font-size:20px}.accn b{display:block;font-size:14px;color:#5a3d06}.accn small{display:block;font-size:12px;color:#7a5a20;line-height:1.5}
+.accn.v{background:#eef6fb;border-color:#cfe2ef}.accn.v b{color:var(--navy)}.accn.v small{color:var(--mut)}
+.mbr{border-top:1px solid var(--line);padding:10px 0}.mbr:first-of-type{border-top:0}
+.mbh{display:flex;align-items:center;gap:10px}.mbh .la{width:36px;height:36px;border-radius:10px;background:#e2f2f3;color:#0b5463;border:0;display:flex;align-items:center;justify-content:center;font:700 16px Amiri,Plex;flex-shrink:0}.mbh .la.adm{background:#0f5c70;color:#fff}.mbh b{display:block;font-size:14.5px}.mbh small{display:block;font-size:12.5px;color:var(--mut)}.mbh small.pend{color:#9a6817;font-weight:600}
+.mbp{display:flex;flex-wrap:wrap;gap:2px 14px;margin:6px 46px 0 0}.mbp .chk{padding:4px 0;font-size:13.5px}
+.mba{display:flex;flex-wrap:wrap;gap:6px;margin:8px 46px 0 0}.mba:empty{display:none}.mba .red{color:#a3261b;border-color:#efc9c4}
+.invc{font:700 34px/1.2 ui-monospace,Menlo,monospace;letter-spacing:8px;text-align:center;color:var(--navy);background:#f2f7fb;border:1.5px dashed #9cc0dc;border-radius:14px;padding:12px;margin:10px 0}
 </style>
 <style>
 .czg{align-items:start}.czc{display:flex;flex-direction:column;gap:8px;min-width:0}
@@ -1169,12 +1177,12 @@ async function initStore(){try{if(window.claude&&window.claude.use){DBX=await wi
 function softRender(){if(typeof ORDDRAG!=='undefined'&&ORDDRAG)return;if(S.view==='domorder'&&S.ordDirty)return;const ae=document.activeElement;if(ae&&(ae.tagName==='INPUT'||ae.tagName==='TEXTAREA'))return;if(FORMS.includes(S.view)&&S.view!=='newkind')return;if(S.modal&&S.ed)return;if(document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.rec)return;rerender()}
 function restoreMe(){try{const ac=localStorage.getItem('tz_acc_'+MODE);const m=localStorage.getItem('tz_me_'+MODE);const a=ac&&ACC(ac);if(!a)return;S.acc=a.id;const r=rolesOf(a);if(m&&r.some(x=>x.id===m)){S.me=m;S.view=m==='admin'?'admin':'home';loadView()}else if(r.length===1){S.me=r[0].id;S.view=S.me==='admin'?'admin':'home'}else S.view='roles'}catch(e){}}
 function rememberMe(){try{S.me?localStorage.setItem('tz_me_'+MODE,S.me):localStorage.removeItem('tz_me_'+MODE);S.acc?localStorage.setItem('tz_acc_'+MODE,S.acc):localStorage.removeItem('tz_acc_'+MODE)}catch(e){}}
-async function write(fn){if(MODE!=='cloud')return save();try{await fn();return true}catch(e){try{await new Promise(r=>setTimeout(r,600+Math.random()*600));await fn();return true}catch(e2){toast(e2&&e2.code==='quota_exceeded'?'امتلأت مساحة البيانات':(e2&&e2.msg)||'تعذّر الحفظ، حاول مرة أخرى');return false}}}
-const saveGroup=g=>write(()=>DBX.collection('groups').doc(g.id).set(clean(g)));
-const saveReport=r=>write(()=>DBX.collection('reports').doc(r.id).set(clean(r)));
+async function write(fn){if(MODE!=='cloud')return save();try{await fn();return true}catch(e){try{await new Promise(r=>setTimeout(r,600+Math.random()*600));await fn();return true}catch(e2){toast(e2&&e2.code==='quota_exceeded'?'امتلأت مساحة البيانات':(e2&&e2.msg)||'تعذّر الحفظ، حاول مرة أخرى');try{if(GAS&&DBX&&DBX.pull)DBX.pull()}catch(e3){}return false}}}
+const saveGroup=g=>(GAS&&!anyEdit())?Promise.resolve(noPerm('tab')):write(()=>DBX.collection('groups').doc(g.id).set(clean(g)));
+const saveReport=r=>(GAS&&!canDo('rep'))?Promise.resolve(noPerm('rep')):write(()=>DBX.collection('reports').doc(r.id).set(clean(r)));
 const delReport=id=>write(()=>DBX.collection('reports').doc(id).delete());
-const saveEdit=(k,ov)=>write(()=>DBX.collection('edits').doc(k).set(ov));
-const saveRec=(k,v)=>write(()=>DBX.collection('recs').doc(k).set({v}));
+const saveEdit=(k,ov)=>(GAS&&/^g_/.test(k)&&!canDo('dom'))?Promise.resolve(noPerm('dom')):write(()=>DBX.collection('edits').doc(k).set(ov));
+const saveRec=(k,v)=>(GAS&&!canDo('rep'))?Promise.resolve(noPerm('rep')):write(()=>DBX.collection('recs').doc(k).set({v}));
 function save(){if(MODE==='cloud')return true;try{localStorage.setItem(KEY,JSON.stringify(DB));return true}catch(e){toast('امتلأت مساحة التجربة في هذا الجهاز، احذف بعض الصور التجريبية');return false}}
 function ph(label,c1,c2){const s=`<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='${c1}'/><stop offset='1' stop-color='${c2}'/></linearGradient></defs><rect width='400' height='300' fill='url(#g)'/><circle cx='320' cy='70' r='40' fill='#fff' opacity='.18'/><rect x='40' y='190' width='320' height='60' rx='12' fill='#fff' opacity='.18'/><text x='200' y='155' font-family='sans-serif' font-size='30' fill='#fff' text-anchor='middle'>${label}</text></svg>`;return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)}
 function seed(){
@@ -1317,8 +1325,8 @@ function vNewKind(){const g=myGroup();
  const set=!!jdCfg(g).start;const mon=!!((jdCfg(g).mn||{}).on);
  const J=[set?['jadwal','🗓️','جدول الفصل','افتح الجدول وعدّل ترتيبه'] :['jdsetup','🗓️','إعداد جدول الفصل','حدّد التواريخ والتوقفات'],...(set?[['jdsetup','📆','تواريخ الفصل','البداية والنهاية والتوقفات']]:[]),['domorder','🔢','ترتيب الميادين','ميادين مجموعتك وترتيبها'],['mueen','📖','لقاءات معين القيم',mon?'المسارات والدفعات والتوزيع':'تشغيلها وإعدادها']];
  const card=(act,k,i,n,sm)=>`<div class="kind" data-act="${act}" data-k="${k}"><div class="ic">${i}</div><b>${n}</b><small>${sm}</small></div>`;
- return `${appBar('إضافة',g.name,'home')}<div class="wrap"><h2 class="sh">التقارير</h2><div class="kinds">${K.map(([k,i,n,sm])=>card('newrep',k,i,n,sm)).join('')}</div>
- <button class="btn l w s" style="margin-top:8px" data-act="newrep" data-k="bulk">🗂️ رفع ميدان كامل مرة واحدة</button>
+ return `${appBar('إضافة',g.name,'home')}<div class="wrap">${canDo('rep')?`<h2 class="sh">التقارير</h2><div class="kinds">${K.map(([k,i,n,sm])=>card('newrep',k,i,n,sm)).join('')}</div>
+ <button class="btn l w s" style="margin-top:8px" data-act="newrep" data-k="bulk">🗂️ رفع ميدان كامل مرة واحدة</button>`:`<p class="sm mut" style="margin:6px 2px">إضافة التقارير يمنحها المشرف الرئيسي.</p>`}
  <h2 class="sh" style="margin-top:22px">الميادين والجدول</h2><div class="kinds">${J.map(([k,i,n,sm])=>card('plusgo',k,i,n,sm)).join('')}</div><div style="height:90px"></div></div>`}
 // ---- item editor (shared by day & trip) ----
 function itemEditor(it,i,g,dom,base){
@@ -1460,8 +1468,8 @@ function docReport(r,canEdit){lbc=0;const g=G(r.groupId);const st=g.stage;let bo
  else if(r.kind==='honor'){title='تقرير تكريم';sub=`${esc(g.name)}${r.domain?` — ميدان ${esc(domName(st,r.domain))}`:''}`;body=honorsSection([r],true)}
  else{title='مَعين القيم';sub=`${esc(g.name)} — ${GRADES[st][(r.grade||1)-1]} — ${SEMS[r.sem]}`;const key='k'+(lbc++);LBS[key]=repPh(r);body=`<div class="ds">${maeenBlock(st,g.grade,r)}${thumbs(repPh(r),key)}${r.note?`<div class="nt">${esc(r.note)}</div>`:''}</div>`}
  return `<div class="doc">${docHead(title,sub)}${body}<div class="df">نادي القيم الشبابي — جمعية أصالة لتعزيز القيم | صدر من منصة وتزوّدوا</div></div>${docActs('rep',r.id,canEdit?`<button class="btn s" data-act="edit" data-id="${r.id}">✏️ تعديل</button>`:'')}`}
-function vOpen(){const r=DB.reports.find(x=>x.id===S.param.id);if(!r)return vHome();const u=me();const can=u.role==='sup'&&u.groupId===r.groupId;
- return `${appBar(rTitle(r),G(r.groupId).name,'1')}<div class="wrap">${can?`<div class="acts noprint"><button class="btn w" data-act="editat" data-id="${r.id}" data-i="">✏️ تعديل التقرير</button></div>`:''}${docReport(r,can)}</div>`}
+function vOpen(){const r=DB.reports.find(x=>x.id===S.param.id);if(!r)return vHome();const u=me();const can=u.role==='sup'&&u.groupId===r.groupId&&canDo('rep');
+ return `${appBar(rTitle(r),G(r.groupId).name,'1')}<div class="wrap">${r.byName?`<p class="sm mut noprint" style="margin:0 2px 8px">✍️ كتبه: ${esc(r.byName)}</p>`:''}${can?`<div class="acts noprint"><button class="btn w" data-act="editat" data-id="${r.id}" data-i="">✏️ تعديل التقرير</button></div>`:''}${docReport(r,can)}</div>`}
 function vProg(){const r=DB.reports.find(x=>x.id===S.param.id);if(!r||!r.items||!r.items[S.param.i])return vHome();const it=r.items[S.param.i];const g=G(r.groupId);const t=TYPES[it.type];const u=me();const can=u.role==='sup'&&u.groupId===r.groupId;
  const key='k'+(lbc++);LBS[key]=repPh(it);const title=it.type==='sport'?oth(it.sports,it.sportOther).join('، '):(it.title||t.n);
  const rows=[['النوع',t.n+(it.mt?' — '+oth1(it.mt,it.mtOther):'')],['التاريخ',fmtDate(r.kind==='trip'?r.from:r.date)],['الميدان',domName(g.stage,r.domain)],r.kind==='trip'?['ضمن رحلة',r.dest]:null,['الحضور',an(it.att||0)],it.presenter?[it.type==='contest'?'المقدّم':'الملقي',it.presenter]:null,it.idea?['الفكرة',it.idea]:null,(it.axes||[]).length&&!(it.tg&&it.tg.length)?['المحاور',oth(it.axes,it.axOther).join('، ')]:null,it.note?['ملاحظة',it.note]:null].filter(Boolean);
@@ -1506,7 +1514,7 @@ function vAdmin(){lbc=0;const f=S.af;const rs=filtered();const terms=[...new Set
  const sel=(path,opts,v)=>`<select class="in" data-af="${path}">${opts.map(([k,l])=>`<option value="${k}" ${v===k?'selected':''}>${esc(l)}</option>`).join('')}</select>`;
  const mode=S.view;const T={admin:['لوحة المدير','كل المجموعات'],adminrep:['التقرير الداخلي','للمتابعة والتفاصيل'],accounts:['الحسابات','صلاحية المدير']}[mode]||['لوحة المدير',''];
  return `${appBar(T[0],T[1])}<div class="wrap">
- ${mode==='admin'?` <div class="noprint"><button class="btn o w" data-act="go" data-to="addgroup">＋ مجموعة أشرف عليها</button></div>
+ ${mode==='admin'?`${accNotes()}${adminJoinBadge()} <div class="noprint"><button class="btn o w" data-act="go" data-to="addgroup">＋ مجموعة أشرف عليها</button></div>
 <div style="margin-top:12px">${tiles([[groups.length,'مجموعة'],[students,'طالبًا'],[days.length,'يوم تنفيذ'],[items.length,'برنامجًا','g']])}</div>
  <button class="btn w" style="margin-bottom:10px" data-act="go" data-to="planadmin">🧭 متابعة الخطط: أين وصلت كل مجموعة</button><button class="btn w" style="margin-bottom:10px" data-act="go" data-to="adminrep">📄 التقرير الداخلي</button><button class="btn o w" style="margin-bottom:10px" data-act="go" data-to="extrep">🌍 التقرير الخارجي (للجهات المانحة)</button>
  <div class="card sec"><div class="sech">👥 المجموعات <small class="mut" style="font-weight:400">اضغط المجموعة لعرض تقاريرها</small></div><div style="overflow-x:auto"><table class="tbl"><tr><th>المجموعة</th><th>المرحلة</th><th>الميدان الحالي</th><th>أيام</th><th>برامج</th><th>مَعين (أتمّوا القرآن)</th></tr>
@@ -1514,7 +1522,7 @@ function vAdmin(){lbc=0;const f=S.af;const rs=filtered();const terms=[...new Set
   return `<tr data-act="go" data-to="admingroup" data-id="${g.id}" style="cursor:pointer"><td><b style="color:var(--navy)">${esc(g.name)}</b></td><td>${STAGES[g.stage]}</td><td>${esc(domName(g.stage,g.domain))}${offPlan(g)?`<div class="offp">من خارج فصلها</div>`:''}</td><td>${an(gd.length)}</td><td>${an(gi.length)}</td><td>${mq.t?an(Math.round(mq.f/mq.t*100))+'٪':'—'}</td></tr>`}).join('')}</table></div></div>
 `:''}
  ${mode==='admin'?seenCard()+quotaCard()+archCard():''}
- ${mode==='accounts'?` <div class="card sec noprint" style="margin-top:12px"><div class="sech">👤 الحسابات وصلاحية المدير</div><p class="sm mut">من تحدده هنا يصير مديرًا ويرى لوحة المدير بعد دخوله.</p>${(DB.accounts||[]).map(a=>`<label class="chk"><input type="checkbox" data-act="togadmin" data-id="${a.id}" ${a.admin?'checked':''}> ${esc(a.name)} — <span dir="ltr">${esc(a.id)}</span> ${(a.groups||[]).map(gid=>G(gid)?'· '+esc(G(gid).name):'').join(' ')}</label>`).join('')}</div>
+ ${mode==='accounts'?`${adminJoinCard()} <div class="card sec noprint" style="margin-top:12px"><div class="sech">👤 الحسابات وصلاحية المدير</div><p class="sm mut">من تحدده هنا يصير مديرًا ويرى لوحة المدير بعد دخوله.${GAS?' ومن نسي كلمة مروره وليس في حسابه بريد، فأعطه «رمز إعادة تعيين».':''}</p>${(DB.accounts||[]).map(accRow).join('')}</div>
 `:''}
  ${mode==='adminrep'?` <div class="card sec noprint"><div class="sech">🔎 تصفية التقرير</div><div class="fgrid">
  <div><label class="f">المرحلة</label>${sel('stage',[['','كل المراحل'],...Object.entries(STAGES)],f.stage)}</div>
@@ -1541,7 +1549,7 @@ function vAdminGroup(){const g=G(S.param.id);const t=S.param.tab||'term';const r
  let body='';if(t==='term')body=docTerm(g,g.term,false);else if(t==='dom')body=`<div class="chips noprint" style="margin-bottom:6px">${doms.map(n=>`<button class="chip ${n===dsel?'on':''}" data-act="agdom" data-v="${n}">${esc(domName(g.stage,n))}</button>`).join('')}</div>`+docDomain(g,dsel,g.term,false);
  else body=`<div class="card lst" style="padding:0">${rs.map(r=>`<div class="li" data-act="open" data-id="${r.id}"><div class="ico">${KIC[r.kind]}</div><div class="grow"><b>${esc(rTitle(r))}</b><small>${esc(rSub(r))}</small></div></div>`).join('')}</div>`;
  return `${appBar(g.name,STAGES[g.stage],'admin')}<div class="wrap"><div class="tabs">${[['term','تقرير الفصل'],['dom','تقرير الميدان'],['list','كل التقارير']].map(([k,v])=>`<button class="tab ${t===k?'on':''}" data-act="agtab" data-v="${k}">${v}</button>`).join('')}</div>${body}
- ${adminGroupDomCard(g)}<div class="card sec noprint dzone"><div class="sech">⚠️ حذف المجموعة</div><p class="sm mut">يحذف المجموعة وتقاريرها كلها (${an(rs.length)} تقريرًا) واستباناتها وحصادها نهائيًا، ولا يمكن التراجع. حساب المشرف يبقى، وصورها في Drive تبقى.</p><button class="btn d w" data-act="gdelask" data-id="${g.id}">🗑️ حذف المجموعة</button></div></div>`}
+ ${GAS?`<div class="card sec noprint"><div class="sech">👥 مشرفو المجموعة</div>${memberRows(g,true)}</div>`:''}${adminGroupDomCard(g)}<div class="card sec noprint dzone"><div class="sech">⚠️ حذف المجموعة</div><p class="sm mut">يحذف المجموعة وتقاريرها كلها (${an(rs.length)} تقريرًا) واستباناتها وحصادها نهائيًا، ولا يمكن التراجع. حساب المشرف يبقى، وصورها في Drive تبقى.</p><button class="btn d w" data-act="gdelask" data-id="${g.id}">🗑️ حذف المجموعة</button></div></div>`}
 async function deleteGroup(g){busyOn();let fail=0;
  try{const rs=DB.reports.filter(r=>r.groupId===g.id);const ps=(DB.pub||[]).filter(d=>d.groupId===g.id);
   if(MODE==='cloud'){for(const r of rs){try{await DBX.collection('reports').doc(r.id).delete()}catch(e){fail++}}for(const d of ps){try{await DBX.collection('pub').doc(d.id).delete()}catch(e){fail++}}
@@ -1850,15 +1858,15 @@ function vHome(){const g=myGroup();if(!g)return vLogin();
  if(tab==='reports'){const sub=S.sub||'list';let body='';
   if(sub==='list')body=rs.length?`<div class="tl2">${rs.map(r=>repCard(r)).join('')}</div>`:`<div class="nx-card nx-empty">لا توجد تقارير في هذا الفصل بعد.</div>`;
   else if(sub==='dom')body=docDomain(g,g.domain,g.term,true);else body=docTerm(g,g.term,true);
-  return `<div class="nx fm app">${nxTop(g)}<main class="pad">${banner()}<div class="sect" style="margin-top:4px"><h2>تقرير جديد</h2></div>
- <div class="qa">${[['day','cal','تقرير يوم','الميدان والبرامج'],['maeen','quran','مَعين القيم','القرآن والحديث والسيرة'],['trip','bus','رحلة','الوجهة وبرامجها'],['honor','award','تكريم','المكرَّمون والسبب']].map(([k,i,n,s])=>`<button class="q q-${k}" data-act="newrep" data-k="${k}"><span class="qi">${ic(i,24)}</span><b>${n}</b><small>${s}</small></button>`).join('')}</div><div class="seg">${[['list','كل التقارير'],['dom','تقرير الميدان'],['term','تقرير الفصل']].map(([k,v])=>`<button class="${sub===k?'on':''}" data-act="sub" data-v="${k}">${v}</button>`).join('')}</div>${body}</main>${bottomNav('reports')}${S.modal||''}</div>`}
+  return `<div class="nx fm app">${nxTop(g)}<main class="pad">${banner()}${canDo('rep')?`<div class="sect" style="margin-top:4px"><h2>تقرير جديد</h2></div>
+ <div class="qa">${[['day','cal','تقرير يوم','الميدان والبرامج'],['maeen','quran','مَعين القيم','القرآن والحديث والسيرة'],['trip','bus','رحلة','الوجهة وبرامجها'],['honor','award','تكريم','المكرَّمون والسبب']].map(([k,i,n,s])=>`<button class="q q-${k}" data-act="newrep" data-k="${k}"><span class="qi">${ic(i,24)}</span><b>${n}</b><small>${s}</small></button>`).join('')}</div>`:''}<div class="seg">${[['list','كل التقارير'],['dom','تقرير الميدان'],['term','تقرير الفصل']].map(([k,v])=>`<button class="${sub===k?'on':''}" data-act="sub" data-v="${k}">${v}</button>`).join('')}</div>${body}</main>${bottomNav('reports')}${S.modal||''}</div>`}
  // dashboard
  const p=plan(g.stage,g.domain);const dr=rs.filter(r=>r.domain===g.domain);const days=dr.filter(r=>r.kind==='day'&&!r.noSession);
  const items=collect([...days,...dr.filter(r=>r.kind==='trip')]);const cov=new Set();items.forEach(o=>itemAxes(o.it,p).forEach(a=>cov.add(a)));
  const axes=p?p.axes:[];const nc=axes.filter(a=>cov.has(a)).length;
  const track=`<div class="track"><div class="line"><i style="width:${axes.length>1?Math.round(Math.max(0,(axes.map(a=>cov.has(a)).lastIndexOf(true)))/(axes.length-1)*100):0}%"></i></div>${axes.map((a,i)=>`<span class="st ${cov.has(a)?'on':''}">${cov.has(a)?'✓':an(i+1)}</span>`).join('')}</div>`;
  const open=S.domOpen;
- return `<div class="nx fm app">${nxTop(g)}<main class="pad">${banner()}
+ return `<div class="nx fm app">${nxTop(g)}<main class="pad">${banner()}${accNotes()}
  ${jdWeekCard(g)}
  <section class="domc"><div class="dh2"><div><small>الميدان الحالي</small><h2><button class="jddn" data-act="go" data-to="domain" data-st="${g.stage}" data-n="${g.domain}">${esc(domName(g.stage,g.domain))}</button></h2>${jdDomWkTxt(g)}</div><button class="pill" data-act="domopen">${open?'إغلاق':'تغيير'}</button></div>${jdMisBtn(g)}
   ${open?`<div class="dsel">${ysSel(g.stage,ysOf(g),'setys')}${domSel(g.stage,g.domain,'setdom')}</div>`:''}
@@ -1894,8 +1902,8 @@ function busyOff(){BUSY=Math.max(0,BUSY-1);if(BUSY)return;clearTimeout(BUSYT);do
 
 function openMenu(){closeMenu();const u=me();const a=curAcc();const adm=u&&u.role==='admin';const g=!adm&&myGroup();
  const it=(icn,l,attrs,cls)=>`<button class="dri ${cls||''}" ${attrs}>${ic(icn,19)}<span>${l}</span></button>`;
- const items=adm?[it('home','لوحة المدير','data-act="mnav" data-to="admin"'),it('flag','متابعة الخطط','data-act="mnav" data-to="planadmin"'),it('list','التقرير الداخلي','data-act="mnav" data-to="adminrep"'),it('book','الميادين','data-act="mnav" data-to="domains"'),it('users','الحسابات','data-act="mnav" data-to="accounts"'),it('quran','المقررات','data-act="mnav" data-to="maeencur"'),it('cal','تقويم التعليم','data-act="mnav" data-to="taqweem"')]
-  :[it('home','الرئيسية','data-act="mnav" data-v="dash"'),it('book','الميادين','data-act="mnav" data-to="domains"'),it('cal','الجدول','data-act="mnav" data-to="jadwal"'),it('cal','التقويم','data-act="mnav" data-to="taqweem"'),it('quran','مَعين القيم','data-act="mnav" data-to="mueen"'),it('plus','إضافة','data-act="mnav" data-to="newkind"'),it('list','التقارير','data-act="mnav" data-v="reports"'),it('gear','المجموعة','data-act="mnav" data-to="groupset"')];
+ const items=adm?[it('home','لوحة المدير','data-act="mnav" data-to="admin"'),it('flag','متابعة الخطط','data-act="mnav" data-to="planadmin"'),it('list','التقرير الداخلي','data-act="mnav" data-to="adminrep"'),it('book','الميادين','data-act="mnav" data-to="domains"'),it('users','الحسابات','data-act="mnav" data-to="accounts"'),...(GAS?[it('shield','حسابي وكلمة المرور','data-act="mnav" data-to="myacc"')]:[]),it('quran','المقررات','data-act="mnav" data-to="maeencur"'),it('cal','تقويم التعليم','data-act="mnav" data-to="taqweem"')]
+  :[it('home','الرئيسية','data-act="mnav" data-v="dash"'),it('book','الميادين','data-act="mnav" data-to="domains"'),it('cal','الجدول','data-act="mnav" data-to="jadwal"'),it('cal','التقويم','data-act="mnav" data-to="taqweem"'),it('quran','مَعين القيم','data-act="mnav" data-to="mueen"'),it('plus','إضافة','data-act="mnav" data-to="newkind"'),it('list','التقارير','data-act="mnav" data-v="reports"'),it('gear','المجموعة','data-act="mnav" data-to="groupset"'),...(GAS?[it('users','مشرفو المجموعة','data-act="mnav" data-to="members"'),it('shield','حسابي وكلمة المرور','data-act="mnav" data-to="myacc"')]:[])];
  const multi=a&&rolesOf(a).length>1;
  const el=document.createElement('div');el.className='drw';el.innerHTML=`<div class="drw-bg" data-act="closemenu"></div><aside class="drw-p"><div class="drw-h"><span class="lgb"><img src="${LOGO.w}" alt=""></span><div><b>${esc((a&&a.name)||(u&&u.name)||'')}</b><small>${adm?'المدير':esc(g?g.name:'')}</small></div><button class="drw-x" data-act="closemenu" aria-label="إغلاق">✕</button></div>
  <div class="drw-l">${items.join('')}</div><div class="drw-l">${multi?it('users','تبديل اللوحة','data-act="mnav" data-sw="1"'):''}${it('plus','إضافة مجموعة أخرى','data-act="mnav" data-to="addgroup"')}</div>
@@ -2073,7 +2081,7 @@ const PQ_IMP=[0,1,2,3],PQ_SAT=[4,5,6];
 const LKS=[[5,'😄','موافق بشدة'],[4,'🙂','موافق'],[3,'😐','محايد'],[2,'🙁','غير موافق'],[1,'😞','غير موافق بشدة']];
 const pubs=()=>DB.pub||(DB.pub=[]);const resps=()=>DB.resp||(DB.resp=[]);
 const pubFind=(kind,gid,term,dom)=>pubs().find(d=>d.kind===kind&&d.groupId===gid&&d.term===term&&(dom==null||+d.domain===+dom));
-async function savePub(d){d.id=d.id||(uid()+uid());d.updated=Date.now();const L=pubs();const i=L.findIndex(x=>x.id===d.id);i<0?L.push(d):L[i]=d;
+async function savePub(d){if(GAS&&!canDo('rep')){noPerm('rep');return null}d.id=d.id||(uid()+uid());d.updated=Date.now();const L=pubs();const i=L.findIndex(x=>x.id===d.id);i<0?L.push(d):L[i]=d;
  if(MODE!=='cloud'){save();return d}const ok=await write(()=>DBX.collection('pub').doc(d.id).set(clean(d)));return ok?d:null}
 const pubUrl=(type,id)=>location.href.split('#')[0]+'#'+type+'='+id;
 async function shareUrl(url,title){try{if(navigator.share){await navigator.share({title,url});return}}catch(e){if(e&&e.name==='AbortError')return}
@@ -3621,6 +3629,7 @@ function gasDB(){const L={};let timer=null,busy=false,chain=Promise.resolve();
  function pull(){chain=chain.then(pullNow,pullNow);return chain}
  async function pullNow(){busy=true;try{const t=TOK;const j=await api('load');
    if(t!==TOK){busy=false;return pullNow()}
+   INV=Array.isArray(j.invites)?j.invites:[];CFG=j.cfg||{};
    if(j.pub===true){PUBMETA=j.meta;if(t)setTok(null)}else PUBMETA=null;
    ['groups','reports','accounts','edits','recs','pub','resp'].forEach(c=>(L[c]||[]).forEach(f=>f[0](snap(Array.isArray(j[c])?j[c]:[]))));
   NETF=0;if(typeof netOk==='function')netOk()}
@@ -3641,7 +3650,7 @@ async function gasPub(id){return api0('pubget',{id})}
 async function gasRespond(sid,ans,dev){return api0('respond',{sid,ans,dev})}
 // sign-in against the server; returns 'ok' | 'nouser' | 'badpass'
 async function gasLogin(ph,h){busyOn();try{const j=await api('login',{phone:ph,pass:h});setTok(j.tok);await DBX.pull();return'ok'}catch(e){if(e.code)return e.code;toast(e.msg||'تعذّر الاتصال');return'err'}finally{busyOff()}}
-async function gasLogout(){try{if(TOK)await api('logout')}catch(e){}setTok(null);DB.reports=[];DB.accounts=[];DB.edits={};DB.recs={};try{await DBX.pull()}catch(e){}}
+async function gasLogout(){try{if(TOK)await api('logout')}catch(e){}setTok(null);INV=[];CFG={};DB.reports=[];DB.accounts=[];DB.edits={};DB.recs={};try{await DBX.pull()}catch(e){}}
 
 // ---------- accounts: welcome, sign-in, register, roles ----------
 const normPhone=p=>String(p||'').replace(/[٠-٩]/g,c=>AR.indexOf(c)).replace(/\D/g,'');
@@ -3650,7 +3659,7 @@ const ACC=p=>(DB.accounts||[]).find(a=>a.id===p);
 const curAcc=()=>S.acc&&ACC(S.acc);
 const saveAcc=a=>write(()=>DBX.collection('accounts').doc(a.id).set(clean(a)));
 const hasAdmin=()=>(GAS&&PUBMETA)?!!PUBMETA.hasAdmin:(DB.accounts||[]).some(a=>a.admin);
-function rolesOf(a){if(!a)return[];const r=[];if(a.admin)r.push({id:'admin',label:'لوحة المدير',sub:'كل المجموعات والتقارير الداخلية والخارجية'});(a.groups||[]).forEach(gid=>{const g=G(gid);if(g)r.push({id:'g:'+gid,label:g.name,sub:'مشرف · '+STAGES[g.stage]})});return r}
+function rolesOf(a){if(!a)return[];const r=[];if(a.admin)r.push({id:'admin',label:'لوحة المدير',sub:'كل المجموعات والتقارير الداخلية والخارجية'});(a.groups||[]).forEach(gid=>{const g=G(gid);if(g)r.push({id:'g:'+gid,label:g.name,sub:(GAS&&typeof roleIn==='function'&&!roleIn(a,gid).main?roleTxt(roleIn(a,gid)):'مشرف')+' · '+STAGES[g.stage]})});return r}
 function enterRole(id){S.me=id;rememberMe();S.tab='dash';S.hist=[];go(id==='admin'?'admin':'home',{},true)}
 function afterSignin(a){S.acc=a.id;rememberMe();const r=rolesOf(a);if(r.length===1)return enterRole(r[0].id);go('roles',{},true)}
 function orphanGroups(){if(GAS&&PUBMETA)return DB.groups.filter(g=>!(PUBMETA.owned||[]).includes(g.id));const owned=new Set([].concat(...(DB.accounts||[]).map(a=>a.groups||[])));return DB.groups.filter(g=>!owned.has(g.id))}
@@ -3671,7 +3680,7 @@ function vSignin(){const d=S.draft||(S.draft={phone:'',pw:''});
  <label class="f">رقم الجوال</label><input class="in" inputmode="tel" data-bind="phone" value="${esc(d.phone)}" placeholder="05xxxxxxxx">
  <label class="f">كلمة المرور</label><input class="in" type="password" data-bind="pw" value="${esc(d.pw)}" placeholder="٤ خانات فأكثر">
  <button class="btn w abtn" data-act="signin">دخول</button>
- <div class="alinks"><a href="#" data-act="go" data-to="signup">تسجيل مجموعة جديدة</a>${orphanGroups().length?`<a href="#" data-act="go" data-to="claim">مجموعة مسجّلة سابقًا بلا حساب؟</a>`:''}${!hasAdmin()&&MODE!=='loading'?`<a href="#" data-act="go" data-to="adminsetup">إنشاء حساب المدير (أول مرة)</a>`:''}</div>
+ <div class="alinks">${GAS?`<a href="#" data-act="go" data-to="forgot">نسيت كلمة المرور؟</a>`:''}<a href="#" data-act="go" data-to="signup">تسجيل مجموعة جديدة</a>${GAS?`<a href="#" data-act="go" data-to="join">الانضمام إلى مجموعة برمز دعوة</a>`:''}${orphanGroups().length?`<a href="#" data-act="go" data-to="claim">مجموعة مسجّلة سابقًا بلا حساب؟</a>`:''}${!hasAdmin()&&MODE!=='loading'?`<a href="#" data-act="go" data-to="adminsetup">إنشاء حساب المدير (أول مرة)</a>`:''}</div>
  ${MODE==='local'?`<p class="sm mut" style="text-align:center;margin-top:12px">للتجربة: المدير 0500000000، والمشرفون 0500000001 إلى 0500000003، وكلمة المرور 1234 · <a href="#" data-act="reset" style="color:var(--mut)">إعادة البيانات</a></p>`:''}
  <p class="sm mut" style="text-align:center;margin-top:10px">${MODE==='cloud'&&!GAS?'الدخول هنا تنظيمي للتجربة، والحماية الكاملة في الموقع النهائي.':''}</p>
  <button class="lnk2" data-act="go" data-to="login">→ العودة للواجهة</button>`)}
@@ -3679,7 +3688,7 @@ function vSignup(){const d=S.draft||(S.draft={name:'',phone:'',pw:'',pw2:'',gnam
  return authShell('تسجيل مجموعة جديدة','مرة واحدة لكل مجموعة',`
  <h2 class="ash">بيانات المشرف</h2>
  <label class="f">الاسم</label><input class="in" data-bind="name" value="${esc(d.name)}">
- <label class="f">رقم الجوال</label><input class="in" inputmode="tel" data-bind="phone" value="${esc(d.phone)}" placeholder="05xxxxxxxx">
+ <label class="f">رقم الجوال</label><input class="in" inputmode="tel" data-bind="phone" value="${esc(d.phone)}" placeholder="05xxxxxxxx">${GAS?` <label class="f">البريد الإلكتروني <small class="mut" style="font-weight:400">(لاستعادة كلمة المرور)</small></label><input class="in" type="email" dir="ltr" inputmode="email" data-bind="email" value="${esc(d.email||'')}" placeholder="name@example.com">`:''}
  <label class="f">كلمة المرور (٤ خانات فأكثر، أرقام أو حروف وأرقام)</label><input class="in" type="password" data-bind="pw" value="${esc(d.pw)}">
  <label class="f">تأكيد كلمة المرور</label><input class="in" type="password" data-bind="pw2" value="${esc(d.pw2)}">
  <p class="sm mut">إن كان لك حساب سابق برقمك، فاكتب كلمة مرورك نفسها لتُضاف المجموعة إلى حسابك.</p>
@@ -3693,21 +3702,21 @@ function vSignup(){const d=S.draft||(S.draft={name:'',phone:'',pw:'',pw2:'',gnam
 function vAdminSetup(){const d=S.draft||(S.draft={name:'',phone:'',pw:'',pw2:''});
  return authShell('إنشاء حساب المدير','يُنشأ مرة واحدة، ثم يضيف المدير غيره من لوحته',`
  <label class="f">الاسم</label><input class="in" data-bind="name" value="${esc(d.name)}">
- <label class="f">رقم الجوال</label><input class="in" inputmode="tel" data-bind="phone" value="${esc(d.phone)}">
+ <label class="f">رقم الجوال</label><input class="in" inputmode="tel" data-bind="phone" value="${esc(d.phone)}">${GAS?` <label class="f">البريد الإلكتروني <small class="mut" style="font-weight:400">(لاستعادة كلمة المرور)</small></label><input class="in" type="email" dir="ltr" inputmode="email" data-bind="email" value="${esc(d.email||'')}" placeholder="name@example.com">`:''}
  <label class="f">كلمة المرور</label><input class="in" type="password" data-bind="pw" value="${esc(d.pw)}">
  <label class="f">تأكيد كلمة المرور</label><input class="in" type="password" data-bind="pw2" value="${esc(d.pw2)}">
- <button class="btn w abtn" data-act="mkadmin">إنشاء حساب المدير</button><button class="lnk2" data-act="go" data-to="signin">→ رجوع</button>`)}
+ <button class="btn w abtn" data-act=""mkadmin">إنشاء حساب المدير</button><button class="lnk2" data-act="go" data-to="signin">→ رجوع</button>`)}
 function vClaim(){const d=S.draft||(S.draft={gid:'',name:'',phone:'',pw:'',pw2:''});const og=orphanGroups();
  return authShell('ربط مجموعة سابقة','للمجموعات التي سُجّلت قبل إضافة الدخول',`
  <label class="f">المجموعة</label>${selF('gid',og.map(g=>[g.id,g.name+' — '+(g.supervisor||'')]),d.gid,'اختر المجموعة')}
  <label class="f">اسم المشرف</label><input class="in" data-bind="name" value="${esc(d.name)}">
- <label class="f">رقم الجوال</label><input class="in" inputmode="tel" data-bind="phone" value="${esc(d.phone)}">
+ <label class="f">رقم الجوال</label><input class="in" inputmode="tel" data-bind="phone" value="${esc(d.phone)}">${GAS?` <label class="f">البريد الإلكتروني <small class="mut" style="font-weight:400">(لاستعادة كلمة المرور)</small></label><input class="in" type="email" dir="ltr" inputmode="email" data-bind="email" value="${esc(d.email||'')}" placeholder="name@example.com">`:''}
  <label class="f">كلمة المرور</label><input class="in" type="password" data-bind="pw" value="${esc(d.pw)}">
  <label class="f">تأكيد كلمة المرور</label><input class="in" type="password" data-bind="pw2" value="${esc(d.pw2)}">
- <button class="btn w abtn" data-act="claim">ربط المجموعة بحسابي</button><button class="lnk2" data-act="go" data-to="signin">→ رجوع</button>`)}
+ <button class="btn w abtn" data-act=""claim">ربط المجموعة بحسابي</button><button class="lnk2" data-act="go" data-to="signin">→ رجوع</button>`)}
 function vRoles(){const a=curAcc();if(!a)return vSignin();const r=rolesOf(a);
  return authShell('أهلًا '+esc(a.name),'اختر اللوحة التي تريد الدخول إليها',`<div class="llist">${r.map(x=>`<button class="lr" data-act="role" data-id="${x.id}"><span class="la ${x.id==='admin'?'adm':''}">${x.id==='admin'?ic('shield',18):esc(initial(x.label))}</span><span class="grow"><b>${esc(x.label)}</b><small>${esc(x.sub)}</small></span>${ic('chev',16)}</button>`).join('')}
- <button class="lr add" data-act="go" data-to="addgroup"><span class="la">${ic('plus',16)}</span><span class="grow"><b>إضافة مجموعة أخرى</b><small>تُربط بحسابك نفسه</small></span>${ic('chev',16)}</button></div>
+ <button class="lr add" data-act="go" data-to="addgroup"><span class="la">${ic('plus',16)}</span><span class="grow"><b>إضافة مجموعة أخرى</b><small>تُربط بحسابك نفسه</small></span>${ic('chev',16)}</button>${GAS?`<button class="lr add" data-act="go" data-to="join"><span class="la">${ic('users',16)}</span><span class="grow"><b>الانضمام إلى مجموعة برمز دعوة</b><small>من مشرفها الرئيسي</small></span>${ic('chev',16)}</button>`:''}</div>
  <button class="lnk2" data-act="logout">خروج</button>`)}
 function vAddGroup(){const a=curAcc();if(!a)return vSignin();let d=S.draft;if(!d||d._k!=='addg')d=S.draft={_k:'addg',gname:'',stage:'mid',students:12,place:'',sup:a.name||''};
  return `${appBar('تسجيل مجموعة أشرف عليها','تُربط بحسابك نفسه','back')}<div class="wrap"><div class="card sec">
@@ -3719,7 +3728,142 @@ function vAddGroup(){const a=curAcc();if(!a)return vSignin();let d=S.draft;if(!d
  <label class="f">المكان (اختياري)</label><input class="in" data-bind="place" value="${esc(d.place)}">
  <p class="sm mut" style="margin-top:12px">بعد الحفظ تدخل لوحة المجموعة مباشرة، وتعود إلى لوحة المدير بزر «تبديل» أعلى الصفحة.</p>
  <button class="btn g w" style="margin-top:6px" data-act="addgrp">حفظ المجموعة والدخول إليها</button></div></div>`}
-function pwOk(d){if(!/^\d{9,15}$/.test(normPhone(d.phone))){toast('اكتب رقم جوال صحيحًا');return false}if(String(d.pw||'').length<4){toast('كلمة المرور ٤ خانات فأكثر');return false}if(d.pw2!=null&&d.pw!==d.pw2){toast('كلمتا المرور غير متطابقتين');return false}return true}
+function pwOk(d){if(!/^\d{9,15}$/.test(normPhone(d.phone))){toast('اكتب رقم جوال صحيحًا');return false}if(GAS&&!okEmail(d.email)){toast('اكتب بريدًا إلكترونيًا صحيحًا');return false}if(String(d.pw||'').length<4){toast('كلمة المرور ٤ خانات فأكثر');return false}if(d.pw2!=null&&d.pw!==d.pw2){toast('كلمتا المرور غير متطابقتين');return false}return true}
+// ---------- الحسابات (الإصدار ٥): كلمة المرور، البريد، عدة مشرفين في المجموعة ----------
+let INV=[],CFG={};
+const PERMS=[['dom','تعديل الميادين'],['tab','تعديل الجداول'],['rep','إضافة التقارير']];
+const PERM_MSG={dom:'تعديل الميادين',tab:'تعديل الجداول',rep:'إضافة التقارير',main:'هذا الإجراء'};
+const okEmail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(e||'').trim());
+function roleIn(a,gid){if(!a||!(a.groups||[]).includes(gid))return null;if(a.admin)return{main:true};const p=(a.perms||{})[gid];return p||{main:true}}
+function myRole(){const u=me();if(!u)return null;if(u.role==='admin'||!GAS)return{main:true};return roleIn(curAcc(),u.groupId)||{main:true}}
+function canDo(k){const r=myRole();return !!(r&&!r.pending&&(r.main||(k!=='main'&&r[k])))}
+function noPerm(k){toast(myRole()&&myRole().pending?'انضمامك ينتظر موافقة المدير':'ليست لديك صلاحية '+PERM_MSG[k]+'، اطلبها من المشرف الرئيسي');try{if(GAS&&DBX&&DBX.pull)DBX.pull()}catch(e){}return false}
+const permOr=k=>canDo(k)||noPerm(k);
+const anyEdit=()=>canDo('tab')||canDo('dom')||canDo('rep');
+function roleTxt(r){if(!r)return'';if(r.main)return'المشرف الرئيسي';if(r.pending)return'ينتظر موافقة المدير';const p=PERMS.filter(([k])=>r[k]).map(x=>x[1]);return p.length?'مشرف: '+p.join('، '):'مطّلع'}
+// يمنع الأزرار التي يعرف الموقع أنها خارج صلاحية المشرف (والخادم يمنع الباقي)
+function permGate(a,D){if(!GAS||S.view==='admin')return true;
+ if(a==='newrep'||a==='editat')return permOr('rep');
+ if(a==='edmode'&&D.v==='1')return permOr('dom');
+ if(a==='savegroup')return permOr('main');
+ return true}
+function members(gid){return (DB.accounts||[]).filter(a=>(a.groups||[]).includes(gid)).sort((x,y)=>(roleIn(y,gid).main?1:0)-(roleIn(x,gid).main?1:0)||String(x.name).localeCompare(String(y.name),'ar'))}
+function accNotes(){if(!GAS)return'';const a=curAcc();if(!a)return'';let h='';
+ if(!a.email)h+=`<div class="accn"><span>📧</span><div class="grow"><b>أرفق بريدك الإلكتروني</b><small>لتستعيد كلمة المرور بنفسك إن نسيتها</small></div><button class="btn s" data-act="go" data-to="myacc">إضافة</button></div>`;
+ const u=me();if(u&&u.role==='sup'){const r=roleIn(a,u.groupId);if(r&&!r.main)h+=`<div class="accn v"><span>👁️</span><div class="grow"><b>${r.pending?'انضمامك ينتظر موافقة المدير':'أنت '+(PERMS.some(([k])=>r[k])?'مشرف مساعد':'مطّلع')+' في هذه المجموعة'}</b><small>${r.pending?'ترى المجموعة الآن، وتستطيع التعديل بعد الموافقة وما يمنحك المشرف الرئيسي.':'صلاحياتك: '+(PERMS.filter(([k])=>r[k]).map(x=>x[1]).join('، ')||'العرض فقط')+'. يمنحك غيرها المشرف الرئيسي.'}</small></div></div>`}
+ return h}
+const pwRule=p=>String(p||'').length>=4||(toast('كلمة المرور ٤ خانات فأكثر'),false);
+const fmtExp=t=>{try{return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{weekday:'long',day:'numeric',month:'long'}).format(new Date(t))}catch(e){return''}};
+function inviteMsg(v,g){return `السلام عليكم\nأدعوك للإشراف معي على مجموعة «${g.name}» في منصة وتزوّدوا.\n\n١. افتح الرابط:\n${location.origin+location.pathname}#join=${v.code||v.id}\n٢. اكتب اسمك ورقمك وبريدك وكلمة مرور.\n\nرمز الدعوة: ${v.code||v.id}\nصالح حتى ${fmtExp(v.exp)}.`}
+
+// حسابي: الاسم والبريد وتغيير كلمة المرور
+function vMyAcc(){const a=curAcc();if(!a)return vSignin();let d=S.draft;if(!d||d._k!=='myacc')d=S.draft={_k:'myacc',name:a.name||'',email:a.email||'',old:'',pw:'',pw2:''};const u=me();
+ return `${appBar('حسابي','الاسم والبريد وكلمة المرور','1')}<div class="wrap">
+ <div class="card sec"><div class="sech">👤 بياناتي</div>
+ <label class="f">الاسم</label><input class="in" data-bind="name" value="${esc(d.name)}">
+ <label class="f">رقم الجوال</label><input class="in" value="${esc(a.id)}" dir="ltr" disabled>
+ <label class="f">البريد الإلكتروني</label><input class="in" type="email" dir="ltr" inputmode="email" data-bind="email" value="${esc(d.email)}" placeholder="name@example.com">
+ <p class="sm mut">يصلك عليه رمز استعادة كلمة المرور إن نسيتها، ولا يظهر لغير المدير.</p>
+ <button class="btn g w" data-act="accsave">حفظ</button></div>
+ <div class="card sec"><div class="sech">🔑 تغيير كلمة المرور</div>
+ <label class="f">كلمة المرور الحالية</label><input class="in" type="password" autocomplete="current-password" data-bind="old" value="${esc(d.old)}">
+ <label class="f">كلمة المرور الجديدة</label><input class="in" type="password" autocomplete="new-password" data-bind="pw" value="${esc(d.pw)}" placeholder="٤ خانات فأكثر">
+ <label class="f">تأكيد كلمة المرور الجديدة</label><input class="in" type="password" autocomplete="new-password" data-bind="pw2" value="${esc(d.pw2)}">
+ <button class="btn w" data-act="chpass">تغيير كلمة المرور</button></div>
+ ${u&&u.role==='sup'?`<button class="btn l w" data-act="go" data-to="members">👥 مشرفو المجموعة</button>`:''}</div>`}
+
+// مشرفو المجموعة: الرئيسي يدعو ويمنح الصلاحيات ويزيل
+function memberRows(g,asAdm){const mine=S.acc;const iMain=asAdm||canDo('main');
+ return members(g.id).map(a=>{const r=roleIn(a,g.id)||{};const self=a.id===mine;
+  return `<div class="mbr"><div class="mbh"><span class="la ${r.main?'adm':''}">${esc(initial(a.name||'؟'))}</span><div class="grow"><b>${esc(a.name||a.id)}${self?' <small class="mut">(أنت)</small>':''}</b><small class="${r.pending?'pend':''}">${esc(roleTxt(r))}${asAdm?` · <span dir="ltr">${esc(a.id)}</span>`:''}</small></div></div>
+  ${!r.main&&iMain&&!r.pending?`<div class="mbp">${PERMS.map(([k,l])=>`<label class="chk"><input type="checkbox" data-act="permtog" data-g="${g.id}" data-id="${a.id}" data-k="${k}" ${r[k]?'checked':''}> ${l}</label>`).join('')}</div>`:''}
+  <div class="mba">${asAdm&&r.pending?`<button class="btn g s" data-act="mbapprove" data-g="${g.id}" data-id="${a.id}">موافقة</button>`:''}${asAdm&&!r.main&&!r.pending?`<button class="btn l s" data-act="mbmain" data-g="${g.id}" data-id="${a.id}">اجعله الرئيسي</button>`:''}${(!r.main&&iMain&&!self)||(asAdm&&!self)?`<button class="btn l s red" data-act="mbrm" data-g="${g.id}" data-id="${a.id}">إزالة</button>`:''}${self&&!r.main&&!asAdm?`<button class="btn l s red" data-act="mbleave" data-g="${g.id}" data-id="${a.id}">مغادرة المجموعة</button>`:''}</div></div>`}).join('')||'<p class="sm mut">لا يوجد مشرف مرتبط بحساب.</p>'}
+function vMembers(){const g=myGroup();if(!g)return vHome();const iMain=canDo('main');const v=INV.find(x=>x.gid===g.id&&x.exp>Date.now());
+ return `${appBar('مشرفو المجموعة',g.name,'1')}<div class="wrap">
+ <div class="card sec"><div class="sech">👥 المشرفون</div>${memberRows(g,false)}
+ <p class="sm mut" style="margin-top:8px">المنضم برمز الدعوة «مطّلع» يرى فقط، حتى يمنحه المشرف الرئيسي صلاحية أو أكثر.</p></div>
+ ${iMain?`<div class="card sec"><div class="sech">✉️ دعوة مشرف</div>${v?`<p class="sm">أرسل هذا الرمز لمن تريد أن يشرف معك. يصلح لأكثر من مشرف حتى ${esc(fmtExp(v.exp))}.</p><div class="invc" dir="ltr">${esc(v.id)}</div>
+  <div class="row" style="gap:8px"><button class="btn g grow" data-act="invsend">📤 إرسال الدعوة</button><button class="btn l grow" data-act="invcopy">📋 نسخ</button></div><button class="lnk2" data-act="invcancel">إلغاء الرمز</button>`
+  :`<p class="sm mut">ينشئ رمزًا من ستة أرقام يصلح أسبوعًا، يسجّل به المشرف الجديد بحسابه.</p><button class="btn g w" data-act="invnew">إنشاء رمز دعوة</button>`}</div>`:''}</div>`}
+
+// نسيت كلمة المرور
+function vForgot(){let d=S.draft;if(!d||d._k!=='forgot')d=S.draft={_k:'forgot',phone:'',code:'',pw:'',pw2:'',step:1};
+ return authShell('استعادة كلمة المرور',d.step===1?'':(d.to?'أرسلنا الرمز إلى '+esc(d.to):'اكتب الرمز الذي أرسله لك المدير'),d.step===1?`
+ <label class="f">رقم الجوال</label><input class="in" inputmode="tel" data-bind="phone" value="${esc(d.phone)}" placeholder="05xxxxxxxx">
+ <button class="btn w abtn" data-act="fgsend">أرسل الرمز إلى بريدي</button>
+ <button class="btn l w" style="margin-top:8px" data-act="fghave">عندي رمز من المدير</button>
+ <p class="sm mut" style="margin-top:10px">إن لم يكن في حسابك بريد فاطلب من المدير «رمز إعادة التعيين».</p>
+ <button class="lnk2" data-act="go" data-to="signin">→ رجوع</button>`:`
+ <label class="f">الرمز</label><input class="in" inputmode="numeric" dir="ltr" data-bind="code" value="${esc(d.code)}" placeholder="••••••">
+ <label class="f">كلمة المرور الجديدة</label><input class="in" type="password" autocomplete="new-password" data-bind="pw" value="${esc(d.pw)}" placeholder="٤ خانات فأكثر">
+ <label class="f">تأكيد كلمة المرور</label><input class="in" type="password" autocomplete="new-password" data-bind="pw2" value="${esc(d.pw2)}">
+ <button class="btn w abtn" data-act="fgreset">حفظ والدخول</button>
+ <button class="lnk2" data-act="fgback">→ رجوع</button>`)}
+
+// الانضمام إلى مجموعة برمز دعوة
+function vJoin(){const a=curAcc();let d=S.draft;if(!d||d._k!=='join')d=S.draft={_k:'join',code:'',name:'',phone:'',email:'',pw:'',pw2:''};
+ return authShell('الانضمام إلى مجموعة','برمز الدعوة من مشرفها الرئيسي',`
+ <label class="f">رمز الدعوة</label><input class="in" inputmode="numeric" dir="ltr" data-bind="code" value="${esc(d.code)}" placeholder="••••••">
+ ${a?`<p class="sm mut">ستُضاف المجموعة إلى حسابك (${esc(a.name)}).</p>`:`
+ <label class="f">الاسم</label><input class="in" data-bind="name" value="${esc(d.name)}">
+ <label class="f">رقم الجوال</label><input class="in" inputmode="tel" data-bind="phone" value="${esc(d.phone)}" placeholder="05xxxxxxxx">
+ <label class="f">البريد الإلكتروني <small class="mut" style="font-weight:400">(لاستعادة كلمة المرور)</small></label><input class="in" type="email" dir="ltr" inputmode="email" data-bind="email" value="${esc(d.email)}" placeholder="name@example.com">
+ <label class="f">كلمة المرور</label><input class="in" type="password" data-bind="pw" value="${esc(d.pw)}" placeholder="٤ خانات فأكثر">
+ <label class="f">تأكيد كلمة المرور</label><input class="in" type="password" data-bind="pw2" value="${esc(d.pw2)}">
+ <p class="sm mut">إن كان لك حساب سابق برقمك فاكتب كلمة مرورك نفسها.</p>`}
+ <button class="btn g w abtn" data-act="joindo">انضمام</button>
+ <button class="lnk2" data-act="go" data-to="${a?'roles':'signin'}">→ رجوع</button>`)}
+
+// المدير: الانضمام والحسابات
+function adminJoinCard(){if(!GAS)return'';const now=Date.now();const L=[];(DB.accounts||[]).forEach(a=>Object.entries(a.perms||{}).forEach(([gid,p])=>{if(p&&(p.pending||(p.joined&&now-p.joined<14*864e5))&&G(gid)&&(a.groups||[]).includes(gid))L.push({a,g:G(gid),p})}));
+ L.sort((x,y)=>(y.p.pending?1:0)-(x.p.pending?1:0)||(y.p.joined||0)-(x.p.joined||0));
+ return `<div class="card sec noprint" style="margin-top:12px"><div class="sech">👥 انضمام المشرفين إلى المجموعات</div>
+ <label class="chk"><input type="checkbox" data-act="cfgappr" ${CFG.approval?'checked':''}> الانضمام برمز الدعوة يحتاج موافقتي</label>
+ <p class="sm mut">${CFG.approval?'المنضم لا يعدّل شيئًا حتى توافق.':'ينضم المشرف مباشرة، ويظهر لك هنا، وتستطيع إزالته.'}</p>
+ ${L.length?L.map(({a,g,p})=>`<div class="mbr"><div class="mbh"><span class="la">${esc(initial(a.name||'؟'))}</span><div class="grow"><b>${esc(a.name)}</b><small class="${p.pending?'pend':''}">${esc(g.name)} · ${p.pending?'ينتظر موافقتك':'انضم حديثًا'}</small></div></div><div class="mba">${p.pending?`<button class="btn g s" data-act="mbapprove" data-g="${g.id}" data-id="${a.id}">موافقة</button>`:''}<button class="btn l s red" data-act="mbrm" data-g="${g.id}" data-id="${a.id}">إزالة</button></div></div>`).join(''):'<p class="sm mut">لا انضمام جديد في آخر أسبوعين.</p>'}</div>`}
+function adminJoinBadge(){if(!GAS)return'';const now=Date.now();let p=0,n=0;(DB.accounts||[]).forEach(a=>Object.entries(a.perms||{}).forEach(([gid,x])=>{if(!x||!G(gid)||!(a.groups||[]).includes(gid))return;if(x.pending)p++;else if(x.joined&&now-x.joined<7*864e5)n++}));
+ if(!p&&!n)return'';return `<div class="accn"><span>👥</span><div class="grow"><b>${p?an(p)+' ينتظر موافقتك':an(n)+' انضم حديثًا'}</b><small>مشرفون انضموا إلى المجموعات برمز دعوة</small></div><button class="btn s" data-act="go" data-to="accounts">عرض</button></div>`}
+function accRow(a){const gs=(a.groups||[]).map(gid=>G(gid)?esc(G(gid).name)+' <small class="mut">('+esc(roleTxt(roleIn(a,gid)))+')</small>':'').filter(Boolean).join('، ');
+ return `<div class="mbr"><label class="chk" style="margin:0"><input type="checkbox" data-act="togadmin" data-id="${a.id}" ${a.admin?'checked':''}> <b>${esc(a.name)}</b> — <span dir="ltr">${esc(a.id)}</span></label>
+ <div class="sm" style="margin:2px 0 6px">${gs||'<span class="mut">بلا مجموعة</span>'}</div>
+ <div class="sm ${a.email?'':'mut'}">${a.email?'📧 <span dir="ltr">'+esc(a.email)+'</span>':'📧 لم يُضف بريدًا بعد'}</div>
+ ${GAS&&a.id!==S.acc?`<div class="mba"><button class="btn l s" data-act="admreset" data-id="${a.id}">🔑 رمز إعادة تعيين كلمة المرور</button></div>`:''}</div>`}
+
+async function accAct(a,D,el){const d=S.draft;
+ switch(a){
+ case'accsave':{const acc=curAcc();if(!acc)return true;if(!d.name.trim()){toast('اكتب الاسم');return true}if(d.email.trim()&&!okEmail(d.email)){toast('البريد غير صحيح');return true}
+  acc.name=d.name.trim();acc.email=d.email.trim().toLowerCase();const ok=await saveAcc(acc);if(ok!==false){toast('حُفظت بياناتك');S.draft=null;goBack()}return true}
+ case'chpass':{const acc=curAcc();if(!acc)return true;if(!d.old){toast('اكتب كلمة المرور الحالية');return true}if(!pwRule(d.pw))return true;if(d.pw!==d.pw2){toast('كلمتا المرور غير متطابقتين');return true}
+  if(d.pw===d.old){toast('اختر كلمة مرور غير الحالية');return true}
+  try{await api('chpass',{old:await hashPw(acc.id,d.old),pass:await hashPw(acc.id,d.pw)});d.old=d.pw=d.pw2='';toast('تغيّرت كلمة المرور');rerender()}catch(e){toast(e.code==='badpass'?'كلمة المرور الحالية غير صحيحة':(e.msg||'تعذّر الاتصال'))}return true}
+ case'fgsend':{const ph=normPhone(d.phone);if(!/^\d{9,15}$/.test(ph)){toast('اكتب رقم جوال صحيحًا');return true}
+  try{const j=await api('forgot',{phone:ph});d.to=j.to;d.step=2;rerender()}catch(e){toast(e.code==='nouser'?'الرقم غير مسجّل':(e.msg||'تعذّر الاتصال'))}return true}
+ case'fghave':{const ph=normPhone(d.phone);if(!/^\d{9,15}$/.test(ph)){toast('اكتب رقم جوالك أولًا');return true}d.to='';d.step=2;rerender();return true}
+ case'fgback':d.step=1;rerender();return true;
+ case'fgreset':{const ph=normPhone(d.phone);if(!/^\d{6}$/.test(String(d.code).replace(/[٠-٩]/g,c=>AR.indexOf(c)).trim())){toast('الرمز ستة أرقام');return true}if(!pwRule(d.pw))return true;if(d.pw!==d.pw2){toast('كلمتا المرور غير متطابقتين');return true}
+  try{const j=await api('resetpass',{phone:ph,code:String(d.code).replace(/[٠-٩]/g,c=>AR.indexOf(c)).trim(),pass:await hashPw(ph,d.pw)});setTok(j.tok);await DBX.pull();const acc=ACC(ph);S.draft=null;toast('تغيّرت كلمة المرور');if(acc)afterSignin(acc);else go('signin',{},true)}
+  catch(e){toast(e.msg||'تعذّر الاتصال')}return true}
+ case'joindo':{const code=String(d.code||'').replace(/[٠-٩]/g,c=>AR.indexOf(c)).trim();if(!/^\d{6}$/.test(code)){toast('رمز الدعوة ستة أرقام');return true}const acc=curAcc();const p={code};
+  if(!acc){if(!d.name.trim()){toast('اكتب اسمك');return true}if(!okEmail(d.email)){toast('اكتب بريدًا إلكترونيًا صحيحًا');return true}if(!pwOk(d))return true;const ph=normPhone(d.phone);Object.assign(p,{phone:ph,name:d.name.trim(),email:d.email.trim().toLowerCase(),pass:await hashPw(ph,d.pw)})}
+  try{const j=await api('join',p);if(j.tok)setTok(j.tok);await DBX.pull();const me_=ACC(acc?acc.id:p.phone);S.draft=null;
+   toast(j.pending?'انضممت إلى «'+j.gname+'»، وتنتظر موافقة المدير':'انضممت إلى «'+j.gname+'»');if(me_){S.acc=me_.id;enterRole('g:'+j.gid)}else go('signin',{},true)}
+  catch(e){toast(e.msg||'تعذّر الاتصال')}return true}
+ case'invnew':case'invcancel':{const g=myGroup();if(!g||!permOr('main'))return true;
+  try{if(a==='invnew'){const j=await api('invite',{gid:g.id});INV=INV.filter(x=>x.gid!==g.id).concat([{id:j.code,gid:g.id,exp:j.exp}])}else{const v=INV.find(x=>x.gid===g.id);if(v)await api('uninvite',{code:v.id});INV=INV.filter(x=>x.gid!==g.id);toast('أُلغي الرمز')}rerender()}catch(e){toast(e.msg||'تعذّر الاتصال')}return true}
+ case'invsend':case'invcopy':{const g=myGroup();const v=g&&INV.find(x=>x.gid===g.id);if(!v)return true;const t=inviteMsg(v,g);a==='invsend'?shrSendTxt(t):shrCopyTxt(t);return true}
+ case'permtog':{const acc=ACC(D.id);const r=Object.assign({},roleIn(acc,D.g)||{});r[D.k]=el.checked;
+  try{await api('setperm',{gid:D.g,id:D.id,perm:{dom:!!r.dom,tab:!!r.tab,rep:!!r.rep}});acc.perms=Object.assign({},acc.perms||{},{[D.g]:Object.assign({},(acc.perms||{})[D.g]||{},{dom:!!r.dom,tab:!!r.tab,rep:!!r.rep})});toast('حُفظت الصلاحية');DBX.pull()}catch(e){el.checked=!el.checked;toast(e.msg||'تعذّر الاتصال')}rerender();return true}
+ case'mbrm':case'mbleave':{const acc=ACC(D.id);S.cfmP={g:D.g,id:D.id};askConfirm(a==='mbleave'?'مغادرة المجموعة؟ لن تراها بعد ذلك إلا بدعوة جديدة.':'إزالة '+esc(acc?acc.name:'')+' من مجموعة «'+esc((G(D.g)||{}).name||'')+'»؟','إزالة'.replace('إزالة',a==='mbleave'?'مغادرة':'إزالة'),'mbrmdo','إلغاء');return true}
+ case'mbrmdo':{const p=S.cfmP;S.cfmP=null;document.querySelectorAll('.cfm').forEach(x=>x.remove());if(!p)return true;const self=p.id===S.acc;
+  try{await api('rmmember',{gid:p.g,id:p.id});await DBX.pull();toast(self?'غادرت المجموعة':'أُزيل المشرف');if(self){const acc=curAcc();if(acc)afterSignin(acc)}else rerender()}catch(e){toast(e.msg||'تعذّر الاتصال')}return true}
+ case'mbmain':{try{await api('setmain',{gid:D.g,id:D.id});await DBX.pull();toast('صار المشرف الرئيسي للمجموعة');rerender()}catch(e){toast(e.msg||'تعذّر الاتصال')}return true}
+ case'mbapprove':{try{await api('approve',{gid:D.g,id:D.id});await DBX.pull();toast('تمت الموافقة');rerender()}catch(e){toast(e.msg||'تعذّر الاتصال')}return true}
+ case'cfgappr':{try{await api('setcfg',{approval:el.checked});CFG.approval=el.checked;toast(el.checked?'صار الانضمام يحتاج موافقتك':'صار الانضمام مباشرًا')}catch(e){el.checked=!el.checked;toast(e.msg||'تعذّر الاتصال')}rerender();return true}
+ case'admreset':{const acc=ACC(D.id);try{const j=await api('adminreset',{id:D.id});const t=`السلام عليكم ${acc?acc.name:''}\nرمز إعادة تعيين كلمة المرور في منصة وتزوّدوا: ${j.code}\nافتح الموقع، ثم «تسجيل الدخول»، ثم «نسيت كلمة المرور؟»، ثم «عندي رمز من المدير».\nالرمز صالح ست ساعات.\n${location.origin+location.pathname}`;S.rcT=t;
+   S.modal=`<div class="modal" data-act="closemodal"><div class="sheet" data-stop="1"><h3>رمز إعادة التعيين لـ${esc(acc?acc.name:'')}</h3><div class="invc" dir="ltr">${esc(j.code)}</div><p class="sm mut">أرسله له بنفسك. يكتبه في «نسيت كلمة المرور؟» ثم «عندي رمز من المدير»، ويختار كلمة جديدة. صالح ست ساعات ولمرة واحدة.</p><div class="row" style="gap:8px"><button class="btn g grow" data-act="rcsend">📤 إرسال</button><button class="btn l grow" data-act="rccopy">📋 نسخ</button></div><button class="btn l w" style="margin-top:8px" data-act="closemodal">إغلاق</button></div></div>`;rerender()}catch(e){toast(e.msg||'تعذّر الاتصال')}return true}
+ case'rcsend':shrSendTxt(S.rcT||'');return true;
+ case'rccopy':shrCopyTxt(S.rcT||'');return true;
+ }return false}
 async function authAct(a,D){const d=S.draft;
  switch(a){
  case'signin':{const ph=normPhone(d.phone);if(GAS){const r=await gasLogin(ph,await hashPw(ph,d.pw));if(r==='nouser')toast('الرقم غير مسجّل');else if(r==='badpass')toast('كلمة المرور غير صحيحة');else if(r==='ok'){const acc=ACC(ph);if(!acc){toast('تعذّر تحميل الحساب، حاول مرة أخرى');return true}S.draft=null;afterSignin(acc)}return true}const acc=ACC(ph);if(!acc){toast('الرقم غير مسجّل');return true}if(acc.pass!==await hashPw(ph,d.pw)){toast('كلمة المرور غير صحيحة');return true}S.draft=null;afterSignin(acc);return true}
@@ -3727,13 +3871,13 @@ async function authAct(a,D){const d=S.draft;
   if(acc&&!GAS&&acc.pass!==h){toast('هذا الرقم مسجّل بكلمة مرور أخرى');return true}
   const gid=uid();const ng={id:gid,supervisor:d.name.trim(),name:d.gname.trim(),stage:d.stage,students:d.students,place:d.place,domain:META.dist[d.stage][1][0][0],ys:'1-1',term:'1448-1'};
   DB.groups.push(ng);if(!(await saveGroup(ng)))return true;
-  if(!acc){acc={id:ph,name:d.name.trim(),pass:h,admin:false,groups:[],created:Date.now()};DB.accounts.push(acc)}acc.groups=[...new Set([...(acc.groups||[]),gid])];
+  if(!acc){acc={id:ph,name:d.name.trim(),pass:h,admin:false,groups:[],created:Date.now()};DB.accounts.push(acc)}acc.groups=[...new Set([...(acc.groups||[]),gid])];if(GAS&&okEmail(d.email))acc.email=d.email.trim().toLowerCase();
   if(MODE==='cloud')await saveAcc(acc);else save();S.draft=null;toast('أُنشئت المجموعة');S.acc=acc.id;enterRole('g:'+gid);return true}
  case'mkadmin':{if(hasAdmin()){toast('حساب المدير موجود');return true}if(!d.name.trim()){toast('اكتب الاسم');return true}if(!pwOk(d))return true;const ph=normPhone(d.phone);const h=await hashPw(ph,d.pw);if(GAS&&S.acc!==ph){const r=await gasLogin(ph,h);if(r==='badpass'){toast('هذا الرقم مسجّل بكلمة مرور أخرى');return true}if(r==='err')return true}let acc=ACC(ph);
-  if(acc&&!GAS&&acc.pass!==h){toast('هذا الرقم مسجّل بكلمة مرور أخرى');return true}if(!acc){acc={id:ph,name:d.name.trim(),pass:h,groups:[],created:Date.now()};DB.accounts.push(acc)}acc.admin=true;
+  if(acc&&!GAS&&acc.pass!==h){toast('هذا الرقم مسجّل بكلمة مرور أخرى');return true}if(!acc){acc={id:ph,name:d.name.trim(),pass:h,groups:[],created:Date.now()};DB.accounts.push(acc)}acc.admin=true;if(GAS&&okEmail(d.email))acc.email=d.email.trim().toLowerCase();
   if(MODE==='cloud')await saveAcc(acc);else save();S.draft=null;toast('أُنشئ حساب المدير');afterSignin(acc);return true}
  case'claim':{if(!d.gid){toast('اختر المجموعة');return true}if(!d.name.trim()){toast('اكتب الاسم');return true}if(!pwOk(d))return true;const ph=normPhone(d.phone);const h=await hashPw(ph,d.pw);if(GAS&&S.acc!==ph){const r=await gasLogin(ph,h);if(r==='badpass'){toast('هذا الرقم مسجّل بكلمة مرور أخرى');return true}if(r==='err')return true}let acc=ACC(ph);
-  if(acc&&!GAS&&acc.pass!==h){toast('هذا الرقم مسجّل بكلمة مرور أخرى');return true}if(!acc){acc={id:ph,name:d.name.trim(),pass:h,admin:false,groups:[],created:Date.now()};DB.accounts.push(acc)}acc.groups=[...new Set([...(acc.groups||[]),d.gid])];
+  if(acc&&!GAS&&acc.pass!==h){toast('هذا الرقم مسجّل بكلمة مرور أخرى');return true}if(!acc){acc={id:ph,name:d.name.trim(),pass:h,admin:false,groups:[],created:Date.now()};DB.accounts.push(acc)}acc.groups=[...new Set([...(acc.groups||[]),d.gid])];if(GAS&&okEmail(d.email))acc.email=d.email.trim().toLowerCase();
   if(MODE==='cloud')await saveAcc(acc);else save();S.draft=null;toast('رُبطت المجموعة بحسابك');afterSignin(acc);return true}
  case'addgrp':{const acc=curAcc();if(!acc){toast('سجّل الدخول أولًا');return true}if(!d.gname.trim()){toast('اكتب اسم المجموعة');return true}
   const gid=uid();const ng={id:gid,supervisor:(d.sup||acc.name).trim(),name:d.gname.trim(),stage:d.stage,students:d.students,place:d.place,domain:META.dist[d.stage][1][0][0],ys:'1-1',term:'1448-1'};
@@ -3745,12 +3889,13 @@ async function authAct(a,D){const d=S.draft;
  }return false}
 
 // ---------- render ----------
-const PUBLIC=['login','signin','signup','adminsetup','claim','public'];const FREE=['roles','addgroup'];
+const PUBLIC=['login','signin','signup','adminsetup','claim','public','forgot','join'];const FREE=['roles','addgroup','myacc'];
 function savedAcc(){try{return localStorage.getItem('tz_acc_'+MODE)}catch(e){return null}}
 function saveView(){try{if(S.acc&&!PUBLIC.includes(S.view)&&!FORMS.includes(S.view)&&!FREE.includes(S.view))sessionStorage.setItem('tz_view',JSON.stringify({v:S.view,p:S.param,t:S.tab,s:S.sub,me:S.me}))}catch(e){}}
 function loadView(){try{const o=JSON.parse(sessionStorage.getItem('tz_view')||'null');if(o&&o.me===S.me&&o.v){S.view=o.v;S.param=o.p||{};if(o.t)S.tab=o.t;if(o.s)S.sub=o.s}}catch(e){}}
-function render(){if(S.view!=='public'&&!S.acc&&GAS&&TOK&&!LOADED.a&&savedAcc()){document.getElementById('app').innerHTML=`<div class="resume"><img src="${LOGO.w}" alt="وتزوّدوا">${dhikrBox()}</div>`;return}
- if(!S.acc&&!PUBLIC.includes(S.view))S.view='login';if(S.acc&&!FREE.includes(S.view)&&!PUBLIC.includes(S.view)&&!me())S.view='roles';const V={login:vLogin,signup:vSignup,home:vHome,groupset:vGroupSet,newkind:vNewKind,day:vDayForm,trip:vTripForm,honor:vHonorForm,maeen:vMaeenForm,open:vOpen,prog:vProg,domains:vDomains,help:vHelp,domorder:vOrder,dompub:vPub,bulk:vBulk,domrebuild:vRebuild,domain:vDomain,signin:vSignin,adminsetup:vAdminSetup,claim:vClaim,roles:vRoles,addgroup:vAddGroup,hved:vHvEdit,extrep:vExtRep,public:vPublic,adminrep:vAdmin,accounts:vAdmin,domrep:vDomRep,admin:vAdmin,admingroup:vAdminGroup,share:vShare,jadwal:vJadwal,plansum:vPlanSum,bulletin:vBulletin,planadmin:vPlanAdmin,taqweem:vTaqweem,maeencur:vMaeenCur,mueen:vMueen};
+function render(){if(S.pendJoin&&MODE!=='loading'){S.draft={_k:'join',code:S.pendJoin,name:'',phone:'',email:'',pw:'',pw2:''};S.pendJoin=null;S.view='join';S.param={}}
+ if(S.view!=='public'&&!S.acc&&GAS&&TOK&&!LOADED.a&&savedAcc()){document.getElementById('app').innerHTML=`<div class="resume"><img src="${LOGO.w}" alt="وتزوّدوا">${dhikrBox()}</div>`;return}
+ if(!S.acc&&!PUBLIC.includes(S.view))S.view='login';if(S.acc&&!FREE.includes(S.view)&&!PUBLIC.includes(S.view)&&!me())S.view='roles';const V={myacc:vMyAcc,members:vMembers,forgot:vForgot,join:vJoin,login:vLogin,signup:vSignup,home:vHome,groupset:vGroupSet,newkind:vNewKind,day:vDayForm,trip:vTripForm,honor:vHonorForm,maeen:vMaeenForm,open:vOpen,prog:vProg,domains:vDomains,help:vHelp,domorder:vOrder,dompub:vPub,bulk:vBulk,domrebuild:vRebuild,domain:vDomain,signin:vSignin,adminsetup:vAdminSetup,claim:vClaim,roles:vRoles,addgroup:vAddGroup,hved:vHvEdit,extrep:vExtRep,public:vPublic,adminrep:vAdmin,accounts:vAdmin,domrep:vDomRep,admin:vAdmin,admingroup:vAdminGroup,share:vShare,jadwal:vJadwal,plansum:vPlanSum,bulletin:vBulletin,planadmin:vPlanAdmin,taqweem:vTaqweem,maeencur:vMaeenCur,mueen:vMueen};
  let h;try{h=(V[S.view]||vLogin)()}catch(err){console.error(err);const u=me();S.view=u?(u.role==='admin'?'admin':'home'):'login';S.param={};h=V[S.view]()}saveView();h=gnav(h);if(S.view!=='home'&&S.modal)h+=S.modal;if(S.lb)h+=lbHtml();document.getElementById('app').innerHTML=h;document.documentElement.classList.toggle('mopen',!!document.querySelector('.modal')||!!S.lb);document.documentElement.classList.toggle('hasgnav',!!document.querySelector('.bnav'));if(typeof maybeTour==='function')maybeTour();if(typeof enhanceSel==='function')enhanceSel();
  if(S.focus!=null&&FORMS.includes(S.view)){const f=S.focus;S.focus=null;setTimeout(()=>{const its=document.querySelectorAll('.it');its[f]&&its[f].scrollIntoView({block:'start'})},40)}
 }
@@ -4894,6 +5039,8 @@ document.addEventListener('click',async e=>{
  if(el.closest('.drw'))closeMenu();
  if(a==='mnav'){if(D.sw)return go('roles',{},true);if(D.v){S.tab=D.v;S.hist=[];return go('home',{},true)}return go(D.to)}
  if(a==='addph'||(el.tagName==='INPUT'&&el.type!=='checkbox'))return;
+ if(permGate(a,D)===false)return;
+ if(await accAct(a,D,el))return;
  if(await authAct(a,D))return;
  if(await impactAct(a,D,el))return;
  if(await ordAct(a,D))return;
@@ -5044,6 +5191,7 @@ function excel(){const rs=filtered();const groups=DB.groups.filter(g=>(!S.af.sta
  const csv='﻿'+[head,...rows].map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\r\n');
  try{const b=new Blob([csv],{type:'text/csv;charset=utf-8'});const u=URL.createObjectURL(b);const l=document.createElement('a');l.href=u;l.download='تقرير_وتزودوا_الشامل.csv';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}catch(err){toast('تعذّر التنزيل في هذه المعاينة')}}
 const PH=(location.hash||'').match(/^#([sh])=([A-Za-z0-9_-]+)/);
+const JH=(location.hash||'').match(/^#join=(\d{6})/);if(JH){S.pendJoin=JH[1];try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
 if(PH){if(!(window.claude&&window.claude.use)&&GAS_URL&&GAS_URL.indexOf('/*')!==0){GAS=true;MODE='cloud';DB={groups:[],reports:[],recs:{},edits:{},accounts:[],pub:[],resp:[]}}else{MODE='local';load()}loadPublic(PH[1],PH[2])}else initStore();
 </script>
 </body>
