@@ -584,6 +584,9 @@ input[type=date].in::-webkit-date-and-time-value{text-align:right;margin:0}
 .rmb button{flex:1;border:0;background:none;border-radius:9px;min-height:34px;font:inherit;font-size:13.5px;font-weight:600;color:var(--mut);cursor:pointer}
 .rmb button.on{background:#fff;color:var(--navy);box-shadow:0 1px 4px rgba(10,40,80,.12)}
 
+.gnav.nx{min-height:0;background:none}
+html.kbopen .bnav,html.mopen .bnav{display:none!important}
+html.hasgnav .fab,html.hasgnav .edfab{bottom:calc(92px + var(--kb,0px) + env(safe-area-inset-bottom))}
 .bnav.adm{position:fixed;bottom:0;left:0;right:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--bd);display:flex;justify-content:space-around;align-items:flex-end;padding:6px 6px calc(8px + env(safe-area-inset-bottom))}
 .bnav.adm .bn{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:#8794a0;min-width:58px;padding:4px 0}
 .bnav.adm .bn.on{color:var(--d2);font-weight:700}
@@ -1826,8 +1829,16 @@ function vLogin(){const gs=DB.groups.slice().sort((a,b)=>a.name.localeCompare(b.
   <button class="ladm" data-act="login" data-id="admin"><span class="la">${ic('shield',18)}</span><span class="grow"><b>لوحة المدير</b><small>كل المجموعات والتقارير الداخلية والخارجية ودليل الميادين</small></span>${ic('chev',16)}</button>
   <p class="fnote">${MODE==='cloud'?'في التجربة تدخل باسم أي مجموعة أو مديرًا، وفي الموقع النهائي يدخل كل مشرف ببريده.':'نسخة تجريبية: البيانات محفوظة في هذا الجهاز فقط.'}${MODE==='local'?` · <a href="#" data-act="reset">إعادة البيانات التجريبية</a>`:''}</p></main>`:''}
  <footer class="ffoot">نادي القيم الشبابي · جمعية أصالة لتعزيز القيم</footer></div>`}
-function bottomNav(cur){const it=(k,i,l,act,extra)=>`<button class="bn ${cur===k?'on':''}" data-act="${act}" ${extra||''}>${ic(i,22)}<span>${l}</span></button>`;
+function bottomNav(cur){const it=(k,i,l,act,extra)=>`<button class="bn ${cur===k?'on':''}" data-act="${act==='tab'&&S.view!=='home'?'mnav':act}" ${extra||''}>${ic(i,22)}<span>${l}</span></button>`;
  return `<nav class="bnav">${it('dash','home','الرئيسية','tab','data-v="dash"')}${it('domains','book','الميادين','go','data-to="domains"')}<button class="bn plus" data-act="go" data-to="newkind" aria-label="إضافة">${ic('plus',26)}</button>${it('reports','list','التقارير','tab','data-v="reports"')}${it('group','gear','المجموعة','go','data-to="groupset"')}</nav>`}
+// الشريط السفلي في كل الصفحات: يُضاف لكل صفحة ليس فيها شريط، ولا يُضاف للنماذج وصفحات لها شريط أسفلها
+const GNAV_SKIP=['day','trip','honor','maeen','bulk','domrebuild','dompub','domorder','hved','roles','addgroup'];
+const GNAV_SUP={home:'dash',jadwal:'dash',taqweem:'dash',mueen:'dash',plansum:'dash',bulletin:'dash',help:'dash',domains:'domains',domain:'domains',domrep:'reports',open:'reports',prog:'reports',share:'reports',groupset:'group'};
+const GNAV_ADM={admin:'admin',planadmin:'admin',admingroup:'admin',taqweem:'admin',maeencur:'admin',help:'admin',adminrep:'adminrep',extrep:'adminrep',domains:'domains',domain:'domains',domrep:'adminrep',accounts:'accounts'};
+function gnav(h){try{const u=me();if(!S.acc||!u||PUBLIC.includes(S.view)||FREE.includes(S.view)||GNAV_SKIP.includes(S.view))return h;
+ if(/class="bnav|class="(jdbar|ordbar|pubback|pubsh)\b/.test(h))return h;
+ if(u.role==='admin')return h+`<div class="gnav">${adminNav(GNAV_ADM[S.view]||'')}</div>`;
+ return h+`<div class="gnav nx"><div style="height:86px"></div>${bottomNav(GNAV_SUP[S.view]||'')}</div>`}catch(e){return h}}
 function adminNav(cur){const it=(k,i,l)=>`<button class="bn ${cur===k?'on':''}" data-act="go" data-to="${k}">${ic(i,22)}<span>${l}</span></button>`;
  return `<div style="height:86px"></div><nav class="bnav adm">${it('admin','home','اللوحة')}${it('adminrep','list','التقرير الداخلي')}${it('domains','book','الميادين')}${it('accounts','users','الحسابات')}</nav>`}
 function nxTop(g){return `<header class="fbar"><div class="fbar-in"><div class="ftitle"><b>${esc(g.name)}</b><small>${esc(g.supervisor||'')} · ${STAGES[g.stage]}</small><small>${termLabel(g.term)}</small></div><div class="fr"><button class="ghost" data-act="menu" aria-label="القائمة" title="القائمة">${ic('menu',19)}</button><img src="${LOGO.w}" alt="وتزوّدوا" class="w1">${(curAcc()&&rolesOf(curAcc()).length>1)?`<button class="ghost" data-act="switchrole" aria-label="تبديل" title="تبديل اللوحة">${ic('users',19)}</button>`:''}<button class="ghost" data-act="go" data-to="help" aria-label="طريقة الاستخدام" title="طريقة الاستخدام">${ic('help',19)}</button></div></div></header>`}
@@ -3418,7 +3429,7 @@ async function supAdd(){const el=document.getElementById('supnew');const n=Strin
  g.helpers=g.helpers||[];if(g.helpers.indexOf(n)<0&&n!==(g.supervisor||'')){g.helpers.push(n);try{await saveGroup(g)}catch(e){}}rerender()}
 async function supDel(n){const g=myGroup();g.helpers=(g.helpers||[]).filter(x=>x!==n);try{await saveGroup(g)}catch(e){}rerender()}
 // لوحة المفاتيح: إبقاء أزرار الحفظ فوقها (آيفون وما لا يدعم interactive-widget)
-(function(){const vv=window.visualViewport;if(!vv)return;const f=()=>{const kb=Math.max(0,innerHeight-vv.height-vv.offsetTop);document.documentElement.style.setProperty('--kb',(kb>80?kb:0)+'px')};vv.addEventListener('resize',f);vv.addEventListener('scroll',f)})();
+(function(){const vv=window.visualViewport;if(!vv)return;const f=()=>{const kb=Math.max(0,innerHeight-vv.height-vv.offsetTop);document.documentElement.style.setProperty('--kb',(kb>80?kb:0)+'px');document.documentElement.classList.toggle('kbopen',kb>80)};vv.addEventListener('resize',f);vv.addEventListener('scroll',f)})();
 // اسم الميدان في الشريط العلوي عند النزول
 addEventListener('scroll',()=>{if(S.view!=='domain')return;const h=document.querySelector('.chd'),t=document.querySelector('.fbar .ftitle b');if(!h||!t)return;
  if(!t.dataset.o)t.dataset.o=t.textContent;const nm=h.querySelector('h1');const past=h.getBoundingClientRect().bottom<60;const want=past&&nm?nm.textContent:t.dataset.o;if(t.textContent!==want)t.textContent=want},{passive:true});
@@ -3738,7 +3749,7 @@ function saveView(){try{if(S.acc&&!PUBLIC.includes(S.view)&&!FORMS.includes(S.vi
 function loadView(){try{const o=JSON.parse(sessionStorage.getItem('tz_view')||'null');if(o&&o.me===S.me&&o.v){S.view=o.v;S.param=o.p||{};if(o.t)S.tab=o.t;if(o.s)S.sub=o.s}}catch(e){}}
 function render(){if(S.view!=='public'&&!S.acc&&GAS&&TOK&&!LOADED.a&&savedAcc()){document.getElementById('app').innerHTML=`<div class="resume"><img src="${LOGO.w}" alt="وتزوّدوا">${dhikrBox()}</div>`;return}
  if(!S.acc&&!PUBLIC.includes(S.view))S.view='login';if(S.acc&&!FREE.includes(S.view)&&!PUBLIC.includes(S.view)&&!me())S.view='roles';const V={login:vLogin,signup:vSignup,home:vHome,groupset:vGroupSet,newkind:vNewKind,day:vDayForm,trip:vTripForm,honor:vHonorForm,maeen:vMaeenForm,open:vOpen,prog:vProg,domains:vDomains,help:vHelp,domorder:vOrder,dompub:vPub,bulk:vBulk,domrebuild:vRebuild,domain:vDomain,signin:vSignin,adminsetup:vAdminSetup,claim:vClaim,roles:vRoles,addgroup:vAddGroup,hved:vHvEdit,extrep:vExtRep,public:vPublic,adminrep:vAdmin,accounts:vAdmin,domrep:vDomRep,admin:vAdmin,admingroup:vAdminGroup,share:vShare,jadwal:vJadwal,plansum:vPlanSum,bulletin:vBulletin,planadmin:vPlanAdmin,taqweem:vTaqweem,maeencur:vMaeenCur,mueen:vMueen};
- let h;try{h=(V[S.view]||vLogin)()}catch(err){console.error(err);const u=me();S.view=u?(u.role==='admin'?'admin':'home'):'login';S.param={};h=V[S.view]()}saveView();if(S.view!=='home'&&S.modal)h+=S.modal;if(S.lb)h+=lbHtml();document.getElementById('app').innerHTML=h;document.documentElement.classList.toggle('mopen',!!document.querySelector('.modal')||!!S.lb);if(typeof maybeTour==='function')maybeTour();if(typeof enhanceSel==='function')enhanceSel();
+ let h;try{h=(V[S.view]||vLogin)()}catch(err){console.error(err);const u=me();S.view=u?(u.role==='admin'?'admin':'home'):'login';S.param={};h=V[S.view]()}saveView();h=gnav(h);if(S.view!=='home'&&S.modal)h+=S.modal;if(S.lb)h+=lbHtml();document.getElementById('app').innerHTML=h;document.documentElement.classList.toggle('mopen',!!document.querySelector('.modal')||!!S.lb);document.documentElement.classList.toggle('hasgnav',!!document.querySelector('.bnav'));if(typeof maybeTour==='function')maybeTour();if(typeof enhanceSel==='function')enhanceSel();
  if(S.focus!=null&&FORMS.includes(S.view)){const f=S.focus;S.focus=null;setTimeout(()=>{const its=document.querySelectorAll('.it');its[f]&&its[f].scrollIntoView({block:'start'})},40)}
 }
 function rerender(){const y=window.scrollY;const sh=document.querySelector('.modal .sheet');const sy=sh?sh.scrollTop:0;render();window.scrollTo(0,y);const s2=document.querySelector('.modal .sheet');if(s2&&sy)s2.scrollTop=sy}
