@@ -613,6 +613,7 @@ details.cax1:not([open]){padding-bottom:0}
 .drw.on .drw-bg{opacity:1}.drw.on .drw-p{transform:none}
 .drw-h{display:flex;align-items:center;gap:10px;padding:16px 14px;background:linear-gradient(to left,#16365f,#2a8a92);color:#fff}
 .drw-h .lgb img{height:28px;display:block}.drw-h b{display:block;font-size:15px}.drw-h small{font-size:12px;opacity:.8}.drw-h>div{flex:1;min-width:0}
+.drw-sw{all:unset;cursor:pointer;flex:1;min-width:0;display:flex;align-items:center;gap:8px}.drw-sw>span{min-width:0}.drw-sw small{display:block}.drw-sw i{flex:none;display:inline-flex;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.18);align-items:center;justify-content:center}.drw-sw i svg{stroke:#fff}.drw-sw:active{opacity:.8}
 .drw-x{all:unset;cursor:pointer;color:#fff;font-size:18px;padding:4px 8px}
 .drw-l{padding:5px 8px;border-bottom:1px solid #e6ebef}.drw-l:last-child{border-bottom:0}
 .dri{all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;padding:12px 10px;border-radius:10px;font-size:15px;color:#24384f}
@@ -1967,13 +1968,14 @@ function openMenu(){closeMenu();const u=me();const a=curAcc();const adm=u&&u.rol
  const it=(icn,l,attrs,cls)=>{const m=/data-to="([^"]+)"/.exec(attrs)||/data-v="([^"]+)"/.exec(attrs);const k=m?(m[0].indexOf('data-v')===0?'v:'+m[1]:m[1]):'';return `<button class="dri ${cls||''} ${k&&k===cur?'on':''}" ${attrs}>${ic(icn,19)}<span>${l}</span></button>`};
  const ntn=adm?ntNew():0;const multi=a&&rolesOf(a).length>1;
  const acc=GAS?[it('shield','حسابي وكلمة المرور','data-act="mnav" data-to="myacc"')]:[];
- const other=[multi?it('swap','تبديل اللوحة','data-act="mnav" data-sw="1"'):'',it('plus','إضافة مجموعة أخرى','data-act="mnav" data-to="addgroup"'),!adm&&g?it('msg','ملاحظات ومقترحات','data-act="ntopen"'):'',it('help','طريقة الاستخدام','data-act="mnav" data-to="help"')];
+ const isMain=adm||!GAS||(a&&(a.admin||(a.groups||[]).some(gid=>{const r=roleIn(a,gid);return r&&r.main&&!r.pending})));
+ const other=[isMain?it('plus','إضافة مجموعة أخرى','data-act="mnav" data-to="addgroup"'):'',!adm&&g?it('msg','ملاحظات ومقترحات','data-act="ntopen"'):'',it('help','طريقة الاستخدام','data-act="mnav" data-to="help"')];
  const groups=adm?[[it('home','لوحة المدير','data-act="mnav" data-to="admin"'),it('msg','ملاحظات المشرفين'+(ntn?`<i class="ntbdg">${an(ntn)}</i>`:''),'data-act="mnav" data-to="notes"'),it('flag','متابعة الخطط','data-act="mnav" data-to="planadmin"'),it('list','التقرير الداخلي','data-act="mnav" data-to="adminrep"')],
    [it('book','الميادين','data-act="mnav" data-to="domains"'),it('quran','المقررات','data-act="mnav" data-to="maeencur"'),it('cal','تقويم التعليم','data-act="mnav" data-to="taqweem"')],
    [it('users','الحسابات','data-act="mnav" data-to="accounts"'),...acc],other]
   :[[it('home','الرئيسية','data-act="mnav" data-v="dash"'),it('book','الميادين','data-act="mnav" data-to="domains"'),it('grid','الجدول','data-act="mnav" data-to="jadwal"'),it('cal','التقويم','data-act="mnav" data-to="taqweem"'),it('quran','مَعين القيم','data-act="mnav" data-to="mueen"'),it('plus','إضافة','data-act="mnav" data-to="newkind"'),it('list','التقارير','data-act="mnav" data-v="reports"')],
    [it('gear','المجموعة','data-act="mnav" data-to="groupset"'),...(GAS?[it('users','مشرفو المجموعة','data-act="mnav" data-to="members"')]:[]),...acc],other];
- const el=document.createElement('div');el.className='drw';el.innerHTML=`<div class="drw-bg" data-act="closemenu"></div><aside class="drw-p"><div class="drw-h"><span class="lgb"><img src="${LOGO.w}" alt=""></span><div><b>${esc((a&&a.name)||(u&&u.name)||'')}</b><small>${adm?'المدير':esc(g?g.name:'')}</small></div><button class="drw-x" data-act="closemenu" aria-label="إغلاق">✕</button></div>
+ const el=document.createElement('div');el.className='drw';el.innerHTML=`<div class="drw-bg" data-act="closemenu"></div><aside class="drw-p"><div class="drw-h"><span class="lgb"><img src="${LOGO.w}" alt=""></span>${multi?`<button class="drw-sw" data-act="mnav" data-sw="1" aria-label="تبديل اللوحة"><span><b>${esc((a&&a.name)||(u&&u.name)||'')}</b><small>${adm?'المدير':esc(g?g.name:'')}</small></span><i>${ic('swap',15)}</i></button>`:`<div><b>${esc((a&&a.name)||(u&&u.name)||'')}</b><small>${adm?'المدير':esc(g?g.name:'')}</small></div>`}<button class="drw-x" data-act="closemenu" aria-label="إغلاق">✕</button></div>
  <div class="drw-sc">${groups.map(x=>x.filter(Boolean)).filter(x=>x.length).map(x=>`<div class="drw-l">${x.join('')}</div>`).join('')}</div>
  <div class="drw-f">${it('out','خروج','data-act="logout"','red')}</div></aside>`;
  document.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('on'))}
