@@ -1090,7 +1090,7 @@ td.jdwc[data-act] b::after{content:' ‹';color:var(--mut);font-weight:400}
 /* الرئيسية المرتبة */
 .hmgrab{display:flex;justify-content:center;padding:2px 0 10px;margin-top:-6px}.hmgrab i{width:44px;height:5px;border-radius:5px;background:#cfd6de}
 .hmsh .hmsel{border:0;padding:0;margin:4px 0 0;box-shadow:none}
-.hmzf{display:flex;gap:8px;margin:2px 0 10px}.hmzf button{flex:1;border:1.5px solid #d5dbe2;background:#fff;color:#56606b;border-radius:12px;padding:7px 6px;font:inherit;font-weight:700;font-size:14px;line-height:1.3}.hmzf button small{display:block;font-weight:500;font-size:11.5px;opacity:.85}.hmzf button.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--ink)}
+.hmzf{display:flex;gap:8px;margin:2px 0 4px}.hmzf+.hmvg{margin-top:12px}.hmzf button i{font-style:normal;display:inline-block;margin-inline-end:5px;font-weight:800;color:var(--c)}.hmzf button.on i{color:#fff;background:var(--c);border-radius:50%;width:18px;height:18px;line-height:18px;font-size:12px;text-align:center}.hmzf button{box-shadow:0 2px 0 #d5dbe2}.hmzf button.on{box-shadow:0 2px 0 var(--c)}.hmzf button{flex:1;border:1.5px solid color-mix(in srgb,var(--c) 45%,#d5dbe2);background:#fff;color:var(--ink);border-radius:12px;padding:7px 6px;font:inherit;font-weight:700;font-size:14px;line-height:1.3}.hmzf button small{display:block;font-weight:500;font-size:11.5px;opacity:.85}.hmzf button.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--ink)}
 .hmdom{position:relative;overflow:hidden;border-radius:22px;padding:16px 16px 14px;margin:4px 0 6px;color:#fff;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 72%,#000))}
 .hmdom:after{content:"";position:absolute;left:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:#ffffff14;pointer-events:none}
 .hmdom>small{opacity:.85;font-size:12.5px}
@@ -4553,8 +4553,8 @@ function hmDom(g){const n=+g.domain;const col=domCol(g,n);const H=S.hm||{};
   zd=`<button class="hmzr" data-act="hmtog" data-k="zd"><span class="grow">الزاد القيمي والروافد <b>${an(cnt)}</b></span>${hmTog('zd',zo)}</button>${zo?`<div class="hmzp">${hmZf(Z)}</div>`:''}`}}catch(e){}
  return `<section class="hmdom" style="--c:${col}"><button class="hmchg" data-act="domopen">تغيير</button><small>الميدان الحالي</small><h2><button data-act="go" data-to="domain" data-st="${g.stage}" data-n="${n}">${esc(domName(g.stage,n))}</button></h2>${wk}${jdMisBtn(g)}${zd}
  <div class="hmch"><button data-act="hmrole" data-st="${g.stage}" data-n="${n}">دورك ‹</button><button data-act="go" data-to="domain" data-st="${g.stage}" data-n="${n}">بطاقة الميدان ‹</button><button data-act="opendomrep">تقرير الميدان ‹</button></div></section>`}
-function hmZf(Z){const F=S.hmZf||{z:1,r:1};const A=Z.filter(z=>(z.t==='q'||z.t==='b')?F.z:F.r);
- return `<div class="hmzf"><button class="${F.z?'on':''}" data-act="hmzf" data-v="z">الزاد القيمي<small>القلبي والسلوكي</small></button><button class="${F.r?'on':''}" data-act="hmzf" data-v="r">الروافد<small>المعارف والمهارات</small></button></div>${A.map(z=>`<div class="hmvg v${z.t}"><span class="hmvt">${z.n}</span><ul>${z.L.map(v=>`<li>${esc(v)}</li>`).join('')}</ul></div>`).join('')||`<p class="sm mut" style="margin:6px 0 0">اختر «الزاد القيمي» أو «الروافد».</p>`}`}
+function hmZf(Z){const F=S.hmZf||{z:0,r:0};const A=Z.filter(z=>(z.t==='q'||z.t==='b')?F.z:F.r);
+ return `<div class="hmzf"><button class="${F.z?'on':''}" data-act="hmzf" data-v="z"><i>${F.z?'✓':'＋'}</i>الزاد القيمي<small>القلبي والسلوكي</small></button><button class="${F.r?'on':''}" data-act="hmzf" data-v="r"><i>${F.r?'✓':'＋'}</i>الروافد<small>المعارف والمهارات</small></button></div>${A.map(z=>`<div class="hmvg v${z.t}"><span class="hmvt">${z.n}</span><ul>${z.L.map(v=>`<li>${esc(v)}</li>`).join('')}</ul></div>`).join('')}`}
 function hmRoleSheet(st,n){const e=jdEff(myGroup(),n);if(!e)return'';let P=null;try{P=pubGet(st,n,e)}catch(x){}const sp=(P&&P.sp)||{};const M=(e.meet||[]).map((m,i)=>({m,t:String((sp.meet||[])[i]||'').trim()})).filter(x=>x.t);
  const body=M.length?M.map((x,i)=>`<div class="hmrl"><b>${an(i+1)}. ${esc(x.m.title)}</b><p>${esc(x.t)}</p></div>`).join(''):`<p class="sm mut">لا يوجد نص «دورك» لهذا الميدان بعد.</p>`;
  return jdSheet(`<small class="mut">دورك في الميدان</small><h3 style="margin:2px 0">${esc(domName(st,n))}</h3>`,body+`<button class="btn l w s" style="margin-top:10px" data-act="hmrolefull" data-st="${st}" data-n="${n}">المنشور كاملًا للطباعة والمشاركة</button>`)}
@@ -5187,8 +5187,8 @@ document.addEventListener('click',async e=>{
  case'hmapply':{const g=myGroup();const d=S.hmDr;if(!d)break;g.ys=hmYs(g,d.y,+d.n);g.domain=+d.n;S.hmDr=null;hmShut();saveGroup(g);toast('صار الميدان الحالي: '+domName(g.stage,g.domain));if(S.view==='home'&&jdMismatch(g))jdOpen(jdMisSheet(g));else rerender()}break;
  case'hmcol':{const g=myGroup();const n=+g.domain;g.dcol=Object.assign({},g.dcol||{});if(D.c)g.dcol[n]=D.c;else delete g.dcol[n];saveGroup(g);if(S.modal&&S.modal.includes('hmsh'))hmShRe();else rerender()}break;
  case'hmmailx':try{localStorage.setItem('tz_mailx',String(Date.now()))}catch(e){}rerender();break;
- case'hmtog':{const o=!(S.hm||{})[D.k];S.hm={};if(o)S.hm[D.k]=true;if(D.k==='zd'&&o)S.hmZf={z:1,r:1};rerender()}break;
- case'hmzf':{const F=Object.assign({z:1,r:1},S.hmZf);F[D.v]=F[D.v]?0:1;S.hmZf=F;rerender()}break;
+ case'hmtog':{const o=!(S.hm||{})[D.k];S.hm={};if(o)S.hm[D.k]=true;if(D.k==='zd'&&o)S.hmZf={z:0,r:0};rerender()}break;
+ case'hmzf':{const F=Object.assign({z:0,r:0},S.hmZf);F[D.v]=F[D.v]?0:1;S.hmZf=F;rerender()}break;
  case'opendomrep':S.tab='reports';S.sub='dom';rerender();window.scrollTo(0,0);break;
  case'pickdom':S.modal=domPicker(myGroup().stage,myGroup().domain,'setdom');rerender();break;
  case'pickdomd':S.modal=domPicker(myGroup().stage,S.draft.domain,'setdomd');rerender();break;
