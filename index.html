@@ -1142,7 +1142,16 @@ td.jdwc[data-act] b::after{content:' ‹';color:var(--mut);font-weight:400}
 .hmfull small{font-weight:500;font-size:11.5px;opacity:.85}
 .accn{display:flex;align-items:center;gap:10px;background:#fff8e6;border:1px solid #ecdcb3;border-radius:14px;padding:10px 12px;margin:0 0 10px}
 .accn>span{font-size:20px}.accn b{display:block;font-size:14px;color:#5a3d06}.accn small{display:block;font-size:12px;color:#7a5a20;line-height:1.5}
-.accn.v{background:#eef6fb;border-color:#cfe2ef}.accn.v b{color:var(--navy)}.accn.v small{color:var(--mut)}
+.accn.v{background:#eef6fb;border-color:#cfe2ef}
+.ntty{display:flex;gap:6px;margin:0 0 8px;flex-wrap:wrap}.ntty button{border:1.5px solid var(--line,#dde4ea);background:#fff;border-radius:20px;padding:6px 12px;font:inherit;font-size:13px;color:#3a4a5a;cursor:pointer}.ntty button.on{background:var(--green);border-color:var(--green);color:#fff}
+.ntsh textarea{min-height:96px;font-size:15px}.ntpg{margin:6px 2px 10px}
+.ntmine{margin-top:14px;border-top:1px solid var(--line,#e3e8ed);padding-top:10px}.ntm{display:flex;gap:8px;align-items:flex-start;padding:7px 0;font-size:13px;border-bottom:1px dashed #e6ebef}.ntm:last-child{border-bottom:0}.ntm small{flex:none;color:#9aa7b2;font-size:11.5px}.ntm small.ok{color:var(--green)}
+.ntbdg{font-style:normal;background:#c0392b;color:#fff;border-radius:10px;font-size:11px;font-weight:700;padding:1px 7px;margin-inline-start:6px;vertical-align:1px}
+.nttab{display:flex;gap:6px;margin:0 0 12px}.nttab button{flex:1;border:1.5px solid var(--line,#dde4ea);background:#fff;border-radius:12px;padding:9px;font:inherit;font-size:14px;cursor:pointer;color:#3a4a5a}.nttab button.on{background:var(--green);border-color:var(--green);color:#fff}.nttab button:not(.on) i{background:var(--green);color:#fff}.nttab i{font-style:normal;background:#fff;color:var(--green);border-radius:10px;padding:0 7px;font-size:12px;font-weight:700}
+.ntc{border-inline-start:4px solid var(--green);padding:12px 14px}.ntc.ts{border-inline-start-color:#9a6817}.ntc.tb{border-inline-start-color:#c0392b}.ntc.rd{opacity:.72;border-inline-start-color:#cfd6de}
+.ntch{gap:8px;align-items:center}.ntk{font-size:12px;font-weight:700;background:#eef8f6;color:var(--green);border-radius:8px;padding:2px 8px}.ntc.ts .ntk{background:#fbf3e4;color:#9a6817}.ntc.tb .ntk{background:#fbeceb;color:#c0392b}
+.ntt{margin:8px 0;white-space:pre-wrap;line-height:1.8;font-size:15px}.ntmeta{line-height:1.8}.ntac{margin-top:8px;gap:10px;align-items:center}
+.hlr{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line,#dde4ea);border-radius:12px;padding:8px 12px;margin:0 0 6px;background:#fff;font-size:15px}.hlr .x{flex:none;border:0;background:none;color:#9aa7b2;font-size:15px;cursor:pointer;padding:2px 6px}.hlr small{color:var(--mut)}.accn.v b{color:var(--navy)}.accn.v small{color:var(--mut)}
 .mbr{border-top:1px solid var(--line);padding:10px 0}.mbr:first-of-type{border-top:0}
 .mbh{display:flex;align-items:center;gap:10px}.mbh .la{width:36px;height:36px;border-radius:10px;background:#e2f2f3;color:#0b5463;border:0;display:flex;align-items:center;justify-content:center;font:700 16px Amiri,Plex;flex-shrink:0}.mbh .la.adm{background:#0f5c70;color:#fff}.mbh b{display:block;font-size:14.5px}.mbh small{display:block;font-size:12.5px;color:var(--mut)}.mbh small.pend{color:#9a6817;font-weight:600}
 .mbp{display:flex;flex-wrap:wrap;gap:2px 14px;margin:6px 46px 0 0}.mbp .chk{padding:4px 0;font-size:13.5px}
@@ -1366,11 +1375,12 @@ function vHomeOld(){
  <div class="row sm mut"><span>👥 ${an(g.students)} طالبًا</span><span class="grow"></span><a href="#" data-act="go" data-to="domains" style="color:var(--navy);font-weight:600">📚 بطاقات الميادين</a><a href="#" data-act="go" data-to="groupset" style="color:var(--navy);font-weight:600">إعدادات المجموعة</a></div>
  <div class="tabs">${[['list','التقارير'],['dom','تقرير الميدان'],['term','تقرير الفصل']].map(([k,v])=>`<button class="tab ${tab===k?'on':''}" data-act="tab" data-v="${k}">${v}</button>`).join('')}</div>
  ${body}</div>${tab==='list'?`<button class="btn g fab" data-act="go" data-to="newkind">＋ تقرير جديد</button>`:''}${S.modal||''}`}
-function vGroupSet(){const g=myGroup();let d=S.draft;if(!d||d._k!=='gset')d=S.draft={...g,_k:'gset',ty:g.term.split('-')[0],ts:+g.term.split('-')[1]};
+function vGroupSet(){const g=myGroup();let d=S.draft;if(!d||d._k!=='gset')d=S.draft={...g,_k:'gset',ty:g.term.split('-')[0],ts:+g.term.split('-')[1],hl:(g.helpers||[]).slice()};if(!d.hl)d.hl=(g.helpers||[]).slice();
  return `${appBar('إعدادات المجموعة','','home')}<div class="wrap"><div class="card">
  <label class="f">اسم المجموعة</label><input class="in" data-bind="name" value="${esc(d.name)}">
  <label class="f">اسم المشرف</label><input class="in" data-bind="supervisor" value="${esc(d.supervisor||'')}">
- <label class="f">أسماء المشرفين في التقرير <small class="mut" style="font-weight:400">(اسم في كل سطر)</small></label><textarea class="in" rows="3" data-bind="helpersTxt" placeholder="مثال: أحمد\nخالد">${esc(d.helpersTxt!=null?d.helpersTxt:(g.helpers||[]).join('\n'))}</textarea><p class="sm mut" style="margin-top:2px">تظهر أسماؤهم في تقرير اليوم بمربعات تعلّم منها من حضر.</p>
+ <label class="f">أسماء المشرفين <small class="mut" style="font-weight:400">(ليس شرطًا أن يكون لهم حساب)</small></label>${d.supervisor?`<div class="hlr"><span class="grow">${esc(d.supervisor)}</span><small>المشرف</small></div>`:''}${d.hl.map((n,i)=>`<div class="hlr"><span class="grow">${esc(n)}</span><button class="x" data-act="hldel" data-i="${i}" aria-label="حذف">✕</button></div>`).join('')}
+ <div class="row" style="gap:6px"><input class="in grow" id="hlnew" placeholder="اسم مشرف" maxlength="40"><button class="btn l s" data-act="hladd">＋ إضافة</button></div><p class="sm mut" style="margin-top:4px">يظهرون في كل تقرير بعلامة ✓، وتزيلها عمن غاب ذلك اليوم.</p>
  <label class="f">عدد الطلاب</label>${stepper('students',d.students,1)}
  <label class="f">الفصل الحالي</label>${selF('ts',[1,2,3].map(s=>[s,SEMS[s]]),d.ts,'',null,'setts')}
  <label class="f">العام الهجري</label><input class="in" data-bind="ty" inputmode="numeric" value="${esc(d.ty)}">
@@ -1426,7 +1436,7 @@ function vTripForm(){const g=myGroup();const d=S.draft;
  <label class="f">من</label>${dateF('from',d.from)}<label class="f">إلى</label>${dateF('to',d.to)}
  <label class="f">عدد الطلاب</label>${stepper('att',d.att,0)}
  <label class="f">المرافقون</label><input class="in" data-bind="companions" value="${esc(d.companions)}">
- <label class="f">صور الرحلة</label>${photosEditor('photos',d.photos)}</div>
+ <label class="f">صور الرحلة</label>${photosEditor('photos',d.photos)}</div>${supsF(g,d)}
  <h2 class="sh">البرامج داخل الرحلة</h2><div>${d.items.map((it,i)=>itemEditor(it,i,g,d.domain,'items')).join('')}</div>${addChips('items')}<div style="height:12px"></div>
  <div class="card"><label class="f" style="margin-top:0">الإيجابيات والتوصيات</label><textarea class="in" data-bind="rec">${esc(d.rec)}</textarea></div>
  <div class="acts"><button class="btn g grow" data-act="saverep">حفظ التقرير</button>${d._edit?`<button class="btn d" data-act="delrep">حذف</button>`:''}</div></div>`}
@@ -1439,7 +1449,7 @@ function vHonorForm(){const g=myGroup();const d=S.draft;
  <label class="f">أسماء المكرَّمين (اختياري)</label><textarea class="in" data-bind="names" rows="2" placeholder="اسم في كل سطر">${esc(d.names||'')}</textarea>
  <label class="f">نوع التكريم</label>${multiF('htypes',HTYPES,d.htypes,'اختر النوع','htypeOther')}
  <label class="f">الصور</label>${photosEditor('photos',d.photos)}
- <label class="f">ملاحظة (اختياري)</label><textarea class="in" data-bind="note">${esc(d.note)}</textarea></div>
+ <label class="f">ملاحظة (اختياري)</label><textarea class="in" data-bind="note">${esc(d.note)}</textarea></div>${supsF(g,d)}
  <div class="acts"><button class="btn g grow" data-act="saverep">حفظ التقرير</button>${d._edit?`<button class="btn d" data-act="delrep">حذف</button>`:''}</div></div>`}
 function lvSum(lv){return LV.reduce((s,[k])=>s+(+lv[k]||0),0)}
 function vMaeenForm(){const g=myGroup();const d=S.draft;const cur=maeenCur(g.stage,`${d.grade}-${d.sem}`);const N=+d.n||0;
@@ -1453,7 +1463,7 @@ function vMaeenForm(){const g=myGroup();const d=S.draft;const cur=maeenCur(g.sta
   <label class="f">ما أُنجز من المقرر</label><div>${c.items.map((x,i)=>`<label class="chk"><input type="checkbox" data-act="togdone" data-k="${k}" data-i="${i}" ${s.done.includes(i)?'checked':''}> ${esc(an(x))}</label>`).join('')}</div>
   <label class="f">توزيع الطلاب</label><div class="lv">${LV.map(([lk,ln,col])=>`<span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${col};margin-inline-end:6px"></i>${ln}</span>${stepper(`secs.${k}.lv.${lk}`,s.lv[lk],0)}`).join('')}</div>
   ${N&&sum===N?`<div class="ok">المجموع ${an(sum)} = عدد طلاب الصف ✓</div>`:`<div class="warn">المجموع ${an(sum)} من ${an(N)} — يجب أن يساوي عدد طلاب هذا الصف</div>`}</div></div>`}).join('')}
- <div class="card"><label class="f" style="margin-top:0">الصور</label>${photosEditor('photos',d.photos)}<label class="f">ملاحظة (اختياري)</label><textarea class="in" data-bind="note">${esc(d.note)}</textarea></div>
+ <div class="card"><label class="f" style="margin-top:0">الصور</label>${photosEditor('photos',d.photos)}<label class="f">ملاحظة (اختياري)</label><textarea class="in" data-bind="note">${esc(d.note)}</textarea></div>${supsF(g,d)}
  <div class="acts"><button class="btn g grow" data-act="saverep">حفظ</button></div></div>`}
 // ---------- documents ----------
 function thumbs(arr,key){if(!arr||!arr.length)return'';arr=arr.map(p=>String(p).replace(/(googleusercontent\.com\/d\/[^=]+)=w\d+$/,'$1=w600'));const n=arr.length;
@@ -1520,12 +1530,12 @@ function docTerm(g,term,canEdit){lbc=0;const st=g.stage;const rs=groupReports(g.
  ${svpSection(g,term)}
  ${recBox(`term:${g.id}:${term}`,canEdit,'توصيات المشرف للفصل')}
  <div class="df">نادي القيم الشبابي — جمعية أصالة لتعزيز القيم | صدر من منصة وتزوّدوا</div></div>${docActs('term',`${g.id}|${term}`)}${canEdit?termTools(g,term):''}`}
-function docReport(r,canEdit){lbc=0;const g=G(r.groupId);const st=g.stage;let body='',title='',sub='';
+function docReport(r,canEdit){lbc=0;const g=G(r.groupId);const st=g.stage;let body='',title='',sub='';const supL=(r.sups||[]).length?`<div class="ds"><div class="sm"><b>👥 المشرفون الحاضرون:</b> ${r.sups.map(esc).join('، ')}</div></div>`:'';
  if(r.kind==='day'){title='تقرير يوم';sub=`${esc(g.name)} — ميدان ${esc(domName(st,r.domain))} — ${esc(fmtDate(r.date))}`;
   body=r.noSession?`<div class="ds"><div class="empty">لم يُعقد البرنامج — السبب: ${esc(oth1(r.noSession,r.noSessionOther))}</div></div>`:tiles([[r.items.length,'برامج'],[Math.max(0,...r.items.map(i=>+i.att||0)),'أعلى حضور','g'],[photoCount([r]),'صورة','o']])+((r.sups||[]).length?`<div class="ds"><div class="sm"><b>👥 المشرفون الحاضرون:</b> ${r.sups.map(esc).join('، ')}</div></div>`:'')+sectionsByType(r.items.map((it,i)=>({it,r,i})),st)}
- else if(r.kind==='trip'){title='تقرير رحلة';sub=`${esc(g.name)} — ميدان ${esc(domName(st,r.domain))}`;body=tiles([[r.att,'طالبًا'],[r.items.length,'برامج داخل الرحلة','g'],[photoCount([r]),'صورة','o']])+tripsSection([r],true)+(r.items.length?sectionsByType(r.items.map((it,i)=>({it,r,i})),st):'')}
- else if(r.kind==='honor'){title='تقرير تكريم';sub=`${esc(g.name)}${r.domain?` — ميدان ${esc(domName(st,r.domain))}`:''}`;body=honorsSection([r],true)}
- else{title='مَعين القيم';sub=`${esc(g.name)} — ${GRADES[st][(r.grade||1)-1]} — ${SEMS[r.sem]}`;const key='k'+(lbc++);LBS[key]=repPh(r);body=`<div class="ds">${maeenBlock(st,g.grade,r)}${thumbs(repPh(r),key)}${r.note?`<div class="nt">${esc(r.note)}</div>`:''}</div>`}
+ else if(r.kind==='trip'){title='تقرير رحلة';sub=`${esc(g.name)} — ميدان ${esc(domName(st,r.domain))}`;body=tiles([[r.att,'طالبًا'],[r.items.length,'برامج داخل الرحلة','g'],[photoCount([r]),'صورة','o']])+tripsSection([r],true)+supL+(r.items.length?sectionsByType(r.items.map((it,i)=>({it,r,i})),st):'')}
+ else if(r.kind==='honor'){title='تقرير تكريم';sub=`${esc(g.name)}${r.domain?` — ميدان ${esc(domName(st,r.domain))}`:''}`;body=honorsSection([r],true)+supL}
+ else{title='مَعين القيم';sub=`${esc(g.name)} — ${GRADES[st][(r.grade||1)-1]} — ${SEMS[r.sem]}`;const key='k'+(lbc++);LBS[key]=repPh(r);body=`<div class="ds">${maeenBlock(st,g.grade,r)}${thumbs(repPh(r),key)}${r.note?`<div class="nt">${esc(r.note)}</div>`:''}</div>`+supL}
  return `<div class="doc">${docHead(title,sub)}${body}<div class="df">نادي القيم الشبابي — جمعية أصالة لتعزيز القيم | صدر من منصة وتزوّدوا</div></div>${docActs('rep',r.id,canEdit?`<button class="btn s" data-act="edit" data-id="${r.id}">✏️ تعديل</button>`:'')}`}
 function vOpen(){const r=DB.reports.find(x=>x.id===S.param.id);if(!r)return vHome();const u=me();const can=u.role==='sup'&&u.groupId===r.groupId&&canDo('rep');
  return `${appBar(rTitle(r),G(r.groupId).name,'1')}<div class="wrap">${r.byName?`<p class="sm mut noprint" style="margin:0 2px 8px">✍️ كتبه: ${esc(r.byName)}</p>`:''}${can?`<div class="acts noprint"><button class="btn w" data-act="editat" data-id="${r.id}" data-i="">✏️ تعديل التقرير</button></div>`:''}${docReport(r,can)}</div>`}
@@ -1573,7 +1583,7 @@ function vAdmin(){lbc=0;const f=S.af;const rs=filtered();const terms=[...new Set
  const sel=(path,opts,v)=>`<select class="in" data-af="${path}">${opts.map(([k,l])=>`<option value="${k}" ${v===k?'selected':''}>${esc(l)}</option>`).join('')}</select>`;
  const mode=S.view;const T={admin:['لوحة المدير','كل المجموعات'],adminrep:['التقرير الداخلي','للمتابعة والتفاصيل'],accounts:['الحسابات','صلاحية المدير']}[mode]||['لوحة المدير',''];
  return `${appBar(T[0],T[1])}<div class="wrap">
- ${mode==='admin'?`${accNotes()}${adminJoinBadge()} <div class="noprint"><button class="btn o w" data-act="go" data-to="addgroup">＋ مجموعة أشرف عليها</button></div>
+ ${mode==='admin'?`${accNotes()}${adminJoinBadge()}${ntAdmBadge()} <div class="noprint"><button class="btn o w" data-act="go" data-to="addgroup">＋ مجموعة أشرف عليها</button></div>
 <div style="margin-top:12px">${tiles([[groups.length,nL(groups.length,'مجموعة','مجموعات')],[students,nL(students,'طالب','طلاب','طالبًا')],[days.length,nL(days.length,'يوم تنفيذ','أيام تنفيذ')],[items.length,nL(items.length,'برنامج','برامج','برنامجًا'),'g']])}</div>
  <button class="btn w" style="margin-bottom:10px" data-act="go" data-to="planadmin">🧭 متابعة الخطط: أين وصلت كل مجموعة</button><button class="btn w" style="margin-bottom:10px" data-act="go" data-to="adminrep">📄 التقرير الداخلي</button><button class="btn o w" style="margin-bottom:10px" data-act="go" data-to="extrep">🌍 التقرير الخارجي (للجهات المانحة)</button>
  <div class="card sec"><div class="sech">👥 المجموعات <small class="mut" style="font-weight:400">اضغط المجموعة لعرض تقاريرها</small></div><div style="overflow-x:auto"><table class="tbl"><tr><th>المجموعة</th><th>المرحلة</th><th>الميدان الحالي</th><th>أيام</th><th>برامج</th><th>مَعين (أتمّوا القرآن)</th></tr>
@@ -1840,7 +1850,7 @@ function hkTog(){try{const o=localStorage.getItem('tz_hks')==='1';localStorage.s
 function hkHintX(){try{localStorage.setItem('tz_hkhint','1')}catch(x){}rerender()}
 
 // ---------- «زاد الطريق» design: login + supervisor dashboard ----------
-const IC={share:'<circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 13.3l7.4 4.4M15.7 6.3l-7.4 4.4"/>',wa:'<path d="M3.6 20.4l1.2-4A8.6 8.6 0 1 1 8 19.3z"/><path fill="currentColor" stroke="none" d="M9.3 7.4c.3-.1.6 0 .7.3l.8 1.7c.1.3 0 .6-.2.8l-.6.6c.6 1.2 1.5 2.1 2.7 2.7l.6-.6c.2-.2.5-.3.8-.2l1.7.8c.3.1.4.4.3.7l-.3 1c-.2.6-.8.9-1.4.8-3.1-.6-5.5-3-6.1-6.1-.1-.6.2-1.2.8-1.4z"/>',xedit:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',xdoc:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8M8 17h5"/>',xchart:'<path d="M3 3v18h18"/><path d="M8 16v-4M13 16V8M18 16v-7"/>',xfull:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/>',xin:'<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>',xout:'<path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 21h14"/>',
+const IC={msg:'<path d="M4 5.5h16v10.5H10l-4.5 3.5V16H4z"/><path d="M8 9.5h8M8 12.5h5"/>',share:'<circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 13.3l7.4 4.4M15.7 6.3l-7.4 4.4"/>',wa:'<path d="M3.6 20.4l1.2-4A8.6 8.6 0 1 1 8 19.3z"/><path fill="currentColor" stroke="none" d="M9.3 7.4c.3-.1.6 0 .7.3l.8 1.7c.1.3 0 .6-.2.8l-.6.6c.6 1.2 1.5 2.1 2.7 2.7l.6-.6c.2-.2.5-.3.8-.2l1.7.8c.3.1.4.4.3.7l-.3 1c-.2.6-.8.9-1.4.8-3.1-.6-5.5-3-6.1-6.1-.1-.6.2-1.2.8-1.4z"/>',xedit:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',xdoc:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8M8 17h5"/>',xchart:'<path d="M3 3v18h18"/><path d="M8 16v-4M13 16V8M18 16v-7"/>',xfull:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/>',xin:'<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>',xout:'<path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 21h14"/>',
  arr:'<path d="M9 5l7 7-7 7"/>',
  menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
  help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.1-2.5 3.6M12 17.2v.3"/>',
@@ -1903,7 +1913,7 @@ function bottomNav(cur){const it=(k,i,l,act,extra)=>`<button class="bn ${cur===k
 // الشريط السفلي في كل الصفحات: يُضاف لكل صفحة ليس فيها شريط، ولا يُضاف للنماذج وصفحات لها شريط أسفلها
 const GNAV_SKIP=['day','trip','honor','maeen','bulk','domrebuild','dompub','domorder','hved','roles','addgroup'];
 const GNAV_SUP={home:'dash',jadwal:'dash',taqweem:'dash',mueen:'dash',plansum:'dash',bulletin:'dash',help:'dash',domains:'domains',domain:'domains',domrep:'reports',open:'reports',prog:'reports',share:'reports',groupset:'group'};
-const GNAV_ADM={admin:'admin',planadmin:'admin',admingroup:'admin',taqweem:'admin',maeencur:'admin',help:'admin',adminrep:'adminrep',extrep:'adminrep',domains:'domains',domain:'domains',domrep:'adminrep',accounts:'accounts'};
+const GNAV_ADM={admin:'admin',planadmin:'admin',admingroup:'admin',taqweem:'admin',maeencur:'admin',help:'admin',adminrep:'adminrep',extrep:'adminrep',domains:'domains',domain:'domains',domrep:'adminrep',accounts:'accounts',notes:'admin'};
 function gnav(h){try{const u=me();if(!S.acc||!u||PUBLIC.includes(S.view)||FREE.includes(S.view)||GNAV_SKIP.includes(S.view))return h;
  if(/class="bnav|class="(jdbar|ordbar|pubback|pubsh)\b/.test(h))return h;
  if(u.role==='admin')return h+`<div class="gnav">${adminNav(GNAV_ADM[S.view]||'')}</div>`;
@@ -1951,12 +1961,12 @@ function busyOff(){BUSY=Math.max(0,BUSY-1);if(BUSY)return;clearTimeout(BUSYT);do
 
 function openMenu(){closeMenu();const u=me();const a=curAcc();const adm=u&&u.role==='admin';const g=!adm&&myGroup();
  const it=(icn,l,attrs,cls)=>`<button class="dri ${cls||''}" ${attrs}>${ic(icn,19)}<span>${l}</span></button>`;
- const items=adm?[it('home','لوحة المدير','data-act="mnav" data-to="admin"'),it('flag','متابعة الخطط','data-act="mnav" data-to="planadmin"'),it('list','التقرير الداخلي','data-act="mnav" data-to="adminrep"'),it('book','الميادين','data-act="mnav" data-to="domains"'),it('users','الحسابات','data-act="mnav" data-to="accounts"'),...(GAS?[it('shield','حسابي وكلمة المرور','data-act="mnav" data-to="myacc"')]:[]),it('quran','المقررات','data-act="mnav" data-to="maeencur"'),it('cal','تقويم التعليم','data-act="mnav" data-to="taqweem"')]
+ const ntn=adm?ntNew():0;const items=adm?[it('home','لوحة المدير','data-act="mnav" data-to="admin"'),it('msg','ملاحظات المشرفين'+(ntn?`<i class="ntbdg">${an(ntn)}</i>`:''),'data-act="mnav" data-to="notes"'),it('flag','متابعة الخطط','data-act="mnav" data-to="planadmin"'),it('list','التقرير الداخلي','data-act="mnav" data-to="adminrep"'),it('book','الميادين','data-act="mnav" data-to="domains"'),it('users','الحسابات','data-act="mnav" data-to="accounts"'),...(GAS?[it('shield','حسابي وكلمة المرور','data-act="mnav" data-to="myacc"')]:[]),it('quran','المقررات','data-act="mnav" data-to="maeencur"'),it('cal','تقويم التعليم','data-act="mnav" data-to="taqweem"')]
   :[it('home','الرئيسية','data-act="mnav" data-v="dash"'),it('book','الميادين','data-act="mnav" data-to="domains"'),it('grid','الجدول','data-act="mnav" data-to="jadwal"'),it('cal','التقويم','data-act="mnav" data-to="taqweem"'),it('quran','مَعين القيم','data-act="mnav" data-to="mueen"'),it('plus','إضافة','data-act="mnav" data-to="newkind"'),it('list','التقارير','data-act="mnav" data-v="reports"'),it('gear','المجموعة','data-act="mnav" data-to="groupset"'),...(GAS?[it('users','مشرفو المجموعة','data-act="mnav" data-to="members"'),it('shield','حسابي وكلمة المرور','data-act="mnav" data-to="myacc"')]:[])];
  const multi=a&&rolesOf(a).length>1;
  const el=document.createElement('div');el.className='drw';el.innerHTML=`<div class="drw-bg" data-act="closemenu"></div><aside class="drw-p"><div class="drw-h"><span class="lgb"><img src="${LOGO.w}" alt=""></span><div><b>${esc((a&&a.name)||(u&&u.name)||'')}</b><small>${adm?'المدير':esc(g?g.name:'')}</small></div><button class="drw-x" data-act="closemenu" aria-label="إغلاق">✕</button></div>
  <div class="drw-l">${items.join('')}</div><div class="drw-l">${multi?it('users','تبديل اللوحة','data-act="mnav" data-sw="1"'):''}${it('plus','إضافة مجموعة أخرى','data-act="mnav" data-to="addgroup"')}</div>
- <div class="drw-l">${it('help','طريقة الاستخدام','data-act="mnav" data-to="help"')}${it('out','خروج','data-act="logout"','red')}</div></aside>`;
+ <div class="drw-l">${!adm&&g?it('msg','ملاحظات ومقترحات','data-act="ntopen"'):''}${it('help','طريقة الاستخدام','data-act="mnav" data-to="help"')}${it('out','خروج','data-act="logout"','red')}</div></aside>`;
  document.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('on'))}
 function closeMenu(){document.querySelectorAll('.drw').forEach(x=>x.remove())}
 
@@ -2501,7 +2511,7 @@ function vBulk(){const g=myGroup();const d=S.draft;if(!g||!d||d.kind!=='bulk'){S
   const axC=new Set();sel.forEach(x=>itemAxes({axes:x.src?x.src.ax:[],tg:x.src?x.src.tg:null},plan(g.stage,d.domain,g.id)).forEach(a=>axC.add(a)));const axT=(plan(g.stage,d.domain,g.id)||{axes:[]}).axes.length;
   const cntG=gr=>sel.filter(x=>x.grp===gr).length;const usedD=ds.filter(x=>sel.some(s=>d.asg[s.key]===x));
   body=`<div class="card"><div class="bkrow"><label class="f" style="margin:0">الحضور لكل الأيام</label>${stepper('attAll',d.attAll,0)}<button class="btn l s" data-act="bkattall">طبّق على كل الأيام</button></div>
-  <div class="bkrow"><label class="f" style="margin:0">المقدّم</label><input class="in" data-bind="pres" value="${esc(d.pres||'')}"><button class="btn l s" data-act="bkpresall">طبّق على الكل</button></div></div>
+  <div class="bkrow"><label class="f" style="margin:0">المقدّم</label><input class="in" data-bind="pres" value="${esc(d.pres||'')}"><button class="btn l s" data-act="bkpresall">طبّق على الكل</button></div></div>${supsF(g,d)}
   ${ds.map(day=>{const its=sel.filter(x=>d.asg[x.key]===day);return `<div class="card bkday"><div class="bkdh"><b>🗓️ ${esc(fmtDate(day))}</b><span class="sm mut">${an(its.length)} ${its.length===1?'نشاط':'أنشطة'}</span></div>
    <div class="bkrow"><span class="sm">الحضور</span>${stepper('att.'+day,d.att[day]!=null?d.att[day]:d.attAll,0)}</div>
    ${its.map(x=>bulkItem(x,d,ds)).join('')||'<div class="sm mut">لا أنشطة في هذا اليوم، ولن يُرفع له تقرير.</div>'}</div>`}).join('')}
@@ -2525,7 +2535,7 @@ async function bulkUpload(){const g=myGroup();const d=S.draft;const L=bulkList(g
  S.busy=true;busyOn();let ok=0;
  for(const day of days){const att=d.att[day]!=null?d.att[day]:d.attAll;const items=byDay[day].map(x=>mkItem(x,att));
   let r=DB.reports.find(x=>x.groupId===g.id&&x.kind==='day'&&x.date===day&&+x.domain===+d.domain&&!x.noSession);
-  if(r){r.items=(r.items||[]).concat(items)}else{r={id:uid(),created:Date.now(),kind:'day',groupId:g.id,date:day,term:g.term,domain:d.domain,att,items};DB.reports.push(r)}
+  const sp=Array.isArray(d.sups)?d.sups.slice():null;if(r){r.items=(r.items||[]).concat(items);if(sp){r.sups=r.sups||[];sp.forEach(n=>{if(r.sups.indexOf(n)<0)r.sups.push(n)})}}else{r={id:uid(),created:Date.now(),kind:'day',groupId:g.id,date:day,term:g.term,domain:d.domain,att,items};if(sp)r.sups=sp;DB.reports.push(r)}
   if(await saveReport(r))ok++}
  S.busy=false;busyOff();if(ok<days.length){toast(`رُفع ${an(ok)} من ${an(days.length)} أيام، أعد المحاولة للباقي`);return}
  try{localStorage.removeItem(BKLS(g))}catch(e){}const dom=d.domain;S.draft=null;toast(`رُفع الميدان: ${an(days.length)} ${days.length===1?'يوم':'أيام'}`);go('domrep',{st:g.stage,n:dom},true)}
@@ -3480,11 +3490,11 @@ function seenAct(a){if(a==='seenload'){seenLoad();return true}return false}
 
 // المشرفون الحاضرون في تقرير اليوم
 function supNames(g,d){const me0=(g.supervisor||(me()||{}).name||'').trim();const a=[];[me0,...(g.helpers||[]),...(d.sups||[])].forEach(x=>{x=String(x||'').trim();if(x&&a.indexOf(x)<0)a.push(x)});return{me0,a}}
-function supsF(g,d){if(d.noSession!=null)return'';const {me0,a}=supNames(g,d);if(d.sups==null)d.sups=me0?[me0]:[];
- return `<div class="card"><label class="f" style="margin-top:0">👥 المشرفون الحاضرون <small class="mut" style="font-weight:400">(علّم ✅ من حضر)</small></label>
- <div class="supl">${a.map(n=>{const on=d.sups.indexOf(n)>=0;const h=(g.helpers||[]).indexOf(n)>=0;return `<div class="supr ${on?'on':''}"><button class="supk" data-act="supt" data-v="${esc(n)}" aria-pressed="${on}"><span class="bx">${on?'✓':''}</span><span class="nm">${esc(n)}</span>${n===me0?'<small class="mut">المشرف</small>':''}</button>${h?`<button class="x" data-act="supdel" data-v="${esc(n)}" aria-label="حذف من القائمة">✕</button>`:''}</div>`}).join('')}</div>
+function supsF(g,d){if(d.noSession!=null)return'';const {me0,a}=supNames(g,d);if(d.sups==null)d.sups=(d._edit&&d.kind!=='maeen')?(me0?[me0]:[]):a.slice();
+ return `<div class="card"><label class="f" style="margin-top:0">👥 المشرفون الحاضرون <small class="mut" style="font-weight:400">(أزل ✓ عمن غاب)</small></label>
+ <div class="supl">${a.map(n=>{const on=d.sups.indexOf(n)>=0;return `<div class="supr ${on?'on':''}"><button class="supk" data-act="supt" data-v="${esc(n)}" aria-pressed="${on}"><span class="bx">${on?'✓':''}</span><span class="nm">${esc(n)}</span>${n===me0?'<small class="mut">المشرف</small>':''}</button></div>`}).join('')}</div>
  <div class="row" style="gap:6px;margin-top:8px"><input class="in grow" id="supnew" placeholder="اسم مشرف" maxlength="40"><button class="btn l s" data-act="supadd">＋ إضافة</button></div>
- <div class="sm mut" style="margin-top:4px">يمكنك تجهيز الأسماء من إعدادات المجموعة قبل البدء. والاسم المضاف هنا يُحفظ ويظهر دائمًا.</div></div>`}
+ <div class="sm mut" style="margin-top:4px">القائمة من «إعدادات المجموعة»، والاسم المضاف هنا يُحفظ فيها ويظهر دائمًا.</div></div>`}
 function supTog(n){const d=S.draft;if(!d)return;d.sups=d.sups||[];const i=d.sups.indexOf(n);if(i>=0)d.sups.splice(i,1);else d.sups.push(n);rerender()}
 async function supAdd(){const el=document.getElementById('supnew');const n=String(el&&el.value||'').replace(/\s+/g,' ').trim();if(!n){toast('اكتب الاسم');return}
  const d=S.draft;const g=myGroup();d.sups=d.sups||[];if(d.sups.indexOf(n)<0)d.sups.push(n);
@@ -3611,9 +3621,11 @@ const HELP=[
  {k:'reports',t:'📊 التقارير والاستبانات',s:['من «التقارير» في الأسفل: كل التقارير، أو تقرير الميدان، أو تقرير الفصل.','«مختصر | مفصّل» يغيّر تفصيل التقرير، و«⬇️ تنزيل PDF» ينزّله.','تقرير الميدان يبيّن ما نُفّذ مقارنة بالبطاقة، وتكتب سبب ما لم يُنفّذ إن أردت.','تحت تقرير الميدان: تقييمك لأثر الميدان، و«إنشاء رابط الاستبانة» للطلاب ترسله بالواتساب.','تحت تقرير الفصل: استبانة أولياء الأمور وحصاد الفصل.']},
  {k:'pub',t:'📄 منشورات الميدان',s:['من «الميادين» افتح الميدان، واضغط ⋮ في زاوية مربعه، ثم «📄 منشورات».','في الأعلى اختر المنشور: للطالب، أو لولي الأمر، أو للمشرف. تظهر المعاينة صفحة صفحة، وتتنقل بينها بالسهمين.','«⬇️ تنزيل»: اختر PDF أو صورًا، ثم لمن: المعروض الآن، أو أحد الثلاثة، أو الجميع.','«✏️ محتوى»: تفتح نافذة من أسفل الشاشة فيها عبارات الصفحة التي أمامك فقط، وتبقى المعاينة ظاهرة فوقها. وفيها «↩️ رجوع للنص الأصلي لهذه الصفحة»، و«🤖 اكتب العبارات بالذكاء الاصطناعي».','«🎨 شكل»: النمط وعدد الألوان وقوتها والخلفية، وصورة الغلاف، أو «✨ أبهرني» لتصميم مفاجئ. التصميم مشترك بين المنشورات الثلاثة.','الحفظ تلقائي عند التوقف عن الكتابة أو إغلاق النافذة أو تغيير الصفحة، وتجد زر «💾 حفظ» أسفل النافذة. إخفاء أي عنصر لا يحذف شيئًا من بطاقة الميدان.']},
  {k:'ai',t:'🤖 التجهيز بالذكاء الاصطناعي',s:['في بطاقة الميدان، تحت كل مشروع زر «📋 بطاقة المشروع» (تملأ حقولها وتخرج البطاقة بلا ذكاء اصطناعي)، وتحت كل لقاء «🤖 جهّز درس اللقاء»، وتحت كل كلمة «🤖 جهّز الكلمة».','١) للدرس والكلمة: اضغط زر ChatGPT أو Claude أو Gemini، فيُنسخ الأمر ويُفتح التطبيق، ويبحث في المصادر المعتمدة بنفسه.','٢) الصق الأمر هناك، ثم الصق الرد كاملًا هنا في الموقع واضغط «✔️ اعتماد». لا يقبل الموقع إلا الرد المرتب بالعناوين.','بعد الاعتماد: «👁️ عرض» للقراءة، أو «🖨️ أوراق للمشرف» للطباعة أو حفظ PDF، و«🔄 تجهيز جديد» إذا عدّلت العنصر.','كل معلومة موسومة: ✅ مصدر معتمد أو 🌐 إنترنت مفتوح. ⚠️ يراجعه المشرف قبل الاستخدام، فالذكاء الاصطناعي قد يخطئ.']},
- {k:'edtop',t:'💾 الحفظ والمشرفون الحاضرون',s:['زر «💾 حفظ» في أعلى شاشات تعديل الميدان (الكلي والجزئي)، فلا تغطيه لوحة المفاتيح.','أسماء المشرفين في التقرير: تجهّزها في «إعدادات المجموعة» (اسم في كل سطر).','في تقرير اليوم تعلّم بمربعات ✅ من حضر البرنامج من المشرفين، ويمكنك إضافة اسم جديد هناك.']},
+ {k:'edtop',t:'💾 الحفظ والمشرفون الحاضرون',s:['زر «💾 حفظ» في أعلى شاشات تعديل الميدان (الكلي والجزئي)، فلا تغطيه لوحة المفاتيح.','أسماء المشرفين: تضيفها في «إعدادات المجموعة» بزر «＋ إضافة»، وتحذفها بـ ✕ (ليس شرطًا أن يكون لهم حساب).','في كل تقرير (يوم، الميدان، الرحلة، التكريم، مَعين القيم) تظهر الأسماء كلها بعلامة ✓، فأزلها عمن غاب، ويمكنك إضافة اسم جديد هناك.']},
+ {k:'notes',t:'💬 ملاحظات ومقترحات',s:['من القائمة ☰ اختر «ملاحظات ومقترحات».','اختر: ملاحظة أو مقترح أو خلل في الموقع، واكتب ثم «إرسال».','تصل إلى المدير مع اسم مجموعتك والصفحة التي كنت فيها، وترى تحتها هل قرأها.']},
  {k:'install',t:'📲 تثبيت الموقع على الجوال',s:['افتح الموقع في كروم.','اضغط ⋮ أعلى الشاشة، ثم «تثبيت التطبيق».','تظهر أيقونة «وتزوّدوا» في الشاشة الرئيسية، ويفتح بملء الشاشة.','إذا نزل تحديث يظهر لك شريط «🔄 يوجد تحديث جديد».']}];
 const HELPADM=[
+ {k:'a_notes',t:'💬 ملاحظات المشرفين',s:['من القائمة ☰: «ملاحظات المشرفين»، وعليها عدد الجديدة.','لكل ملاحظة: نوعها والمجموعة والمشرف والصفحة والتاريخ.','اضغط «✓ تمت قراءتها» فتنتقل من «الجديدة» إلى «الكل»، ويرى المشرف أنك قرأتها.']},
  {k:'a_plan',t:'🧭 متابعة الخطط',s:['من القائمة ☰ أو اللوحة: «متابعة الخطط».','لكل مجموعة: أين وصلت في خطتها، ونسبة الإنجاز، و«متأخر» لمن تأخر.','صفِّها بالمرحلة من الأزرار في الأعلى.']},
  {k:'a_cal',t:'🗓️ تقويم التعليم والمقررات',s:['من القائمة ☰ «تقويم التعليم» ثم «✏️ تعديل تقويم التعليم»: بنود السنة (البدايات والإجازات والاختبارات)، وتظهر لكل المشرفين في جداولهم.','لسنة جديدة: «＋ سنة»، ثم أضف البنود، أو الصق نص الإعلان واضغط «استخراج البنود» وراجعها قبل الحفظ.','من «المقررات» تعدّل مقرر مَعين القيم لكل صف وفصل، فيتحدث في جداول كل المجموعات.']},
  {k:'a_dash',t:'🧭 لوحة المدير',s:['من الشريط السفلي: اللوحة، والتقرير الداخلي، والميادين، والحسابات.','في أعلى اللوحة: عدد المجموعات والطلاب وأيام التنفيذ والبرامج.','جدول «👥 المجموعات»: اضغط أي مجموعة لترى تقرير فصلها، وتقرير كل ميدان، وكل تقاريرها.','إن كنت تشرف على مجموعة بنفسك: «＋ مجموعة أشرف عليها».']},
@@ -3947,7 +3959,7 @@ function saveView(){try{if(S.acc&&!PUBLIC.includes(S.view)&&!FORMS.includes(S.vi
 function loadView(){try{const o=JSON.parse(sessionStorage.getItem('tz_view')||'null');if(o&&o.me===S.me&&o.v){S.view=o.v;S.param=o.p||{};if(o.t)S.tab=o.t;if(o.s)S.sub=o.s}}catch(e){}}
 function render(){if(S.pendJoin&&MODE!=='loading'){S.draft={_k:'join',code:S.pendJoin,name:'',phone:'',email:'',pw:'',pw2:''};S.pendJoin=null;S.view='join';S.param={}}
  if(S.view!=='public'&&!S.acc&&GAS&&TOK&&!LOADED.a&&savedAcc()){document.getElementById('app').innerHTML=`<div class="resume"><img src="${LOGO.w}" alt="وتزوّدوا">${dhikrBox()}</div>`;return}
- if(!S.acc&&!PUBLIC.includes(S.view))S.view='login';if(S.acc&&!FREE.includes(S.view)&&!PUBLIC.includes(S.view)&&!me())S.view='roles';const V={myacc:vMyAcc,members:vMembers,forgot:vForgot,join:vJoin,login:vLogin,signup:vSignup,home:vHome,groupset:vGroupSet,newkind:vNewKind,day:vDayForm,trip:vTripForm,honor:vHonorForm,maeen:vMaeenForm,open:vOpen,prog:vProg,domains:vDomains,help:vHelp,domorder:vOrder,dompub:vPub,bulk:vBulk,domrebuild:vRebuild,domain:vDomain,signin:vSignin,adminsetup:vAdminSetup,claim:vClaim,roles:vRoles,addgroup:vAddGroup,hved:vHvEdit,extrep:vExtRep,public:vPublic,adminrep:vAdmin,accounts:vAdmin,domrep:vDomRep,admin:vAdmin,admingroup:vAdminGroup,share:vShare,jadwal:vJadwal,plansum:vPlanSum,bulletin:vBulletin,planadmin:vPlanAdmin,taqweem:vTaqweem,maeencur:vMaeenCur,mueen:vMueen};
+ if(!S.acc&&!PUBLIC.includes(S.view))S.view='login';if(S.acc&&!FREE.includes(S.view)&&!PUBLIC.includes(S.view)&&!me())S.view='roles';const V={myacc:vMyAcc,members:vMembers,notes:vNotes,forgot:vForgot,join:vJoin,login:vLogin,signup:vSignup,home:vHome,groupset:vGroupSet,newkind:vNewKind,day:vDayForm,trip:vTripForm,honor:vHonorForm,maeen:vMaeenForm,open:vOpen,prog:vProg,domains:vDomains,help:vHelp,domorder:vOrder,dompub:vPub,bulk:vBulk,domrebuild:vRebuild,domain:vDomain,signin:vSignin,adminsetup:vAdminSetup,claim:vClaim,roles:vRoles,addgroup:vAddGroup,hved:vHvEdit,extrep:vExtRep,public:vPublic,adminrep:vAdmin,accounts:vAdmin,domrep:vDomRep,admin:vAdmin,admingroup:vAdminGroup,share:vShare,jadwal:vJadwal,plansum:vPlanSum,bulletin:vBulletin,planadmin:vPlanAdmin,taqweem:vTaqweem,maeencur:vMaeenCur,mueen:vMueen};
  let h;try{h=(V[S.view]||vLogin)()}catch(err){console.error(err);const u=me();S.view=u?(u.role==='admin'?'admin':'home'):'login';S.param={};h=V[S.view]()}saveView();h=gnav(h);if(S.view!=='home'&&S.modal)h+=S.modal;if(S.lb)h+=lbHtml();document.getElementById('app').innerHTML=h;document.documentElement.classList.toggle('mopen',!!document.querySelector('.modal')||!!S.lb);document.documentElement.classList.toggle('hasgnav',!!document.querySelector('.bnav'));if(typeof maybeTour==='function')maybeTour();if(typeof enhanceSel==='function')enhanceSel();
  if(S.focus!=null&&FORMS.includes(S.view)){const f=S.focus;S.focus=null;setTimeout(()=>{const its=document.querySelectorAll('.it');its[f]&&its[f].scrollIntoView({block:'start'})},40)}
 }
@@ -4574,9 +4586,47 @@ function hmSel(g){const y0=+String(ysOf(g)).split('-')[0]||1;const d=S.hmDr||(S.
  <div class="hmcl"><b>لون «${esc(domName(g.stage,+g.domain))}»</b><small>يتغير عند مجموعتك في الرئيسية والجدول والتقويم</small><div class="hmsw">${DCOL.map(([c,nm])=>`<button class="${c===cur?'on':''}" style="background:${c}" data-act="hmcol" data-c="${c}" aria-label="${nm}" title="${nm}"></button>`).join('')}</div>${own?`<button class="lnk" data-act="hmcol" data-c="">رجوع للون الأصلي</button>`:''}</div></div>`}
 function hmChgSheet(g){return `<div class="modal" data-act="closemodal"><div class="sheet jdsh hmsh" data-stop="1"><div class="hmgrab"><i></i></div><small class="mut">تغيير الميدان الحالي</small>${hmSel(g)}<div style="height:14px"></div></div></div>`}
 function hmShut(){S.modal=null;if(S.modalH){S.modalH=false;S.skipPop=true;history.back()}}
-(function(){let y0=0,dy=0,sh=null;document.addEventListener('touchstart',e=>{const t=e.target.closest&&e.target.closest('.hmsh');if(!t||(t.scrollTop>0&&!e.target.closest('.hmgrab'))||e.target.closest('select,button')){sh=null;return}sh=t;y0=e.touches[0].clientY;dy=0},{passive:true});
+(function(){let y0=0,dy=0,sh=null;document.addEventListener('touchstart',e=>{const t=e.target.closest&&e.target.closest('.hmsh');if(!t||(t.scrollTop>0&&!e.target.closest('.hmgrab'))||e.target.closest('select,button,textarea,input')){sh=null;return}sh=t;y0=e.touches[0].clientY;dy=0},{passive:true});
  document.addEventListener('touchmove',e=>{if(!sh)return;dy=e.touches[0].clientY-y0;if(dy>0){sh.style.transition='none';sh.style.transform='translateY('+dy+'px)'}},{passive:true});
  document.addEventListener('touchend',()=>{if(!sh)return;const t=sh;sh=null;if(dy>70){t.style.transition='transform .18s';t.style.transform='translateY(100%)';setTimeout(()=>{hmShut();rerender()},170)}else{t.style.transition='transform .18s';t.style.transform=''}},{passive:true})})();
+// ---------- ملاحظات ومقترحات: يكتبها المشرف فتصل المدير ----------
+// تُحفظ في pub (kind:'note') ولا يراها إلا المدير ومجموعة الكاتب؛ ومن ليست له صلاحية التقارير تُحفظ في recs بمفتاح note:
+const NT_TY=[['n','ملاحظة'],['s','مقترح'],['b','خلل في الموقع']];
+function ntAll(){const L=(DB.pub||[]).filter(d=>d&&d.kind==='note').slice();Object.entries(DB.recs||{}).forEach(([k,v])=>{if(k.indexOf('note:')!==0)return;try{const d=JSON.parse(v);if(d&&d.text){d._rk=k;L.push(d)}}catch(e){}});return L.sort((a,b)=>(b.t||0)-(a.t||0))}
+const ntNew=()=>ntAll().filter(d=>!d.read).length;
+function ntPage(){if(S.view==='home')return S.tab==='reports'?'التقارير':'الرئيسية';const b=document.querySelector('.fbar .ftitle b');const t=b&&b.textContent.trim();return t||''}
+function ntWhen(t){if(!t)return'';const d=new Date(t);const iso=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;let tm='';try{tm=new Intl.DateTimeFormat('ar-SA',{hour:'numeric',minute:'2-digit'}).format(d)}catch(e){}return fmtDate(iso,1)+(tm?' – '+tm:'')}
+function ntSheet(){const g=myGroup();const ty=S.ntTy||'n';const mine=ntAll().filter(d=>g&&d.groupId===g.id&&d.by===S.acc).slice(0,3);const cut=x=>{x=String(x||'');return x.length>70?x.slice(0,70)+'…':x};
+ return `<div class="modal" data-act="closemodal"><div class="sheet jdsh hmsh ntsh" data-stop="1"><div class="hmgrab"><i></i></div>
+ <h3 style="margin:0">💬 ملاحظات ومقترحات</h3><p class="sm mut" style="margin:2px 0 10px">تصل إلى المدير مباشرة، ومعها اسم مجموعتك والصفحة التي أنت فيها.</p>
+ <div class="ntty">${NT_TY.map(([k,l])=>`<button class="${k===ty?'on':''}" data-act="ntty" data-v="${k}">${l}</button>`).join('')}</div>
+ <textarea class="in" id="ntx" rows="4" maxlength="1500" placeholder="اكتب ملاحظتك أو مقترحك…">${esc(S.ntTx||'')}</textarea>
+ ${S.ntPg?`<div class="sm mut ntpg">📍 الصفحة: ${esc(S.ntPg)}</div>`:'<div style="height:10px"></div>'}
+ <button class="btn g w" data-act="ntsend">إرسال</button>
+ ${mine.length?`<div class="ntmine"><b class="sm">ملاحظاتك السابقة</b>${mine.map(d=>`<div class="ntm"><span class="grow">${esc(cut(d.text))}</span><small class="${d.read?'ok':''}">${d.read?'✓ قرأها المدير':'لم تُقرأ بعد'}</small></div>`).join('')}</div>`:''}
+ </div></div>`}
+function ntOpen(){if(!myGroup())return;S.ntPg=ntPage();S.ntTy=S.ntTy||'n';jdOpen(ntSheet())}
+document.addEventListener('input',e=>{const el=e.target;if(el&&el.id==='ntx')S.ntTx=el.value});
+async function ntPut(d){const x=clean(d);delete x._rk;
+ if(d._rk){DB.recs[d._rk]=JSON.stringify(x);if(MODE!=='cloud')return save();return write(()=>DBX.collection('recs').doc(d._rk).set({v:JSON.stringify(x)}))}
+ const L=pubs();const i=L.findIndex(y=>y.id===x.id);i<0?L.push(x):L[i]=x;if(MODE!=='cloud')return save();return write(()=>DBX.collection('pub').doc(x.id).set(x))}
+async function ntSend(){const tx=String(S.ntTx||'').trim();if(!tx){toast('اكتب ملاحظتك أولًا');return}const g=myGroup();if(!g)return;const a=curAcc();
+ const d={kind:'note',id:'nt'+uid()+uid(),groupId:g.id,gname:g.name,by:S.acc||'',byName:(a&&a.name)||g.supervisor||'',page:S.ntPg||'',ty:S.ntTy||'n',text:tx.slice(0,1500),t:Date.now(),term:g.term,read:false};
+ if(GAS&&!canDo('rep'))d._rk='note:'+g.id+':'+d.id;
+ if(!(await ntPut(d)))return;S.ntTx='';S.ntTy='n';hmShut();rerender();toast('وصلت ملاحظتك إلى المدير، شكرًا لك')}
+async function ntRead(id,on){const d=ntAll().find(x=>x.id===id);if(!d)return;d.read=!!on;d.readAt=on?Date.now():null;await ntPut(d);rerender()}
+function ntAdmBadge(){const n=ntNew();if(!n)return'';return `<div class="accn v"><span>💬</span><div class="grow"><b>${n===1?'ملاحظة جديدة':n===2?'ملاحظتان جديدتان':an(n)+' '+nL(n,'ملاحظة جديدة','ملاحظات جديدة','ملاحظة جديدة')}</b><small>ملاحظات المشرفين ومقترحاتهم</small></div><button class="btn s" data-act="go" data-to="notes">عرض</button></div>`}
+function ntCard(d){const g=G(d.groupId);const ty=NT_TY.find(x=>x[0]===d.ty)||NT_TY[0];
+ return `<div class="card ntc t${ty[0]} ${d.read?'rd':''}"><div class="row ntch"><span class="ntk">${ty[1]}</span><span class="sm mut grow">${esc(ntWhen(d.t))}</span></div>
+ <p class="ntt">${esc(d.text)}</p>
+ <div class="sm mut ntmeta">👥 ${esc(g?g.name:(d.gname||''))}${d.byName?' – '+esc(d.byName):''}${d.page?`<br>📍 ${esc(d.page)}`:''}</div>
+ <div class="row ntac">${d.read?`<span class="sm grow" style="color:var(--green)">✓ تمت قراءتها</span><button class="lnk2" data-act="ntread" data-id="${esc(d.id)}" data-v="0">أعدها جديدة</button>`:`<button class="btn s g" data-act="ntread" data-id="${esc(d.id)}" data-v="1">✓ تمت قراءتها</button>`}</div></div>`}
+function vNotes(){const u=me();if(!u||u.role!=='admin')return vHome();const f=S.ntF||'new';const A=ntAll();const nN=A.filter(d=>!d.read).length;const L=f==='new'?A.filter(d=>!d.read):A;
+ return `${appBar('ملاحظات المشرفين','من المجموعات','admin')}<div class="wrap">
+ <div class="nttab"><button class="${f==='new'?'on':''}" data-act="ntf" data-v="new">الجديدة${nN?` <i>${an(nN)}</i>`:''}</button><button class="${f==='all'?'on':''}" data-act="ntf" data-v="all">الكل (${an(A.length)})</button></div>
+ ${L.length?L.map(ntCard).join(''):`<div class="card sm mut" style="text-align:center;padding:22px">${f==='new'?'لا ملاحظات جديدة ✓':'لم تصل ملاحظات بعد'}</div>`}<div style="height:16px"></div></div>`}
+// أسماء المشرفين في إعدادات المجموعة: قائمة تُضاف إليها وتُحذف منها
+function hlAdd(){const d=S.draft;const el=document.getElementById('hlnew');const n=String(el&&el.value||'').replace(/\s+/g,' ').trim();if(!d||!n){toast('اكتب الاسم');return}d.hl=d.hl||[];if(d.hl.indexOf(n)<0&&n!==String(d.supervisor||'').trim())d.hl.push(n);else{toast('الاسم موجود');return}rerender();setTimeout(()=>{const x=document.getElementById('hlnew');if(x)x.focus()},50)}
 function hmShRe(){S.modal=hmChgSheet(myGroup());rerender()}
 function hmHol(){const h=calHolNext();if(!h)return'';return `<button class="hmhol" data-act="clgo" data-d="${h.on?jdToday():h.x.f}" data-v="1">🏖 ${h.on?`أنت في ${esc(h.x.n)}، ${h.n?'تنتهي '+calDaysTxt(h.n):'آخر يوم فيها اليوم'}`:`${esc(h.x.n)} ${calDaysTxt(h.n)}`}</button>`}
 function hmWeek(g){const c=jdCfg(g);const H=S.hm||{};const sec=b=>`<div class="sect"><h2>هذا الأسبوع</h2></div><section class="hmwc">${jdRemind(g)}${b}${hmHol()}</section>`;
@@ -5158,6 +5208,8 @@ document.addEventListener('click',async e=>{
  if(a==='cardprint'){cardPrint();return}if(a==='cpmode'){S.cp.m=D.v;cpSheet();return}if(a==='cpsec'){S.cp.sec[D.v]=S.cp.sec[D.v]?0:1;cpSheet();return}if(a==='cpgo'){cpRun();return}if(a.startsWith('pj')&&typeof pjAct==='function'&&/^(pjopen|pjsrc|pjshow|pjnew|pjcopy|pjapply|pjprint|pjdl|pjai|pcclear|pcprint)$/.test(a)){pjAct(a,D);return}if(a==='supt'){supTog(D.v);return}if(a==='supadd'){supAdd();return}if(a==='supdel'){supDel(D.v);return}if(a==='edsheet'){try{localStorage.setItem('tz_hkhint','1')}catch(x){}edSheet();return}if(a==='hktog'){hkTog();return}if(a==='hkhintx'){hkHintX();return}if(a==='rbnotex'){rbNoteX(D.k);return}if(a==='menu'){openMenu();return}if(a==='closemenu'){closeMenu();return}
  if(el.closest('.drw'))closeMenu();
  if(a==='mnav'){if(D.sw)return go('roles',{},true);if(D.v){S.tab=D.v;S.hist=[];return go('home',{},true)}return go(D.to)}
+ if(a==='ntopen'){ntOpen();return}if(a==='ntty'){S.ntTy=D.v;S.modal=ntSheet();rerender();return}if(a==='ntsend'){ntSend();return}if(a==='ntf'){S.ntF=D.v;rerender();return}if(a==='ntread'){ntRead(D.id,D.v==='1');return}
+ if(a==='hladd'){hlAdd();return}if(a==='hldel'){const d=S.draft;if(d&&d.hl){d.hl.splice(+D.i,1);rerender()}return}
  if(a==='addph'||(el.tagName==='INPUT'&&el.type!=='checkbox'))return;
  if(permGate(a,D)===false)return;
  if(await accAct(a,D,el))return;
@@ -5229,7 +5281,7 @@ document.addEventListener('click',async e=>{
  case'edit':{const r=DB.reports.find(x=>x.id===D.id);S.draft=Object.assign(JSON.parse(JSON.stringify(r)),{_edit:r.id});go(r.kind)}break;
  case'signup':{const d=S.draft;if(!d.name.trim()||!d.gname.trim()){toast('اكتب اسمك واسم المجموعة');break}const gid=uid();const first=META.dist[d.stage][1][0][0];
   const ng={id:gid,supervisor:d.name.trim(),name:d.gname.trim(),stage:d.stage,students:d.students,place:d.place,domain:first,ys:'1-1',term:'1448-1'};DB.groups.push(ng);if(!(await saveGroup(ng)))break;S.me='g:'+gid;rememberMe();S.draft=null;S.tab='dash';S.hist=[];toast('أُنشئت المجموعة');go('home',{},true)}break;
- case'savegroup':{const g=myGroup();const d=S.draft;g.name=d.name;g.students=d.students;g.term=`${String(d.ty).replace(/[٠-٩]/g,c=>AR.indexOf(c))}-${d.ts}`;if(d.supervisor!=null)g.supervisor=d.supervisor;if(d.helpersTxt!=null){const seen=[];String(d.helpersTxt).split(/\n/).map(t=>t.replace(/\s+/g,' ').trim()).forEach(t=>{if(t&&t!==(g.supervisor||'')&&seen.indexOf(t)<0)seen.push(t)});g.helpers=seen}await saveGroup(g);S.draft=null;toast('حُفظت الإعدادات');go('home')}break;
+ case'savegroup':{const g=myGroup();const d=S.draft;g.name=d.name;g.students=d.students;g.term=`${String(d.ty).replace(/[٠-٩]/g,c=>AR.indexOf(c))}-${d.ts}`;if(d.supervisor!=null)g.supervisor=d.supervisor;if(d.hl){const seen=[];d.hl.map(t=>String(t).replace(/\s+/g,' ').trim()).forEach(t=>{if(t&&t!==(g.supervisor||'')&&seen.indexOf(t)<0)seen.push(t)});g.helpers=seen}else if(d.helpersTxt!=null){const seen=[];String(d.helpersTxt).split(/\n/).map(t=>t.replace(/\s+/g,' ').trim()).forEach(t=>{if(t&&t!==(g.supervisor||'')&&seen.indexOf(t)<0)seen.push(t)});g.helpers=seen}await saveGroup(g);S.draft=null;toast('حُفظت الإعدادات');go('home')}break;
  case'print':{const h=document.querySelector('.doc .dh h1'),sb=document.querySelector('.doc .dh .sub');const old=document.title;document.title=((h?h.textContent:'تقرير')+(sb?' — '+sb.textContent:'')).replace(/[\\/:*?"<>|]/g,'-').slice(0,140);setTimeout(()=>{try{window.print()}catch(e){toast('تعذّر فتح نافذة الطباعة')}setTimeout(()=>document.title=old,2000)},60)}break;
  case'share':S.modal=`<div class="modal" data-act="closemodal"><div class="sheet" data-stop="1"><h3>إرسال التقرير برابط</h3><p class="sm">بعد ربط قاعدة البيانات يُنشأ رابط خاص بهذا التقرير، يُرسل بالواتساب ويفتحه أي شخص صفحةً مرتبة بلا حساب، وفيها زر تنزيل PDF. ويستطيع المشرف إيقاف الرابط متى شاء.</p><div class="in sm" style="direction:ltr;text-align:left;color:var(--mut)">https://taqarir.sqalam.com/r/${uid()}</div><div class="acts"><button class="btn g grow" data-act="previewshare" data-kind="${D.kind}" data-args="${esc(D.args)}">معاينة ما يراه المستلم</button><button class="btn l" data-act="closemodal">إغلاق</button></div></div></div>`;rerender();break;
  case'previewshare':{const back=S.view==='admingroup'?'admingroup:'+S.param.id:S.view==='open'?'open:'+S.param.id:S.view;S.modal=null;if(D.kind==='admin'){S.modal=null;toast('رابط التقرير الداخلي يعرض الصفحة نفسها');rerender();break}go('share',{kind:D.kind,args:D.args,back})}break;
