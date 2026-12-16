@@ -1174,6 +1174,7 @@ td.jdwc[data-act] b::after{content:' ‹';color:var(--mut);font-weight:400}
 .tpsum{white-space:pre-wrap;line-height:1.95;font-size:14.5px;color:#24384f}
 .tpv{font-size:12.5px;color:#7a5210;margin-top:3px}.tpcard{margin-bottom:0}
 @media print{.ds>h3+.tplw,.ds>h3+.tpldh{break-inside:auto!important}.ds>h3{break-after:avoid}.tpl{break-inside:avoid}}
+@media print{.trdoc .tpsum,.trdoc .tplb .tt,.trdoc .tpcard .tt{font-size:21.4px!important;line-height:1.8}.trdoc .mt,.trdoc .mt span,.trdoc .tpv,.trdoc .tplk,.trdoc .tplt,.trdoc .nt,.trdoc .tpbdg,.trdoc .dh .sub,.trdoc .tile small{font-size:18.7px!important}.trdoc .ds>h3,.trdoc .ds>h3 span,.trdoc .dh h1{font-size:24px!important}.trdoc .tpl{grid-template-columns:110px 1fr}.trdoc .tpldh{font-size:21.4px}}
 .tpbdg{background:var(--goldL);color:#7a5210;font-size:11.5px}
 .phall{display:block;margin-top:6px;font-size:13px}
 .tpldh{font-weight:800;color:var(--navy);margin:10px 0 6px}.tplw{border-inline-start:3px solid var(--gdL,#f3e3bd);margin-inline-start:6px}
@@ -1691,7 +1692,7 @@ function docReport(r,canEdit){lbc=0;const g=G(r.groupId);const st=g.stage;let bo
  else if(r.kind==='trip'){title='تقرير رحلة';sub=`${esc(g.name)} — ${esc(tripSub(r,st))}`;const np=(r.prog||[]).length;body=tiles([[r.att,'طالبًا'],np?[np,nL(np,'فقرة','فقرات'),'g']:[r.items.length,'برامج داخل الرحلة','g'],[photoCount([r]),'صورة','o']])+tripCard(r)+((r.sum||'').trim()?`<div class="ds"><h3><span>📝 ملخص الرحلة</span></h3><div class="tpsum">${esc(r.sum.trim())}</div></div>`:'')+(np?tripTL(r):(r.items.length?sectionsByType(r.items.map((it,i)=>({it,r,i})),st):''))}
  else if(r.kind==='honor'){title='تقرير تكريم';sub=`${esc(g.name)}${r.domain?` — ميدان ${esc(domName(st,r.domain))}`:''}`;body=honorsSection([r],true)+supL}
  else{title='مَعين القيم';sub=`${esc(g.name)} — ${GRADES[st][(r.grade||1)-1]} — ${SEMS[r.sem]}`;const key='k'+(lbc++);LBS[key]=repPh(r);body=`<div class="ds">${maeenBlock(st,g.grade,r)}${thumbs(repPh(r),key)}${r.note?`<div class="nt">${esc(r.note)}</div>`:''}</div>`+supL}
- return `<div class="doc">${docHead(title,sub)}${body}<div class="df">نادي القيم الشبابي — جمعية أصالة لتعزيز القيم | صدر من منصة وتزوّدوا</div></div>${docActs('rep',r.id,canEdit?`<button class="btn s" data-act="edit" data-id="${r.id}">✏️ تعديل</button>`:'')}`}
+ return `<div class="doc${r.kind==='trip'?' trdoc':''}">${docHead(title,sub)}${body}<div class="df">نادي القيم الشبابي — جمعية أصالة لتعزيز القيم | صدر من منصة وتزوّدوا</div></div>${docActs('rep',r.id,canEdit?`<button class="btn s" data-act="edit" data-id="${r.id}">✏️ تعديل</button>`:'')}`}
 function vOpen(){const r=DB.reports.find(x=>x.id===S.param.id);if(!r)return vHome();const u=me();const can=u.role==='sup'&&u.groupId===r.groupId&&canDo('rep');
  return `${appBar(rTitle(r),G(r.groupId).name,'1')}<div class="wrap">${r.byName?`<p class="sm mut noprint" style="margin:0 2px 8px">✍️ كتبه: ${esc(r.byName)}</p>`:''}${can?`<div class="acts noprint"><button class="btn w" data-act="editat" data-id="${r.id}" data-i="">✏️ تعديل التقرير</button></div>`:''}${docReport(r,can)}</div>`}
 function vProg(){const r=DB.reports.find(x=>x.id===S.param.id);if(!r||!r.items||!r.items[S.param.i])return vHome();const it=r.items[S.param.i];const g=G(r.groupId);const t=TYPES[it.type];const u=me();const can=u.role==='sup'&&u.groupId===r.groupId;
