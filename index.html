@@ -1171,11 +1171,14 @@ td.jdwc[data-act] b::after{content:' ‹';color:var(--mut);font-weight:400}
 .tpch{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.tpch button{border:1px solid var(--line);background:#f7f9fb;border-radius:16px;padding:5px 11px;font:inherit;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer}
 .tpm{margin-top:6px;font-size:13px}.tpmo{border-top:1px dashed var(--line);margin-top:8px;padding-top:2px}
 .tpghost{position:fixed;z-index:999;pointer-events:none;opacity:.92;box-shadow:0 10px 26px rgba(0,0,0,.22)}.tpsrc{opacity:.35}.tpr.tpov{box-shadow:0 -3px 0 var(--green)}.tpr.tpova{box-shadow:0 3px 0 var(--green)}.tpday.tpova{background:#eaf5f0}
+.tpsum{white-space:pre-wrap;line-height:1.95;font-size:14.5px;color:#24384f}
+.tpv{font-size:12.5px;color:#7a5210;margin-top:3px}.tpcard{margin-bottom:0}
+@media print{.ds>h3+.tplw,.ds>h3+.tpldh{break-inside:auto!important}.ds>h3{break-after:avoid}.tpl{break-inside:avoid}}
 .tpbdg{background:var(--goldL);color:#7a5210;font-size:11.5px}
 .phall{display:block;margin-top:6px;font-size:13px}
 .tpldh{font-weight:800;color:var(--navy);margin:10px 0 6px}.tplw{border-inline-start:3px solid var(--gdL,#f3e3bd);margin-inline-start:6px}
 .tpl{display:grid;grid-template-columns:74px 1fr;gap:8px;padding:8px 0 8px 0;position:relative;break-inside:avoid}.tpl::before{content:'';position:absolute;inset-inline-start:-7.5px;top:14px;width:12px;height:12px;border-radius:50%;background:#e0b25c;border:2px solid #fff}
-.tplt{font-weight:800;color:#9a6d12;font-size:13.5px;padding-inline-start:12px;padding-top:2px}.tplb .tt{font-weight:700}.tplb .th{margin-top:6px;max-width:320px}.tplk{background:var(--tlL,#e3f2ef);color:var(--tl,#1f6f5c);border-radius:8px;padding:1px 7px}
+.tplt{font-weight:800;color:#9a6d12;font-size:13.5px;padding-inline-start:12px;padding-top:2px}.tplb .tt{font-weight:700}.tplb .th{margin-top:6px;max-width:320px}.tplk{display:inline-block;margin-top:3px;background:var(--tlL,#e3f2ef);color:var(--tl,#1f6f5c);border-radius:8px;padding:1px 7px}
 </style>
 <style>
 .czg{align-items:start}.czc{display:flex;flex-direction:column;gap:8px;min-width:0}
@@ -1534,8 +1537,22 @@ function vTripForm(){const g=myGroup();const d=S.draft;tripPrep(d);const N=tripD
  <h2 class="sh">برنامج الرحلة</h2><p class="sm mut" style="margin:-4px 2px 10px">سطر لكل فقرة: الوقت ثم الاسم. تترتب بالوقت، واسحب ☰ لتغيير الترتيب.</p>
  ${prog}
  <div class="card"><label class="f" style="margin-top:0">صور الرحلة</label>${photosEditor('photos',d.photos)}</div>
+ <div class="card"><label class="f" style="margin-top:0">📝 ملخص الرحلة <small class="mut" style="font-weight:400">(يظهر في أول التقرير)</small></label><textarea class="in" rows="${(d.sum||'').length>200?9:4}" data-bind="sum" placeholder="اكتب ما جرى في الرحلة بأسلوبك، أو اضغط الزر فيكتب الموقع مسودة من البرنامج تعدّلها">${esc(d.sum||'')}</textarea><button class="btn o w s" style="margin-top:8px" data-act="tpsum">✍️ ${(d.sum||'').trim()?'أعد كتابة المسودة من البرنامج':'اكتب مسودة من البرنامج'}</button></div>
  <div class="card"><label class="f" style="margin-top:0">الإيجابيات والتوصيات</label><textarea class="in" data-bind="rec">${esc(d.rec)}</textarea></div>
  <div class="acts"><button class="btn g grow" data-act="saverep">حفظ التقرير</button>${d._edit?`<button class="btn d" data-act="delrep">حذف</button>`:''}</div></div>`}
+// بطاقة الرحلة في تقريرها: المكان والنوع والتاريخ والحضور، والمشرفون والمرافقون معًا
+function tripCard(r){const g=G(r.groupId)||{};const nm=[];[...(r.sups||[]),...String(r.companions||'').split(/[،,\n]+/)].forEach(x=>{x=String(x||'').trim();if(x&&!nm.includes(x))nm.push(x)});
+ return `<div class="ds"><div class="pr tpcard ${(r.photos||[]).length?'hasp':''}"><div><div class="tt">📍 ${esc(r.dest||'')} <span class="ax tpbdg">${esc(tripSub(r,g.stage))}</span></div><div class="mt"><span>🗓️ ${esc(fmtDate(r.from,1))}${r.to&&r.to!==r.from?' — '+esc(fmtDate(r.to,1)):''}</span><span>👥 ${an(r.att||0)} ${nL(r.att,'طالب','طلاب','طالبًا')}</span></div>${nm.length?`<div class="mt"><span>🧑‍🏫 المشرفون والمرافقون: ${nm.map(esc).join('، ')}</span></div>`:''}${r.rec?`<div class="nt" style="margin-top:6px">${esc(r.rec)}</div>`:''}</div>${(r.photos||[]).length?phBlock(r):''}</div></div>`}
+function tpVals(r,p){if(!p.link)return'';try{const g=G(r.groupId);const x=((plan(g.stage,p.link.d,g.id)||{})[p.link.l]||[])[p.link.k];const v=(x&&x.vals||[]).map(o=>o.name).filter(Boolean);if(!v.length)return'';return `<div class="tpv">يعزز: ${v.map(esc).join('، و')}</div>`}catch(e){return''}}
+// مسودة ملخص الرحلة من بيانات النموذج
+function tripSumDraft(d){const g=myGroup();const T=tripType(d);const nm=[];[...(d.sups||[]),...String(d.companions||'').split(/[،,\n]+/)].forEach(x=>{x=String(x||'').trim();if(x&&!nm.includes(x))nm.push(x)});
+ const kind=T==='fun'?'رحلة ترفيهية':T==='topic'?`رحلة «${(d.topic||'').trim()}»`:`رحلة ميدان «${domName(g.stage,d.domain)}»`;
+ let t=`انطلقت ${kind} إلى ${(d.dest||'').trim()||'…'} يوم ${fmtDate(d.from,1)} بمشاركة ${an(d.att||0)} ${nL(d.att,'طالب','طلاب','طالبًا')}${nm.length?`، برفقة المشرفين: ${nm.join('، ')}`:''}.`;
+ const P=(d.prog||[]).filter(p=>(p.name||'').trim());const N=tripDays(d);const SP={'ص':'في الصباح','ظ':'وقت الظهر','ع':'في العصر','م':'وقت المغرب','ش':'بعد العشاء'};
+ for(let k=1;k<=N;k++){const L=P.filter(p=>p.day===k);if(!L.length)continue;const G2=[];L.forEach(p=>{const key=p.tm||'';const last=G2[G2.length-1];if(last&&last.k===key)last.a.push(p);else G2.push({k:key,a:[p]})});
+  const parts=G2.map(x=>{const ph=SP[x.k]||(x.k?'الساعة '+tmLab(x.k):'');const its=x.a.map(p=>`${p.name.trim()}${p.presenter?` مع ${p.presenter.trim()}`:''}${p.note?` (${p.note.trim()})`:''}`).join('، و');return ph?`${ph}: ${its}`:its});
+  t+='\n'+(N>1?`اليوم ${DAYN[k-1]}: `:'')+parts.join('. ')+'.'}
+ return t+'\nثم عادوا بحمد الله سالمين.'}
 function tripAct(a,D){const d=S.draft;if(!d||d.kind!=='trip'||S.view!=='trip')return false;switch(a){
  case'tptype':d.ttype=D.v;if(D.v==='dom'&&!d.domain)d.domain=myGroup().domain;rerender();return true;
  case'tpadd':{const k=+D.day;const L=d.prog.filter(p=>p.day===k);const last=L[L.length-1];const np=tpNew(k,last?tpNext(last.tm):'ص');const at=last?d.prog.indexOf(last)+1:d.prog.filter(p=>p.day<k).length;d.prog.splice(at,0,np);rerender();setTimeout(()=>{const el=document.querySelector(`.tpr[data-i="${at}"]`);el&&el.scrollIntoView({behavior:'smooth',block:'center'})},30);return true}
@@ -1543,6 +1560,8 @@ function tripAct(a,D){const d=S.draft;if(!d||d.kind!=='trip'||S.view!=='trip')re
  case'tpchip':d.prog[+D.i].name=D.v;rerender();return true;
  case'tpmore':{const p=d.prog[+D.i];p.more=1;if(p.att==null)p.att=d.att!=null?d.att:myGroup().students;rerender();return true}
  case'tpless':delete d.prog[+D.i].more;rerender();return true;
+ case'tpsum':if((d.sum||'').trim()){askConfirm('تستبدل ما كتبته في الملخص بمسودة جديدة من البرنامج؟','استبدل','tpsumgo','إلغاء');return true}
+ case'tpsumgo':closeCfm();d.sum=tripSumDraft(d);rerender();toast('كُتبت المسودة، عدّلها وزد عليها');return true;
  }return false}
 function tripSact(el){const d=S.draft;const D=el.dataset,v=el.value;if(!d||d.kind!=='trip')return false;
  if(D.sact==='settpdom'){d.domain=+v;rerender();return true}
@@ -1558,7 +1577,7 @@ function tripCheck(d){if(d.ttype==='topic'&&!(d.topic||'').trim()){toast('اكت
 function tripTL(r){const P=r.prog||[];if(!P.length)return'';const N=Math.max(1,...P.map(p=>p.day||1));
  let h=`<div class="ds"><h3 class="o"><span>🕘 برنامج الرحلة</span><span>${an(P.length)} ${nL(P.length,'فقرة','فقرات')}</span></h3>`;
  for(let k=1;k<=N;k++){const L=P.filter(p=>(p.day||1)===k);if(!L.length)continue;if(N>1)h+=`<div class="tpldh">اليوم ${DAYN[k-1]||an(k)} — ${esc(fmtDate(tpDate(r.from,k),1))}</div>`;
-  h+=`<div class="tplw">${L.map(p=>`<div class="tpl"><div class="tplt">${esc(tmLab(p.tm))}</div><div class="tplb"><div class="tt">${esc(p.name)}</div>${p.presenter||(p.att!=null&&+p.att!==+r.att)||p.link?`<div class="mt">${p.presenter?`<span>🎙️ ${esc(p.presenter)}</span>`:''}${p.att!=null&&+p.att!==+r.att?`<span>👥 ${an(p.att)}</span>`:''}${p.link&&p.link.t?`<span class="tplk">من الميدان: ${esc(p.link.t)}</span>`:''}</div>`:''}${p.note?`<div class="nt">${esc(p.note)}</div>`:''}${(p.photos||[]).length?phBlock(p):''}</div></div>`).join('')}</div>`}
+  h+=`<div class="tplw">${L.map(p=>`<div class="tpl"><div class="tplt">${esc(tmLab(p.tm))}</div><div class="tplb"><div class="tt">${esc(p.name)}</div>${p.presenter||(p.att!=null&&+p.att!==+r.att)||p.link?`<div class="mt">${p.presenter?`<span>🎙️ ${esc(p.presenter)}</span>`:''}${p.att!=null&&+p.att!==+r.att?`<span>👥 ${an(p.att)}</span>`:''}${p.link&&p.link.t?`<span class="tplk">من الميدان: ${esc(p.link.t)}</span>`:''}</div>`:''}${tpVals(r,p)}${p.note?`<div class="nt">${esc(p.note)}</div>`:''}${(p.photos||[]).length?phBlock(p):''}</div></div>`).join('')}</div>`}
  return h+'</div>'}
 // سحب الفقرة من ☰
 let TPDRAG=null;
@@ -1669,7 +1688,7 @@ function docTerm(g,term,canEdit){lbc=0;const st=g.stage;const rs=groupReports(g.
 function docReport(r,canEdit){lbc=0;const g=G(r.groupId);const st=g.stage;let body='',title='',sub='';const supL=(r.sups||[]).length?`<div class="ds"><div class="sm"><b>👥 المشرفون الحاضرون:</b> ${r.sups.map(esc).join('، ')}</div></div>`:'';
  if(r.kind==='day'){title='تقرير يوم';sub=`${esc(g.name)} — ميدان ${esc(domName(st,r.domain))} — ${esc(fmtDate(r.date))}`;
   body=r.noSession?`<div class="ds"><div class="empty">لم يُعقد البرنامج — السبب: ${esc(oth1(r.noSession,r.noSessionOther))}</div></div>`:tiles([[r.items.length,'برامج'],[Math.max(0,...r.items.map(i=>+i.att||0)),'أعلى حضور','g'],[photoCount([r]),'صورة','o']])+((r.sups||[]).length?`<div class="ds"><div class="sm"><b>👥 المشرفون الحاضرون:</b> ${r.sups.map(esc).join('، ')}</div></div>`:'')+sectionsByType(r.items.map((it,i)=>({it,r,i})),st)}
- else if(r.kind==='trip'){title='تقرير رحلة';sub=`${esc(g.name)} — ${esc(tripSub(r,st))}`;const np=(r.prog||[]).length;body=tiles([[r.att,'طالبًا'],np?[np,nL(np,'فقرة','فقرات'),'g']:[r.items.length,'برامج داخل الرحلة','g'],[photoCount([r]),'صورة','o']])+tripsSection([r],true)+supL+(np?tripTL(r):(r.items.length?sectionsByType(r.items.map((it,i)=>({it,r,i})),st):''))}
+ else if(r.kind==='trip'){title='تقرير رحلة';sub=`${esc(g.name)} — ${esc(tripSub(r,st))}`;const np=(r.prog||[]).length;body=tiles([[r.att,'طالبًا'],np?[np,nL(np,'فقرة','فقرات'),'g']:[r.items.length,'برامج داخل الرحلة','g'],[photoCount([r]),'صورة','o']])+tripCard(r)+((r.sum||'').trim()?`<div class="ds"><h3><span>📝 ملخص الرحلة</span></h3><div class="tpsum">${esc(r.sum.trim())}</div></div>`:'')+(np?tripTL(r):(r.items.length?sectionsByType(r.items.map((it,i)=>({it,r,i})),st):''))}
  else if(r.kind==='honor'){title='تقرير تكريم';sub=`${esc(g.name)}${r.domain?` — ميدان ${esc(domName(st,r.domain))}`:''}`;body=honorsSection([r],true)+supL}
  else{title='مَعين القيم';sub=`${esc(g.name)} — ${GRADES[st][(r.grade||1)-1]} — ${SEMS[r.sem]}`;const key='k'+(lbc++);LBS[key]=repPh(r);body=`<div class="ds">${maeenBlock(st,g.grade,r)}${thumbs(repPh(r),key)}${r.note?`<div class="nt">${esc(r.note)}</div>`:''}</div>`+supL}
  return `<div class="doc">${docHead(title,sub)}${body}<div class="df">نادي القيم الشبابي — جمعية أصالة لتعزيز القيم | صدر من منصة وتزوّدوا</div></div>${docActs('rep',r.id,canEdit?`<button class="btn s" data-act="edit" data-id="${r.id}">✏️ تعديل</button>`:'')}`}
@@ -2221,7 +2240,7 @@ const PDFG=(()=>{
   st.innerHTML=`<div class="wrap" style="max-width:none;padding:0 ${M}px">${html}</div>`;document.body.appendChild(st);
   try{await inlineImgs(st);await new Promise(r=>setTimeout(r,60));
    const top0=st.getBoundingClientRect().top;
-   const cands=[...st.querySelectorAll('.pr,.ds,.ds>h3,.tiles,.tile,.hb,.dh,.df,.cov>div,.vag,.tgl,.mtile,.svq,.evr,.st-row,.ph-row')].map(e=>e.getBoundingClientRect().bottom-top0).filter(v=>v>0).sort((a,b)=>a-b);
+   const cands=[...st.querySelectorAll('.tpl,.tpldh,.pr,.ds,.ds>h3,.tiles,.tile,.hb,.dh,.df,.cov>div,.vag,.tgl,.mtile,.svq,.evr,.st-row,.ph-row')].map(e=>e.getBoundingClientRect().bottom-top0).filter(v=>v>0).sort((a,b)=>a-b);
    const total=st.scrollHeight;const avail=PH-2*M;const breaks=[0];let pos=0;
    while(total-pos>avail){let nb=0;for(const c of cands){if(c>pos+40&&c+3<=pos+avail)nb=c+3}if(!nb)nb=pos+avail;breaks.push(Math.ceil(nb));pos=Math.ceil(nb)}
    breaks.push(total);
