@@ -557,7 +557,7 @@ input[type=date].in::-webkit-date-and-time-value{text-align:right;margin:0}
 .dots i{width:7px;height:7px;border-radius:50%;background:#43c2b0;animation:dhdot 1s infinite ease-in-out}
 .dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
 @keyframes dhdot{0%,80%,100%{opacity:.25;transform:scale(.8)}40%{opacity:1;transform:scale(1)}}
-.dhpill{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:300;background:#fff;border:1px solid var(--line);box-shadow:0 6px 24px rgba(10,40,80,.16);border-radius:22px;padding:8px 16px;display:flex;align-items:center;gap:10px;max-width:92vw;white-space:nowrap}
+.dhpill{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:300;background:#fff;border:1px solid var(--line);box-shadow:0 6px 24px rgba(10,40,80,.16);border-radius:22px;padding:8px 16px;display:flex;align-items:center;gap:10px;max-width:92vw;white-space:nowrap}
 .dhpill .dhk{font-size:16px;overflow:hidden;text-overflow:ellipsis}
 /* ===== المحاور والأثر و«يعزز» ===== */
 .tgw{margin:6px 0 2px}
@@ -624,7 +624,8 @@ details.cax1:not([open]){padding-bottom:0}
 .bk2{all:unset;cursor:pointer;width:34px;height:34px;border-radius:10px;background:#f0f3f6;color:var(--d2);display:flex;align-items:center;justify-content:center;flex:none}
 .cfm{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center}.cfm-bg{position:absolute;inset:0;background:rgba(10,25,45,.45)}
 .cfm-b{position:relative;background:#fff;border-radius:16px;padding:20px 18px 16px;width:min(340px,86vw);box-shadow:0 12px 34px rgba(0,0,0,.2)}
-.cfm-b p{margin:0 0 16px;font-size:15px;line-height:1.7;color:#24384f}.cfm-a{display:flex;gap:8px}.cfm-a .btn{flex:1}
+.cfm-b p{margin:0 0 16px;font-size:15px;line-height:1.7;color:#24384f}.cfm-a{display:flex;gap:8px}.cfm-a .btn{flex:1}.cfm-a.v3{flex-direction:column}
+html.noptr,html.noptr body{overscroll-behavior-y:none}
 
 /* inner pages header = home header */
 .fbar.ib2{--d2:#00508f;--d1:#0a2850}
@@ -1302,8 +1303,31 @@ const myGroup=()=>{const u=me();return u&&DB.groups.find(g=>g.id===u.groupId)};
 const G=id=>DB.groups.find(g=>g.id===id);
 function go(view,param,replace){const mh=S.modalH;S.modalH=false;if(!replace&&S.view&&S.view!==view+'_'){S.hist.push({view:S.view,param:S.param});if(!mh){try{history.pushState({tz:1},'');HSTEP++}catch(e){}}}S.view=view;S.param=param||{};S.modal=null;render();window.scrollTo(0,0)}
 const FORMS=['day','trip','honor','maeen','signup','groupset','newkind','bulk','domrebuild'];
-let HSTEP=0;const DIRTY=()=>(['day','trip','honor','maeen'].includes(S.view)&&!!S.draft)||(S.view==='domorder'&&!!S.ordDirty)||(S.view==='dompub'&&!!S.pubDirty)||!!window.UPLOADING;const DMSG=()=>window.UPLOADING?['رفع الصور لم يكتمل، هل تريد الخروج؟','الخروج','leaveform','متابعة الرفع']:S.view==='domorder'?['الترتيب الجديد لم يُحفظ، هل تخرج دون حفظ؟','الخروج دون حفظ','leaveform','متابعة الترتيب']:S.view==='dompub'?['تعديلات نصوص المنشورات لم تُحفظ، هل تخرج دون حفظ؟','الخروج دون حفظ','leaveform','متابعة التعديل']:['التقرير لم يُحفظ بعد، هل تريد الخروج منه؟ سيضيع ما كتبته.','الخروج من التقرير','leaveform','متابعة الكتابة'];
-function askConfirm(msg,okL,okAct,noL){document.querySelectorAll('.cfm').forEach(x=>x.remove());const el=document.createElement('div');el.className='cfm';el.innerHTML=`<div class="cfm-bg" data-act="cfmno"></div><div class="cfm-b"><p>${msg}</p><div class="cfm-a"><button class="btn d" data-act="${okAct}">${okL}</button><button class="btn l" data-act="cfmno">${noL||'إلغاء'}</button></div></div>`;document.body.appendChild(el)}
+let HSTEP=0;const DIRTY=()=>(['day','trip','honor','maeen'].includes(S.view)&&!!S.draft)||(S.view==='domorder'&&!!S.ordDirty)||(S.view==='dompub'&&!!S.pubDirty)||!!window.UPLOADING;const DMSG=()=>window.UPLOADING?['رفع الصور لم يكتمل، هل تريد الخروج؟','الخروج','leaveform','متابعة الرفع']:S.view==='domorder'?['الترتيب الجديد لم يُحفظ، هل تخرج دون حفظ؟','الخروج دون حفظ','leaveform','متابعة الترتيب']:S.view==='dompub'?['تعديلات نصوص المنشورات لم تُحفظ، هل تخرج دون حفظ؟','الخروج دون حفظ','leaveform','متابعة التعديل']:['لم تحفظ التقرير، هل تود الحفظ؟','اخرج بلا حفظ','leaveform','ارجع للتقرير','احفظ'];
+function askConfirm(msg,okL,okAct,noL,saveL){document.querySelectorAll('.cfm').forEach(x=>x.remove());const el=document.createElement('div');el.className='cfm';el.innerHTML=`<div class="cfm-bg" data-act="cfmno"></div><div class="cfm-b"><p>${msg}</p><div class="cfm-a ${saveL?'v3':''}">${saveL?`<button class="btn g" data-act="saverep">${saveL}</button>`:''}<button class="btn d" data-act="${okAct}">${okL}</button><button class="btn l" data-act="cfmno">${noL||'إلغاء'}</button></div></div>`;document.body.appendChild(el)}
+// ---- مسودة التقرير على الجهاز: تُحفظ مع كل تغيير، وتُعرض عند العودة ----
+const RDF=['day','trip','honor','maeen'];let rdT=null;
+const RDK=()=>'tz_rd_'+(S.me||'x')+'_'+((typeof myGroup==='function'&&myGroup()||{}).id||'');
+function rdIDB(){return new Promise((res,rej)=>{try{const q=indexedDB.open('tz_drafts',1);q.onupgradeneeded=()=>q.result.createObjectStore('d');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)}catch(e){rej(e)}})}
+async function rdPut(k,v){try{const db=await rdIDB();await new Promise((res,rej)=>{const t=db.transaction('d','readwrite');v==null?t.objectStore('d').delete(k):t.objectStore('d').put(v,k);t.oncomplete=res;t.onerror=()=>rej(t.error)});return true}catch(e){return false}}
+async function rdGet(k){let a=null,b=null;try{const db=await rdIDB();a=await new Promise((res,rej)=>{const q=db.transaction('d').objectStore('d').get(k);q.onsuccess=()=>res(q.result||null);q.onerror=()=>rej(q.error)})}catch(e){}try{b=JSON.parse(localStorage.getItem(k+'_p')||'null')}catch(e){}if(a&&b)return(b.t||0)>(a.t||0)?b:a;return a||b}
+function rdMeta(){try{return JSON.parse(localStorage.getItem(RDK())||'null')}catch(e){return null}}
+const RDN={day:'تقرير يوم',trip:'تقرير رحلة',honor:'تقرير تكريم',maeen:'تقرير مَعين القيم'};
+function rdTitle(d){return(RDN[d.kind]||'تقرير')+(d.kind==='trip'&&(d.dest||'').trim()?' «'+d.dest.trim()+'»':'')}
+function rdPack(){if(!RDF.includes(S.view)||!S.draft||!S.draft.kind)return null;return{d:JSON.parse(JSON.stringify(S.draft)),v:S.view,t:Date.now()}}
+function rdNow(sync){const P=rdPack();if(!P)return;const k=RDK();try{localStorage.setItem(k,JSON.stringify({kind:P.d.kind,t:P.t,ed:!!P.d._edit,ttl:rdTitle(P.d)}))}catch(e){}
+ if(sync){try{localStorage.setItem(k+'_p',JSON.stringify(P))}catch(e){}}rdPut(k,P).then(ok=>{if(!ok){try{localStorage.setItem(k+'_p',JSON.stringify(P))}catch(e){}}})}
+function rdSave(){if(!RDF.includes(S.view)||!S.draft||!S.draft.kind)return;clearTimeout(rdT);rdT=setTimeout(()=>rdNow(),350)}
+function rdClear(){clearTimeout(rdT);const k=RDK();try{localStorage.removeItem(k);localStorage.removeItem(k+'_p')}catch(e){}rdPut(k,null)}
+function rdWhen(t){const d=new Date(t);const td=today();const ds=new Date(t-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);const hm=tmLab(tpHH(d.getHours()*60+d.getMinutes()));return ds===td?'اليوم الساعة '+hm:fmtDate(ds,1)+' الساعة '+hm}
+function rdAsk(next){const m=rdMeta();if(!m)return false;document.querySelectorAll('.cfm').forEach(x=>x.remove());const el=document.createElement('div');el.className='cfm';
+ el.innerHTML=`<div class="cfm-bg" data-act="cfmno"></div><div class="cfm-b"><p>📝 عندك ${esc(m.ttl||'تقرير')} لم يُحفظ${m.ed?' (تعديل)':''}، آخر تغيير ${esc(rdWhen(m.t))}.<br><b>تكمله؟</b></p><div class="cfm-a v3"><button class="btn g" data-act="rdgo">أكمل التقرير</button><button class="btn d" data-act="rddel" data-k="${next||''}">احذف المسودة${next?' وابدأ جديدًا':''}</button><button class="btn l" data-act="cfmno">لاحقًا</button></div></div>`;document.body.appendChild(el);return true}
+async function rdAct(a,D){if(a==='rdgo'){closeCfm();const P=await rdGet(RDK());if(!P||!P.d){toast('لم أجد المسودة');rdClear();return true}S.draft=P.d;go(P.v||P.d.kind);toast('أكملت من المسودة المحفوظة');return true}
+ if(a==='rddel'){closeCfm();rdClear();toast('حُذفت المسودة');if(D.k){S.draft=newDraft(D.k);go(D.k)}return true}return false}
+function rdHomeAsk(){if(S.view!=='home'||S.rdAsked||document.querySelector('.cfm'))return;const u=me();if(!u||u.role!=='sup')return;S.rdAsked=true;if(rdMeta())setTimeout(()=>{if(S.view==='home')rdAsk()},400)}
+window.addEventListener('pagehide',()=>rdNow(true));document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')rdNow(true)});
+window.addEventListener('beforeunload',e=>{if(RDF.includes(S.view)&&S.draft&&S.draft.kind){rdNow(true);e.preventDefault();e.returnValue='';return''}});
+function mnavGo(D){if(D.sw)return go('roles',{},true);if(D.v){S.tab=D.v;S.hist=[];return go('home',{},true)}return go(D.to)}
 function closeCfm(){document.querySelectorAll('.cfm').forEach(x=>x.remove())}
 window.addEventListener('popstate',()=>{HSTEP=Math.max(0,HSTEP-1);if(S.skipPop){S.skipPop=false;return}if(S.modal&&S.modalH){S.modal=null;S.modalH=false;rerender();return}if(document.querySelector('.cfm')){closeCfm()}
  if(DIRTY()){try{history.pushState({tz:1},'');HSTEP++}catch(e){}askConfirm(...DMSG());return}
@@ -4072,7 +4096,7 @@ function loadView(){try{const o=JSON.parse(sessionStorage.getItem('tz_view')||'n
 function render(){if(S.pendJoin&&MODE!=='loading'){S.draft={_k:'join',code:S.pendJoin,name:'',phone:'',email:'',pw:'',pw2:''};S.pendJoin=null;S.view='join';S.param={}}
  if(S.view!=='public'&&!S.acc&&GAS&&TOK&&!LOADED.a&&savedAcc()){document.getElementById('app').innerHTML=`<div class="resume"><img src="${LOGO.w}" alt="وتزوّدوا">${dhikrBox()}</div>`;return}
  if(!S.acc&&!PUBLIC.includes(S.view))S.view='login';if(S.acc&&!FREE.includes(S.view)&&!PUBLIC.includes(S.view)&&!me())S.view='roles';const V={myacc:vMyAcc,members:vMembers,notes:vNotes,forgot:vForgot,join:vJoin,login:vLogin,signup:vSignup,home:vHome,groupset:vGroupSet,newkind:vNewKind,day:vDayForm,trip:vTripForm,honor:vHonorForm,maeen:vMaeenForm,open:vOpen,prog:vProg,domains:vDomains,help:vHelp,domorder:vOrder,dompub:vPub,bulk:vBulk,domrebuild:vRebuild,domain:vDomain,signin:vSignin,adminsetup:vAdminSetup,claim:vClaim,roles:vRoles,addgroup:vAddGroup,hved:vHvEdit,extrep:vExtRep,public:vPublic,adminrep:vAdmin,accounts:vAdmin,domrep:vDomRep,admin:vAdmin,admingroup:vAdminGroup,share:vShare,jadwal:vJadwal,plansum:vPlanSum,bulletin:vBulletin,planadmin:vPlanAdmin,taqweem:vTaqweem,maeencur:vMaeenCur,mueen:vMueen};
- let h;try{h=(V[S.view]||vLogin)()}catch(err){console.error(err);const u=me();S.view=u?(u.role==='admin'?'admin':'home'):'login';S.param={};h=V[S.view]()}saveView();h=gnav(h);if(S.view!=='home'&&S.modal)h+=S.modal;if(S.lb)h+=lbHtml();document.getElementById('app').innerHTML=h;document.documentElement.classList.toggle('mopen',!!document.querySelector('.modal')||!!S.lb);document.documentElement.classList.toggle('hasgnav',!!document.querySelector('.bnav'));if(typeof maybeTour==='function')maybeTour();if(typeof enhanceSel==='function')enhanceSel();
+ let h;try{h=(V[S.view]||vLogin)()}catch(err){console.error(err);const u=me();S.view=u?(u.role==='admin'?'admin':'home'):'login';S.param={};h=V[S.view]()}saveView();h=gnav(h);if(S.view!=='home'&&S.modal)h+=S.modal;if(S.lb)h+=lbHtml();document.getElementById('app').innerHTML=h;document.documentElement.classList.toggle('mopen',!!document.querySelector('.modal')||!!S.lb);document.documentElement.classList.toggle('hasgnav',!!document.querySelector('.bnav'));if(typeof maybeTour==='function')maybeTour();if(typeof enhanceSel==='function')enhanceSel();rdSave();document.documentElement.classList.toggle('noptr',FORMS.includes(S.view));rdHomeAsk();
  if(S.focus!=null&&FORMS.includes(S.view)){const f=S.focus;S.focus=null;setTimeout(()=>{const its=document.querySelectorAll('.it');its[f]&&its[f].scrollIntoView({block:'start'})},40)}
 }
 function rerender(){const y=window.scrollY;const sh=document.querySelector('.modal .sheet');const sy=sh?sh.scrollTop:0;render();window.scrollTo(0,y);const s2=document.querySelector('.modal .sheet');if(s2&&sy)s2.scrollTop=sy}
@@ -5319,7 +5343,9 @@ document.addEventListener('click',async e=>{
  if(el.tagName==='A')e.preventDefault();
  if(a==='cardprint'){cardPrint();return}if(a==='cpmode'){S.cp.m=D.v;cpSheet();return}if(a==='cpsec'){S.cp.sec[D.v]=S.cp.sec[D.v]?0:1;cpSheet();return}if(a==='cpgo'){cpRun();return}if(a.startsWith('pj')&&typeof pjAct==='function'&&/^(pjopen|pjsrc|pjshow|pjnew|pjcopy|pjapply|pjprint|pjdl|pjai|pcclear|pcprint)$/.test(a)){pjAct(a,D);return}if(a==='supt'){supTog(D.v);return}if(a==='supadd'){supAdd();return}if(a==='supdel'){supDel(D.v);return}if(a==='edsheet'){try{localStorage.setItem('tz_hkhint','1')}catch(x){}edSheet();return}if(a==='hktog'){hkTog();return}if(a==='hkhintx'){hkHintX();return}if(a==='rbnotex'){rbNoteX(D.k);return}if(a==='menu'){openMenu();return}if(a==='closemenu'){closeMenu();return}
  if(el.closest('.drw'))closeMenu();
- if(a==='mnav'){if(D.sw)return go('roles',{},true);if(D.v){S.tab=D.v;S.hist=[];return go('home',{},true)}return go(D.to)}
+ if(a==='mnav'){if(DIRTY()&&RDF.includes(S.view)){S.pendNav={sw:D.sw,v:D.v,to:D.to};askConfirm(...DMSG());return}return mnavGo(D)}
+ if(a==='cfmno')S.pendNav=null;if(a==='saverep'&&document.querySelector('.cfm')){closeCfm();S.pendNav=null}
+ if(await rdAct(a,D))return;
  if(a==='ntopen'){ntOpen();return}if(a==='ntty'){S.ntTy=D.v;S.modal=ntSheet();rerender();return}if(a==='ntsend'){ntSend();return}if(a==='ntf'){S.ntF=D.v;rerender();return}if(a==='ntread'){ntRead(D.id,D.v==='1');return}
  if(a==='hladd'){hlAdd();return}if(a==='hldel'){const d=S.draft;if(d&&d.hl){d.hl.splice(+D.i,1);rerender()}return}
  if(a==='addph'||(el.tagName==='INPUT'&&el.type!=='checkbox'))return;
@@ -5353,7 +5379,7 @@ document.addEventListener('click',async e=>{
  case'hdclr':{const k=String(D.k||'').split('|')[1];if(S.af&&k)S.af[k]='';rerender()}break;
  case'go':S.draft=null;go(D.to,{id:D.id,st:D.st,n:D.n});break;
  case'back':if(DIRTY()){askConfirm(...DMSG());break}if(HSTEP>0)history.back();else goBack();break;
- case'leaveform':closeCfm();if(window.UPLOADING){window.UPLOADING=false;upBannerOff()}S.draft=null;S.ordDirty=false;S.ordD=null;S.pubDirty=false;S.pubD=null;if(HSTEP>0)history.back();else goBack();break;
+ case'leaveform':closeCfm();if(RDF.includes(S.view))rdClear();if(S.pendNav){const N=S.pendNav;S.pendNav=null;S.draft=null;mnavGo(N);break}if(window.UPLOADING){window.UPLOADING=false;upBannerOff()}S.draft=null;S.ordDirty=false;S.ordD=null;S.pubDirty=false;S.pubD=null;if(HSTEP>0)history.back();else goBack();break;
  case'cfmno':closeCfm();break;
  case'tab':S.tab=D.v;rerender();break;
  case'sub':S.sub=D.v;rerender();break;
@@ -5373,7 +5399,7 @@ document.addEventListener('click',async e=>{
  case'openmulti':S.modal=multiSheet(D.path,JSON.parse(D.opts),D.ttl);rerender();break;
  case'prog':go('prog',{id:D.id,i:+D.i});break;
  case'editat':{const r=DB.reports.find(x=>x.id===D.id);S.draft=Object.assign(JSON.parse(JSON.stringify(r)),{_edit:r.id});S.focus=D.i!=null&&D.i!==''?+D.i:null;go(r.kind)}break;
- case'newrep':S.draft=newDraft(D.k);go(D.k);break;
+ case'newrep':if(rdAsk(D.k))break;S.draft=newDraft(D.k);go(D.k);break;
 
  case'delitem':getP(D.base).splice(+D.i,1);rerender();break;
  case'pick':{const it=getP(D.path);const k=+D.k;it.ref=k;const g=myGroup();const t=TYPES[it.type];
@@ -5446,7 +5472,7 @@ document.addEventListener('change',async e=>{const el=e.target;
  if(el.dataset.bind&&el.dataset.rr){setP(el.dataset.bind,el.value);rerender()}
  if(el.dataset.bind&&el.dataset.num&&!el.dataset.rr){setP(el.dataset.bind,+String(el.value).replace(/[٠-٩]/g,c=>AR.indexOf(c))||0);rerender()}
  if(el.dataset.rec){DB.recs[el.dataset.rec]=el.value;(await saveRec(el.dataset.rec,el.value))&&toast('حُفظت التوصيات')}});
-document.addEventListener('input',e=>{const el=e.target;if(impactInput(el))return;if(el.dataset.gdel!=null){S.gdel=el.value;return}
+document.addEventListener('input',e=>{const el=e.target;rdSave();if(impactInput(el))return;if(el.dataset.gdel!=null){S.gdel=el.value;return}
  if(el.dataset.ed!=null&&S.ed){S.ed.item[el.dataset.ed]=el.value;return}
  if(el.dataset.edf!=null&&S.ed){const k=el.dataset.edf;if(S.ed.key==='zad')S.ed.val[+k]=el.value.split('\n').map(x=>x.trim()).filter(Boolean);else if(S.ed.key==='goal')S.ed.val=el.value;else S.ed.val[k]=el.value;return}if(el.dataset.bind&&!el.dataset.rr){let v=el.value;if(el.dataset.num)v=+String(v).replace(/[٠-٩]/g,c=>AR.indexOf(c))||0;setP(el.dataset.bind,v)}});
 document.addEventListener('keydown',e=>{if(!S.lb)return;if(e.key==='Escape'){S.lb=null;rerender()}});
@@ -5480,7 +5506,7 @@ async function saveRep(){const d=S.draft;const g=myGroup();
  if(d.kind==='maeen'){if(!(+d.n>0)){toast('اكتب عدد طلاب هذا الصف');return}for(const k in MSEC)if(lvSum(d.secs[k].lv)!==+d.n){toast('توزيع الطلاب في «'+MSEC[k]+'» لا يساوي عدد طلاب الصف');return}}
  const r=JSON.parse(JSON.stringify(d));const id=r._edit;delete r._edit;S.focus=null;
  if(id){r.id=id;const i=DB.reports.findIndex(x=>x.id===id);DB.reports[i]=Object.assign(DB.reports[i],r)}else{r.id=uid();r.created=Date.now();DB.reports.push(r)}
- if(!(await saveReport(r)))return;S.draft=null;toast('حُفظ التقرير');go('open',{id:r.id},true)}
+ if(!(await saveReport(r)))return;rdClear();S.draft=null;toast('حُفظ التقرير');go('open',{id:r.id},true)}
 function excel(){const rs=filtered();const groups=DB.groups.filter(g=>(!S.af.stage||g.stage===S.af.stage)&&(!S.af.group||g.id===S.af.group));
  const head=['المجموعة','المرحلة','عدد الطلاب','أيام التنفيذ','لقاء معرفي','لقاء مهاري','لقاء تربوي','البرنامج الطلابي','كلمات بعد الصلاة','مشاريع الأسبوع','المسابقات','قدم','طائرة','سباحة','ألعاب ذكاء','البرامج النوعية','مجموع حضور البرامج','الرحلات','المكرَّمون','أتمّوا القرآن','أتمّوا الحديث','أتمّوا السيرة'];
  const rows=groups.map(g=>{const gr=rs.filter(r=>r.groupId===g.id);const gd=gr.filter(r=>r.kind==='day'&&!r.noSession);const items=collect([...gd,...gr.filter(r=>r.kind==='trip')]);const{c,mt,sp}=countTypes(items);const MS=gr.filter(r=>r.kind==='maeen');const mf=k=>MS.reduce((a,r)=>a+(+r.secs[k].lv.full||0),0);
