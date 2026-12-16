@@ -1161,6 +1161,20 @@ td.jdwc[data-act] b::after{content:' ‹';color:var(--mut);font-weight:400}
 .mbp{display:flex;flex-wrap:wrap;gap:2px 14px;margin:6px 46px 0 0}.mbp .chk{padding:4px 0;font-size:13.5px}
 .mba{display:flex;flex-wrap:wrap;gap:6px;margin:8px 46px 0 0}.mba:empty{display:none}.mba .red{color:#a3261b;border-color:#efc9c4}
 .invc{font:700 34px/1.2 ui-monospace,Menlo,monospace;letter-spacing:8px;text-align:center;color:var(--navy);background:#f2f7fb;border:1.5px dashed #9cc0dc;border-radius:14px;padding:12px;margin:10px 0}
+.tpseg{display:flex;gap:4px;background:#eef2f6;border-radius:12px;padding:4px}.tpseg button{flex:1;border:0;background:none;padding:9px 4px;border-radius:9px;font:inherit;font-size:13.5px;font-weight:700;color:var(--mut);cursor:pointer}.tpseg button.on{background:#fff;color:var(--navy);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.tpday{margin-bottom:14px;border-radius:14px;transition:background .15s}.tpdh{font-weight:800;color:var(--navy);margin:4px 2px 8px;font-size:15px}.tpdh small{color:var(--mut);font-weight:600;margin-inline-start:6px}
+.tpr{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:8px;margin-bottom:8px}.tprh{display:flex;align-items:center;gap:6px}.tprh .in{margin:0}.tprh .selw{flex:0 0 112px;width:112px}.tptm{width:100%!important;padding-inline:6px}.tprh .tpn{flex:1 1 0;width:1%!important;min-width:0}
+.tph{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;font-size:19px;color:var(--mut);padding:6px 4px;flex-shrink:0}
+.tpx{border:0;background:none;color:#b3434a;font-size:16px;padding:6px;cursor:pointer;flex-shrink:0}
+.tphrw{display:flex;align-items:center;gap:8px;margin-top:6px}.tphrw .in{width:140px;margin:0}
+.tpch{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.tpch button{border:1px solid var(--line);background:#f7f9fb;border-radius:16px;padding:5px 11px;font:inherit;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer}
+.tpm{margin-top:6px;font-size:13px}.tpmo{border-top:1px dashed var(--line);margin-top:8px;padding-top:2px}
+.tpghost{position:fixed;z-index:999;pointer-events:none;opacity:.92;box-shadow:0 10px 26px rgba(0,0,0,.22)}.tpsrc{opacity:.35}.tpr.tpov{box-shadow:0 -3px 0 var(--green)}.tpr.tpova{box-shadow:0 3px 0 var(--green)}.tpday.tpova{background:#eaf5f0}
+.tpbdg{background:var(--goldL);color:#7a5210;font-size:11.5px}
+.phall{display:block;margin-top:6px;font-size:13px}
+.tpldh{font-weight:800;color:var(--navy);margin:10px 0 6px}.tplw{border-inline-start:3px solid var(--gdL,#f3e3bd);margin-inline-start:6px}
+.tpl{display:grid;grid-template-columns:74px 1fr;gap:8px;padding:8px 0 8px 0;position:relative;break-inside:avoid}.tpl::before{content:'';position:absolute;inset-inline-start:-7.5px;top:14px;width:12px;height:12px;border-radius:50%;background:#e0b25c;border:2px solid #fff}
+.tplt{font-weight:800;color:#9a6d12;font-size:13.5px;padding-inline-start:12px;padding-top:2px}.tplb .tt{font-weight:700}.tplb .th{margin-top:6px;max-width:320px}.tplk{background:var(--tlL,#e3f2ef);color:var(--tl,#1f6f5c);border-radius:8px;padding:1px 7px}
 </style>
 <style>
 .czg{align-items:start}.czc{display:flex;flex-direction:column;gap:8px;min-width:0}
@@ -1297,8 +1311,8 @@ window.addEventListener('popstate',()=>{HSTEP=Math.max(0,HSTEP-1);if(S.skipPop){
 function goBack(fallback){S.modal=null;let p;while((p=S.hist.pop())){if(FORMS.includes(p.view))continue;if(p.view==='login')continue;S.view=p.view;S.param=p.param;S.draft=null;render();window.scrollTo(0,0);return}S.draft=null;const u=me();go(fallback||(u&&u.role==='admin'?'admin':'home'),{},true)}
 function toast(t){document.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2400)}
 // ---------- photos ----------
-function compressBlob(file){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const M=1920;let w=im.width,h=im.height;if(w>M||h>M){const k=M/Math.max(w,h);w=Math.round(w*k);h=Math.round(h*k)}
- const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);c.toBlob(b=>res(b),'image/jpeg',.85)};im.onerror=()=>res(null);im.src=r.result};r.readAsDataURL(file)})}
+function compressBlob(file){const big=['trip','honor'].includes(S.view);return new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const M=big?1600:1920;let w=im.width,h=im.height;if(w>M||h>M){const k=M/Math.max(w,h);w=Math.round(w*k);h=Math.round(h*k)}
+ const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);c.toBlob(b=>res(b),'image/jpeg',big?.8:.85)};im.onerror=()=>res(null);im.src=r.result};r.readAsDataURL(file)})}
 const TFOLD={meet:'اللقاءات والدورات',student:'البرنامج الطلابي',word:'كلمات بعد الصلاة',proj:'المشاريع',contest:'المسابقات',sport:'الرياضي',special:'البرامج النوعية'};
 // مسار الصورة في أرشيف Drive: المجموعة / الفصل / الميادين / الميدان / الصور / النوع، ونسخة في صور الفصل حسب النوع
 function archMeta(g,d,it,k){if(!g||!d)return null;const T=termLabel(d.term||g.term);const date=(d.date||d.from||today());
@@ -1307,12 +1321,12 @@ function archMeta(g,d,it,k){if(!g||!d)return null;const T=termLabel(d.term||g.te
  if(d.kind==='day'&&it){const tf=TFOLD[it.type]||'أخرى';const dn=d.domain?domName(g.stage,d.domain):'بلا ميدان';const ttl=it.type==='sport'?oth(it.sports,it.sportOther).join('، '):(it.title||TYPES[it.type].n);
   return{gid:g.id,path:[g.name,T,'الميادين',dn,'الصور',tf],copy:[g.name,T,'صور الفصل حسب النوع',tf],name:`${date} — ${ttl} — ${k}.jpg`}}
  return{gid:g.id,path:[g.name,T,'صور أخرى'],name:`${date} — ${k}.jpg`}}
-function metaForPath(path,k){try{if(S.view==='bulk')return bulkMeta(path,k);const d=S.draft;const g=myGroup();const m=path.match(/(?:^|\.)items\.(\d+)\.photos$/);const it=m?d.items[+m[1]]:null;return archMeta(g,d,it,k)}catch(e){return null}}
+function metaForPath(path,k){try{if(S.view==='bulk')return bulkMeta(path,k);const d=S.draft;const g=myGroup();const m=path.match(/(?:^|\.)items\.(\d+)\.photos$/);const m2=path.match(/(?:^|\.)prog\.(\d+)\.photos$/);const it=m?d.items[+m[1]]:m2&&d.prog&&d.prog[+m2[1]]?{title:d.prog[+m2[1]].name}:null;return archMeta(g,d,it,k)}catch(e){return null}}
 async function photoFromFile(f,meta){if(MODE==='cloud'&&ASSETS){const b=await compressBlob(f);if(!b)return null;const a=await ASSETS.upload(b,meta);return a.url||('/_blob/'+a.id)}return compress(f)}
 function compress(file){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const M=900;let w=im.width,h=im.height;if(w>M||h>M){const k=M/Math.max(w,h);w=Math.round(w*k);h=Math.round(h*k)}
  const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);res(c.toDataURL('image/jpeg',.62))};im.onerror=()=>res(null);im.src=r.result};r.readAsDataURL(file)})}
 function photosEditor(path,arr,opt){arr=arr||[];const lim=phLimit(path);opt=opt||{};const star=opt.star||(lim.star&&path==='photos'?'pick':null);const pick=opt.pick||(star?getP(star)||[]:[]);const max=opt.max||lim.max;
- return `<div class="ph">${arr.map((p,i)=>`<div class="p ${star&&pick.includes(i)?'st':''}"><img src="${p}" alt="">${star?`<button class="sb" data-act="phstar" data-pp="${star}" data-i="${i}" aria-label="اختيار للتقرير">${pick.includes(i)?'★':'☆'}</button>`:''}<button data-act="delph" data-path="${path}" data-i="${i}" ${star?`data-pp="${star}"`:''}>✕</button></div>`).join('')}${arr.length<max?`<label class="addp"><span>🖼️</span>من الصور<input type="file" accept="image/*" multiple hidden data-act="addph" data-path="${path}"></label><label class="addp"><span>📷</span>تصوير<input type="file" accept="image/*" capture="environment" hidden data-act="addph" data-path="${path}"></label>`:''}</div><div class="phhint">${star?`الحد الأعلى ${an(max)} صورة، ويمكن رفع أقل. اختر بالنجمة ⭐ أربعًا تظهر في التقرير (${an(Math.min(pick.length,4))} من ٤)`:`حتى ${an(max)} صور، بالعرض`}${arr.length?`، ${an(arr.length)} مرفوعة`:''}</div>`}
+ return `<div class="ph">${arr.map((p,i)=>`<div class="p ${star&&pick.includes(i)?'st':''}"><img src="${p}" alt="">${star?`<button class="sb" data-act="phstar" data-pp="${star}" data-i="${i}" aria-label="اختيار للتقرير">${pick.includes(i)?'★':'☆'}</button>`:''}<button data-act="delph" data-path="${path}" data-i="${i}" ${star?`data-pp="${star}"`:''}>✕</button></div>`).join('')}${arr.length<max?`<label class="addp"><span>🖼️</span>من الصور<input type="file" accept="image/*" multiple hidden data-act="addph" data-path="${path}"></label><label class="addp"><span>📷</span>تصوير<input type="file" accept="image/*" capture="environment" hidden data-act="addph" data-path="${path}"></label>`:''}</div><div class="phhint">${star?`الحد الأعلى ${an(max)} صورة، ويمكن رفع أقل. اختر بالنجمة ⭐ أربعًا تظهر أولًا في التقرير (${an(Math.min(pick.length,4))} من ٤)`:`حتى ${an(max)} صور، بالعرض`}${arr.length?`، ${an(arr.length)} مرفوعة`:''}</div>`}
 const getP=(path)=>path.split('.').reduce((o,k)=>o==null?o:o[k],S.draft);
 function setP(path,v){const ks=path.split('.');let o=S.draft;for(let i=0;i<ks.length-1;i++){if(o[ks[i]]==null)o[ks[i]]={};o=o[ks[i]]}o[ks[ks.length-1]]=v}
 function selF(path,opts,val,ph,otherPath,act){const o=opts.map(x=>Array.isArray(x)?x:[x,x]);
@@ -1362,7 +1376,7 @@ function vSignup(){const d=S.draft||(S.draft={name:'',gname:'',stage:'mid',grade
  <button class="btn g w" style="margin-top:16px" data-act="signup">إنشاء الحساب والمجموعة</button></div></div>`}
 function groupReports(gid){return DB.reports.filter(r=>r.groupId===gid)}
 function rTitle(r){const g=G(r.groupId);if(r.kind==='day')return r.noSession?'لم يُعقد البرنامج':`تقرير يوم — ${domName(g.stage,r.domain)}`;if(r.kind==='trip')return `رحلة: ${r.dest||''}`;if(r.kind==='honor')return `تكريم: ${oth1(r.reason,r.reasonOther)}`;return `مَعين القيم — ${SEMS[r.sem]} — ${GRADES[g.stage][(r.grade||1)-1]}`}
-function rSub(r){if(r.kind==='day')return fmtDate(r.date,1)+(r.noSession?` — ${r.noSession}`:` — ${an(r.items.length)} برامج`);if(r.kind==='trip')return fmtDate(r.from,1);if(r.kind==='honor')return fmtDate(r.date,1)+` — ${an(r.count)} مكرَّمين`;return termLabel(r.term)}
+function rSub(r){if(r.kind==='day')return fmtDate(r.date,1)+(r.noSession?` — ${r.noSession}`:` — ${an(r.items.length)} برامج`);if(r.kind==='trip')return fmtDate(r.from,1)+(tripType(r)==='dom'?'':' — '+tripSub(r));if(r.kind==='honor')return fmtDate(r.date,1)+` — ${an(r.count)} مكرَّمين`;return termLabel(r.term)}
 function nL(n,a,b,c){n=+n||0;const m=n%100;return m>=3&&m<=10?b:(n>10&&c?c:a)}
 const KIC={day:'📝',trip:'🚌',honor:'🎖️',maeen:'📖'};
 const rDate=r=>r.date||r.from||'0000';
@@ -1433,17 +1447,98 @@ function vDayForm(){const g=myGroup();const d=S.draft;jdPrefill(g,d);if(d.att==n
  ${addChips('items')}<p class="sm mut" style="margin:6px 2px 14px">${d.items.length?'أضف البرنامج التالي، ويمكن إضافة النوع نفسه أكثر من مرة':'اختر أول برنامج نُفّذ اليوم'}</p>
  <button class="btn l s" data-act="set" data-path="noSession" data-v="" data-rr="1">لم يُعقد البرنامج اليوم؟</button>`}
  <div class="acts"><button class="btn g grow" data-act="saverep">حفظ التقرير</button>${d._edit?`<button class="btn d" data-act="delrep">حذف</button>`:''}</div></div>`}
-function vTripForm(){const g=myGroup();const d=S.draft;
- return `${appBar('تقرير رحلة',g.name,'home')}<div class="wrap"><div class="card">
- <label class="f" style="margin-top:0">الميدان</label>${domSel(g.stage,d.domain,'setdomd')}
+// ---- تقرير الرحلة: نوعها، وبرنامجها فقرات بالوقت والأيام ----
+const TPT=[['dom','تابعة لميدان'],['topic','موضوع آخر'],['fun','ترفيهية']];
+const TSLOT=[['ص','صباحًا',540],['ظ','ظهرًا',750],['ع','عصرًا',930],['م','مغربًا',1080],['ش','عشاءً',1170]];
+const TPCH=['جولة','زيارة','كلمة','كرة','مسابقة','وجبة','استراحة'];
+const DAYN=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع'];
+const tpNew=(day,tm)=>({day,tm:tm||'',name:'',presenter:'',att:null,photos:[],note:'',link:null});
+function tmMin(t){const s=TSLOT.find(x=>x[0]===t);if(s)return s[2];const m=/^(\d{1,2}):(\d{2})$/.exec(t||'');return m?(+m[1])*60+(+m[2]):9999}
+function tmLab(t){const s=TSLOT.find(x=>x[0]===t);if(s)return s[1];const m=/^(\d{1,2}):(\d{2})$/.exec(t||'');if(!m)return'';let h=+m[1];const pm=h>=12;h=h%12||12;return an(h)+':'+an(m[2])+(pm?' م':' ص')}
+const tpHH=x=>String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0');
+function tpNext(t){if(/^\d/.test(t||''))return tpHH(Math.min(23*60+30,tmMin(t)+60));return t||'ص'}
+function tripDays(d){if(!d.from||!d.to)return 1;const n=Math.round((Date.parse(d.to)-Date.parse(d.from))/864e5)+1;return Math.max(1,Math.min(7,n||1))}
+function tpDate(from,k){const x=new Date(from+'T12:00:00');x.setDate(x.getDate()+k-1);return x.toISOString().slice(0,10)}
+const tripType=r=>r.ttype||'dom';
+function tripSub(r,st){const t=tripType(r);if(t==='topic')return 'موضوع: '+(r.topic||'');if(t==='fun')return 'رحلة ترفيهية';return 'ميدان '+domName(st||(G(r.groupId)||{}).stage,r.domain)}
+function tripTypes(trips){const c={dom:0,topic:0,fun:0};trips.forEach(r=>c[tripType(r)]++);return TPT.filter(([k])=>c[k]).map(([k,l])=>`${l} ${an(c[k])}`).join('، ')}
+function tripPhs(r){return[...(r.photos||[]),...(r.prog||[]).flatMap(p=>p.photos||[]),...(r.items||[]).flatMap(it=>it.photos||[])]}
+function tpSort(d){d.prog.sort((a,b)=>(a.day-b.day)||(tmMin(a.tm)-tmMin(b.tm)))}
+// تهيئة المسودة، وتحويل الرحلة القديمة (items) إلى فقرات عند تعديلها، مع حفظ الأصل
+function tripPrep(d){if(!d.prog){const its=d.items||[];d.prog=its.map(it=>({day:1,tm:'',name:it.type==='sport'?(oth(it.sports,it.sportOther).join('، ')||'رياضة'):(it.title||(TYPES[it.type]||{}).n||''),presenter:it.presenter||'',att:it.att!=null?it.att:null,photos:it.photos||[],note:it.note||'',link:(TYPES[it.type]&&TYPES[it.type].plan&&it.ref>=0)?{d:d.domain,l:TYPES[it.type].plan,k:it.ref,t:it.title||''}:null}));if(its.length)d.itemsOld=its;d.items=[];if(!d.prog.length)d.prog=[tpNew(1,'ص')]}
+ if(!d.ttype)d.ttype='dom';if(d.topic==null)d.topic='';if(!d.pick)d.pick=[];if(d.ttype==='dom'&&!d.domain)d.domain=myGroup().domain;
+ const N=tripDays(d);d.prog.forEach(p=>{if(!(p.day>=1))p.day=1;if(p.day>N)p.day=N})}
+function tpRow(p,i,d,g,n){const P='prog.'+i;const isH=/^\d/.test(p.tm||'');
+ return `<div class="tpr" data-i="${i}"><div class="tprh"><span class="tph" aria-label="اسحب لتغيير الترتيب">☰</span>
+ <select class="in tptm" data-sact="tptm" data-i="${i}"><option value="" ${!p.tm?'selected':''} disabled>الوقت</option>${TSLOT.map(([k,l])=>`<option value="${k}" ${p.tm===k?'selected':''}>${l}</option>`).join('')}<option value="h" ${isH?'selected':''}>${isH?esc(tmLab(p.tm)):'ساعة معيّنة…'}</option></select>
+ <input class="in grow tpn" data-bind="${P}.name" value="${esc(p.name||'')}" placeholder="اسم الفقرة">
+ <button class="tpx" data-act="tpdel" data-i="${i}" aria-label="حذف الفقرة">✕</button></div>
+ ${isH?`<div class="tphrw"><span class="sm mut">الساعة</span><input type="time" class="in" data-tphr="${i}" value="${esc(p.tm)}"></div>`:''}
+ ${!(p.name||'').trim()?`<div class="tpch">${TPCH.map(c=>`<button data-act="tpchip" data-i="${i}" data-v="${c}">${c}</button>`).join('')}</div>`:''}
+ ${p.more?tpMore(p,i,d,g,n):`<button class="lnk2 tpm" data-act="tpmore" data-i="${i}">＋ الملقي، الحضور، الصور${n?'، الربط بالميدان':''}${p.presenter||(p.photos||[]).length||p.link||p.note?' ✓':''}</button>`}</div>`}
+function tpMore(p,i,d,g,n){const P='prog.'+i;const pl=n?plan(g.stage,n,g.id):null;
+ const L=pl?[['meet','اللقاءات'],['words','الكلمات'],['proj','المشاريع'],['contestL','المسابقات']].map(([l,lab])=>[(pl[l]||[]).map((x,k)=>[l+':'+k,x.title]),lab]).filter(x=>x[0].length):[];
+ const cur=p.link&&+p.link.d===+n?p.link.l+':'+p.link.k:'';
+ return `<div class="tpmo"><label class="f">الملقي أو المقدّم</label><input class="in" data-bind="${P}.presenter" value="${esc(p.presenter||'')}">
+ <label class="f">الحضور</label>${stepper(P+'.att',p.att!=null?p.att:(d.att||0),0)}
+ <label class="f">صور الفقرة</label>${photosEditor(P+'.photos',p.photos)}
+ ${L.length?`<label class="f">ربطها ببرنامج من ميدان ${esc(domName(g.stage,n))}</label><select class="in" data-sact="tplink" data-i="${i}"><option value="">بلا ربط</option>${L.map(([o,lab])=>`<optgroup label="${lab}">${o.map(([v,t])=>`<option value="${v}" ${cur===v?'selected':''}>${esc(t)}</option>`).join('')}</optgroup>`).join('')}</select>`:''}
+ ${p.link&&!cur?`<div class="sm mut" style="margin-top:6px">مربوطة بـ«${esc(p.link.t||'')}»</div>`:''}
+ <label class="f">ملاحظة</label><textarea class="in" rows="2" data-bind="${P}.note">${esc(p.note||'')}</textarea>
+ <button class="lnk2" data-act="tpless" data-i="${i}">إخفاء التفاصيل</button></div>`}
+function vTripForm(){const g=myGroup();const d=S.draft;tripPrep(d);const N=tripDays(d);const n=d.ttype==='dom'?d.domain:g.domain;
+ const seg=`<div class="tpseg">${TPT.map(([k,l])=>`<button class="${d.ttype===k?'on':''}" data-act="tptype" data-v="${k}">${l}</button>`).join('')}</div>`;
+ let prog='';for(let k=1;k<=N;k++){const rows=d.prog.map((p,i)=>[p,i]).filter(([p])=>p.day===k);
+  prog+=`<div class="tpday" data-day="${k}">${N>1?`<div class="tpdh">اليوم ${DAYN[k-1]} <small>${esc(fmtDate(tpDate(d.from,k),1))}</small></div>`:''}${rows.map(([p,i])=>tpRow(p,i,d,g,n)).join('')}<button class="btn o w s tpadd" data-act="tpadd" data-day="${k}">＋ فقرة</button></div>`}
+ return `${appBar(d._edit?'تعديل تقرير الرحلة':'تقرير رحلة',g.name,'home')}<div class="wrap"><div class="card">
+ <label class="f" style="margin-top:0">نوع الرحلة</label>${seg}
+ ${d.ttype==='dom'?`<label class="f">الميدان</label>${domSel(g.stage,d.domain,'settpdom')}`:d.ttype==='topic'?`<label class="f">الموضوع</label><input class="in" data-bind="topic" value="${esc(d.topic||'')}" placeholder="مثل: يوم رياضي، رحلة بحرية">`:`<p class="sm mut" style="margin:8px 2px 0">بلا ميدان ولا موضوع، ولك أن تربط أي فقرة بالميدان الحالي.</p>`}
  <label class="f">الوجهة</label><input class="in" data-bind="dest" value="${esc(d.dest)}">
  <label class="f">من</label>${dateF('from',d.from)}<label class="f">إلى</label>${dateF('to',d.to)}
  <label class="f">عدد الطلاب</label>${stepper('att',d.att,0)}
- <label class="f">المرافقون</label><input class="in" data-bind="companions" value="${esc(d.companions)}">
- <label class="f">صور الرحلة</label>${photosEditor('photos',d.photos)}</div>${supsF(g,d)}
- <h2 class="sh">البرامج داخل الرحلة</h2><div>${d.items.map((it,i)=>itemEditor(it,i,g,d.domain,'items')).join('')}</div>${addChips('items')}<div style="height:12px"></div>
+ <label class="f">المرافقون</label><input class="in" data-bind="companions" value="${esc(d.companions)}"></div>${supsF(g,d)}
+ <h2 class="sh">برنامج الرحلة</h2><p class="sm mut" style="margin:-4px 2px 10px">سطر لكل فقرة: الوقت ثم الاسم. تترتب بالوقت، واسحب ☰ لتغيير الترتيب.</p>
+ ${prog}
+ <div class="card"><label class="f" style="margin-top:0">صور الرحلة</label>${photosEditor('photos',d.photos)}</div>
  <div class="card"><label class="f" style="margin-top:0">الإيجابيات والتوصيات</label><textarea class="in" data-bind="rec">${esc(d.rec)}</textarea></div>
  <div class="acts"><button class="btn g grow" data-act="saverep">حفظ التقرير</button>${d._edit?`<button class="btn d" data-act="delrep">حذف</button>`:''}</div></div>`}
+function tripAct(a,D){const d=S.draft;if(!d||d.kind!=='trip'||S.view!=='trip')return false;switch(a){
+ case'tptype':d.ttype=D.v;if(D.v==='dom'&&!d.domain)d.domain=myGroup().domain;rerender();return true;
+ case'tpadd':{const k=+D.day;const L=d.prog.filter(p=>p.day===k);const last=L[L.length-1];const np=tpNew(k,last?tpNext(last.tm):'ص');const at=last?d.prog.indexOf(last)+1:d.prog.filter(p=>p.day<k).length;d.prog.splice(at,0,np);rerender();setTimeout(()=>{const el=document.querySelector(`.tpr[data-i="${at}"]`);el&&el.scrollIntoView({behavior:'smooth',block:'center'})},30);return true}
+ case'tpdel':d.prog.splice(+D.i,1);rerender();return true;
+ case'tpchip':d.prog[+D.i].name=D.v;rerender();return true;
+ case'tpmore':{const p=d.prog[+D.i];p.more=1;if(p.att==null)p.att=d.att!=null?d.att:myGroup().students;rerender();return true}
+ case'tpless':delete d.prog[+D.i].more;rerender();return true;
+ }return false}
+function tripSact(el){const d=S.draft;const D=el.dataset,v=el.value;if(!d||d.kind!=='trip')return false;
+ if(D.sact==='settpdom'){d.domain=+v;rerender();return true}
+ if(D.sact==='tptm'){const p=d.prog[+D.i];if(v==='h'){p.tm=tpHH(Math.min(23*60,TSLOT.find(x=>x[0]===p.tm)?tmMin(p.tm):540))}else p.tm=v;tpSort(d);rerender();return true}
+ if(D.sact==='tplink'){const p=d.prog[+D.i];if(!v){p.link=null}else{const[l,k]=v.split(':');const g=myGroup();const n=d.ttype==='dom'?d.domain:g.domain;const x=((plan(g.stage,n,g.id)||{})[l]||[])[+k];p.link={d:n,l,k:+k,t:x?x.title:''};if(!(p.name||'').trim()&&x)p.name=x.title}rerender();return true}
+ return false}
+function tripHour(el){const d=S.draft;const p=d&&d.prog&&d.prog[+el.dataset.tphr];if(p&&el.value){p.tm=el.value;tpSort(d)}rerender()}
+function tripCheck(d){if(d.ttype==='topic'&&!(d.topic||'').trim()){toast('اكتب موضوع الرحلة');return false}if(d.ttype==='dom'&&!d.domain){toast('اختر ميدان الرحلة');return false}
+ d.prog=(d.prog||[]).filter(p=>(p.name||'').trim()||(p.photos||[]).length||(p.note||'').trim()||(p.presenter||'').trim());
+ if(d.prog.some(p=>!(p.name||'').trim())){toast('اكتب اسم كل فقرة في برنامج الرحلة');return false}
+ d.prog.forEach(p=>{delete p.more;p.name=p.name.trim()});if(d.ttype!=='dom')d.domain=null;return true}
+// عرض البرنامج في التقرير: خط زمني بالأيام
+function tripTL(r){const P=r.prog||[];if(!P.length)return'';const N=Math.max(1,...P.map(p=>p.day||1));
+ let h=`<div class="ds"><h3 class="o"><span>🕘 برنامج الرحلة</span><span>${an(P.length)} ${nL(P.length,'فقرة','فقرات')}</span></h3>`;
+ for(let k=1;k<=N;k++){const L=P.filter(p=>(p.day||1)===k);if(!L.length)continue;if(N>1)h+=`<div class="tpldh">اليوم ${DAYN[k-1]||an(k)} — ${esc(fmtDate(tpDate(r.from,k),1))}</div>`;
+  h+=`<div class="tplw">${L.map(p=>`<div class="tpl"><div class="tplt">${esc(tmLab(p.tm))}</div><div class="tplb"><div class="tt">${esc(p.name)}</div>${p.presenter||(p.att!=null&&+p.att!==+r.att)||p.link?`<div class="mt">${p.presenter?`<span>🎙️ ${esc(p.presenter)}</span>`:''}${p.att!=null&&+p.att!==+r.att?`<span>👥 ${an(p.att)}</span>`:''}${p.link&&p.link.t?`<span class="tplk">من الميدان: ${esc(p.link.t)}</span>`:''}</div>`:''}${p.note?`<div class="nt">${esc(p.note)}</div>`:''}${(p.photos||[]).length?phBlock(p):''}</div></div>`).join('')}</div>`}
+ return h+'</div>'}
+// سحب الفقرة من ☰
+let TPDRAG=null;
+document.addEventListener('pointerdown',e=>{const hd=e.target.closest&&e.target.closest('.tph');if(!hd||S.view!=='trip')return;e.preventDefault();const row=hd.closest('.tpr');const r=row.getBoundingClientRect();
+ const gh=row.cloneNode(true);gh.classList.add('tpghost');gh.style.width=r.width+'px';gh.style.left=r.left+'px';gh.style.top=r.top+'px';document.body.appendChild(gh);row.classList.add('tpsrc');
+ TPDRAG={i:+row.dataset.i,gh,row,dy:e.clientY-r.top,tgt:null};try{hd.setPointerCapture(e.pointerId)}catch(_){}});
+document.addEventListener('pointermove',e=>{const d=TPDRAG;if(!d)return;e.preventDefault();d.gh.style.top=(e.clientY-d.dy)+'px';document.querySelectorAll('.tpov,.tpova').forEach(x=>x.classList.remove('tpov','tpova'));
+ const el=document.elementFromPoint(e.clientX,e.clientY);const r=el&&el.closest('.tpr');const dy=el&&el.closest('.tpday');d.tgt=null;
+ if(r&&r!==d.row){const b=r.getBoundingClientRect();const af=e.clientY>b.top+b.height/2;r.classList.add(af?'tpova':'tpov');d.tgt={i:+r.dataset.i,after:af,day:+r.closest('.tpday').dataset.day}}
+ else if(dy&&!r){dy.classList.add('tpova');d.tgt={day:+dy.dataset.day,end:1}}
+ if(e.clientY<80)window.scrollBy(0,-14);else if(e.clientY>innerHeight-80)window.scrollBy(0,14)},{passive:false});
+function tpEnd(cancel){const d=TPDRAG;if(!d)return;TPDRAG=null;d.gh.remove();d.row.classList.remove('tpsrc');document.querySelectorAll('.tpov,.tpova').forEach(x=>x.classList.remove('tpov','tpova'));if(cancel||!d.tgt||!S.draft||!S.draft.prog)return;
+ const P=S.draft.prog;const p=P.splice(d.i,1)[0];p.day=d.tgt.day;let at;if(d.tgt.end){let j=-1;P.forEach((x,ix)=>{if(x.day<=p.day)j=ix});at=j+1}else{let j=d.tgt.i;if(j>d.i)j--;at=d.tgt.after?j+1:j}P.splice(at,0,p);rerender()}
+document.addEventListener('pointerup',()=>tpEnd(false));document.addEventListener('pointercancel',()=>tpEnd(true));
 function vHonorForm(){const g=myGroup();const d=S.draft;
  return `${appBar('تقرير تكريم',g.name,'home')}<div class="wrap"><div class="card">
  <label class="f" style="margin-top:0">التاريخ</label>${dateF('date',d.date)}
@@ -1470,8 +1565,11 @@ function vMaeenForm(){const g=myGroup();const d=S.draft;const cur=maeenCur(g.sta
  <div class="card"><label class="f" style="margin-top:0">الصور</label>${photosEditor('photos',d.photos)}<label class="f">ملاحظة (اختياري)</label><textarea class="in" data-bind="note">${esc(d.note)}</textarea></div>${supsF(g,d)}
  <div class="acts"><button class="btn g grow" data-act="saverep">حفظ</button></div></div>`}
 // ---------- documents ----------
-function thumbs(arr,key){if(!arr||!arr.length)return'';arr=arr.map(p=>String(p).replace(/(googleusercontent\.com\/d\/[^=]+)=w\d+$/,'$1=w600'));const n=arr.length;
- return `<div class="th">${arr.slice(0,4).map((p,i)=>`<div class="tp" data-act="lb" data-key="${key}" data-i="${i}"><img src="${p}" alt=""></div>`).join('')}</div>`}
+function thumbs(arr,key,tot){if(!arr||!arr.length)return'';arr=arr.map(p=>String(p).replace(/(googleusercontent\.com\/d\/[^=]+)=w\d+$/,'$1=w600'));const n=arr.length;const k4=Math.min(4,n);const ex=(tot||0)-k4;
+ return `<div class="th">${arr.slice(0,4).map((p,i)=>`<div class="tp" data-act="lb" data-key="${key}" data-i="${i}"><img src="${p}" alt="">${ex>0&&i===k4-1?`<span class="more">+${an(ex)}</span>`:''}</div>`).join('')}</div>${ex>0?`<button class="lnk2 noprint phall" data-act="lb" data-key="${key}" data-i="0">عرض كل الصور (${an(tot)})</button>`:''}`}
+// كل الصور: المختارة بالنجمة أولًا ثم الباقي
+function allPh(o){const a=(o&&o.photos)||[];const pk=((o&&o.pick)||[]).filter(i=>a[i]);return[...pk.map(i=>a[i]),...a.filter((x,i)=>!pk.includes(i))]}
+function phBlock(o){const key='k'+(lbc++);const A=allPh(o);LBS[key]=A;return thumbs(A.slice(0,4),key,A.length)}
 const LBS={};let lbc=0;
 function progBlock(it,date,st,r,idx){const t=TYPES[it.type];const key='k'+(lbc++);LBS[key]=repPh(it);
  const title=it.type==='sport'?oth(it.sports,it.sportOther).join('، ')||'رياضة':(it.title||t.n);
@@ -1484,12 +1582,12 @@ function rmBar(){return `<div class="rmb noprint"><button class="${RMODE==='b'?'
 function docHead(title,sub){return `${rmBar()}<div class="dh">${logosRow()}<h1>${esc(title)}</h1><div class="sub">${sub}</div></div>`}
 function tiles(arr){return `<div class="tiles">${arr.map(([v,l,c])=>`<div class="tile ${c||''}"><b>${typeof v==='number'?(v?an(v):'—'):v}</b><small>${l}</small></div>`).join('')}</div>`}
 function docActs(kind,args,canEdit,xl){return `<div class="acts noprint"><button class="btn o s" data-act="print">⬇️ تنزيل PDF</button>${xl?`<button class="btn o s" data-act="excel">📊 تنزيل Excel</button>`:''}</div>`}
-function collect(rs){const items=[];rs.forEach(r=>{if(r.kind==='day')r.items.forEach((it,i)=>items.push({it,date:r.date,r,i}));if(r.kind==='trip')r.items.forEach((it,i)=>items.push({it,date:r.from,r,i,trip:true}))});return items}
-function photoCount(rs){let n=0;rs.forEach(r=>{(r.photos||[]).length&&(n+=r.photos.length);(r.items||[]).forEach(it=>n+=(it.photos||[]).length)});return n}
+function collect(rs){const items=[];rs.forEach(r=>{if(r.kind==='day')r.items.forEach((it,i)=>items.push({it,date:r.date,r,i}));});return items}
+function photoCount(rs){let n=0;rs.forEach(r=>{(r.photos||[]).length&&(n+=r.photos.length);(r.items||[]).forEach(it=>n+=(it.photos||[]).length);(r.prog||[]).forEach(p=>n+=(p.photos||[]).length)});return n}
 function sectionsByType(items,st){return Object.entries(TYPES).map(([k,t])=>{const L=items.filter(o=>o.it.type===k);if(!L.length)return'';
  return `<div class="ds"><h3 class="${k==='meet'||k==='student'?'':'g'}"><span>${t.ic} ${t.n}</span><span>${an(L.length)}</span></h3>${L.sort((a,b)=>(a.date||'').localeCompare(b.date||'')).map(o=>progBlock(o.it,o.date,st,o.r,o.i)).join('')}</div>`}).join('')}
-function tripsSection(trips,noClick){if(!trips.length)return'';return `<div class="ds"><h3 class="o"><span>🚌 الرحلات</span><span>${an(trips.length)}</span></h3>${trips.map(r=>{const key='k'+(lbc++);LBS[key]=repPh(r);return `<div class="pr ${r.photos.length?'hasp':''} ${noClick?'':'click'}" ${noClick?'':`data-act="open" data-id="${r.id}"`}><div><div class="tt">${esc(r.dest)}</div><div class="mt"><span>🗓️ ${esc(fmtDate(r.from,1))}${r.to&&r.to!==r.from?' — '+esc(fmtDate(r.to,1)):''}</span><span>👥 ${an(r.att)}</span><span>المرافقون: ${esc(r.companions)}</span></div>${r.items.length?`<div class="mt">البرامج: ${r.items.map(i=>esc(i.title||oth(i.sports,i.sportOther).join('، ')||TYPES[i.type].n)).join('، ')}</div>`:''}${r.rec?`<div class="nt" style="margin-top:6px">${esc(r.rec)}</div>`:''}</div>${thumbs(repPh(r),key)}</div>`}).join('')}</div>`}
-function honorsSection(hs,noClick){if(!hs.length)return'';return `<div class="ds"><h3 class="r"><span>🎖️ التكريم</span><span>${an(hs.reduce((s,h)=>s+(+h.count||0),0))} مكرَّمًا</span></h3>${hs.map(r=>{const key='k'+(lbc++);LBS[key]=repPh(r);return `<div class="pr ${r.photos.length?'hasp':''} ${noClick?'':'click'}" ${noClick?'':`data-act="open" data-id="${r.id}"`}><div><div class="tt">${esc(oth1(r.reason,r.reasonOther))} — ${an(r.count)} مكرَّمين</div><div class="mt"><span>🗓️ ${esc(fmtDate(r.date,1))}</span><span>${esc(oth(r.htypes,r.htypeOther).join('، '))}</span></div>${r.names?`<div class="mt">المكرَّمون: ${esc(r.names.split('\n').filter(Boolean).join('، '))}</div>`:''}${r.note?`<div class="nt" style="margin-top:6px">${esc(r.note)}</div>`:''}</div>${thumbs(repPh(r),key)}</div>`}).join('')}</div>`}
+function tripsSection(trips,noClick){if(!trips.length)return'';return `<div class="ds"><h3 class="o"><span>🚌 الرحلات</span><span>${an(trips.length)}</span></h3>${trips.length>1?`<div class="sm mut" style="margin:-4px 2px 8px">${esc(tripTypes(trips))}</div>`:''}${trips.map(r=>{const P=r.prog||[];const names=P.length?P.map(p=>p.name).filter(Boolean):(r.items||[]).map(i=>i.title||oth(i.sports,i.sportOther).join('، ')||TYPES[i.type].n);return `<div class="pr ${r.photos.length?'hasp':''} ${noClick?'':'click'}" ${noClick?'':`data-act="open" data-id="${r.id}"`}><div><div class="tt">${esc(r.dest)} <span class="ax tpbdg">${esc(tripSub(r,G(r.groupId).stage))}</span></div><div class="mt"><span>🗓️ ${esc(fmtDate(r.from,1))}${r.to&&r.to!==r.from?' — '+esc(fmtDate(r.to,1)):''}</span><span>👥 ${an(r.att)}</span>${r.companions?`<span>المرافقون: ${esc(r.companions)}</span>`:''}</div>${names.length&&!noClick?`<div class="mt">${P.length?'البرنامج':'البرامج'}: ${names.map(esc).join('، ')}</div>`:''}${r.rec?`<div class="nt" style="margin-top:6px">${esc(r.rec)}</div>`:''}</div>${phBlock(r)}</div>`}).join('')}</div>`}
+function honorsSection(hs,noClick){if(!hs.length)return'';return `<div class="ds"><h3 class="r"><span>🎖️ التكريم</span><span>${an(hs.reduce((s,h)=>s+(+h.count||0),0))} مكرَّمًا</span></h3>${hs.map(r=>{const key='k'+(lbc++);LBS[key]=repPh(r);return `<div class="pr ${r.photos.length?'hasp':''} ${noClick?'':'click'}" ${noClick?'':`data-act="open" data-id="${r.id}"`}><div><div class="tt">${esc(oth1(r.reason,r.reasonOther))} — ${an(r.count)} مكرَّمين</div><div class="mt"><span>🗓️ ${esc(fmtDate(r.date,1))}</span><span>${esc(oth(r.htypes,r.htypeOther).join('، '))}</span></div>${r.names?`<div class="mt">المكرَّمون: ${esc(r.names.split('\n').filter(Boolean).join('، '))}</div>`:''}${r.note?`<div class="nt" style="margin-top:6px">${esc(r.note)}</div>`:''}</div>${phBlock(r)}</div>`}).join('')}</div>`}
 function recBox(key,canEdit,title){const v=DB.recs[key]||'';
  if(canEdit)return `<div class="ds"><h3><span>📝 ${title||'توصيات المشرف'}</span></h3><textarea class="in noprint" data-rec="${key}" placeholder="اكتب توصياتك وملاحظاتك هنا">${esc(v)}</textarea><div class="onlyprint" style="white-space:pre-wrap">${esc(v)}</div></div>`;
  return v?`<div class="ds"><h3><span>📝 ${title||'توصيات المشرف'}</span></h3><div style="white-space:pre-wrap">${esc(v)}</div></div>`:''}
@@ -1537,7 +1635,7 @@ function docTerm(g,term,canEdit){lbc=0;const st=g.stage;const rs=groupReports(g.
 function docReport(r,canEdit){lbc=0;const g=G(r.groupId);const st=g.stage;let body='',title='',sub='';const supL=(r.sups||[]).length?`<div class="ds"><div class="sm"><b>👥 المشرفون الحاضرون:</b> ${r.sups.map(esc).join('، ')}</div></div>`:'';
  if(r.kind==='day'){title='تقرير يوم';sub=`${esc(g.name)} — ميدان ${esc(domName(st,r.domain))} — ${esc(fmtDate(r.date))}`;
   body=r.noSession?`<div class="ds"><div class="empty">لم يُعقد البرنامج — السبب: ${esc(oth1(r.noSession,r.noSessionOther))}</div></div>`:tiles([[r.items.length,'برامج'],[Math.max(0,...r.items.map(i=>+i.att||0)),'أعلى حضور','g'],[photoCount([r]),'صورة','o']])+((r.sups||[]).length?`<div class="ds"><div class="sm"><b>👥 المشرفون الحاضرون:</b> ${r.sups.map(esc).join('، ')}</div></div>`:'')+sectionsByType(r.items.map((it,i)=>({it,r,i})),st)}
- else if(r.kind==='trip'){title='تقرير رحلة';sub=`${esc(g.name)} — ميدان ${esc(domName(st,r.domain))}`;body=tiles([[r.att,'طالبًا'],[r.items.length,'برامج داخل الرحلة','g'],[photoCount([r]),'صورة','o']])+tripsSection([r],true)+supL+(r.items.length?sectionsByType(r.items.map((it,i)=>({it,r,i})),st):'')}
+ else if(r.kind==='trip'){title='تقرير رحلة';sub=`${esc(g.name)} — ${esc(tripSub(r,st))}`;const np=(r.prog||[]).length;body=tiles([[r.att,'طالبًا'],np?[np,nL(np,'فقرة','فقرات'),'g']:[r.items.length,'برامج داخل الرحلة','g'],[photoCount([r]),'صورة','o']])+tripsSection([r],true)+supL+(np?tripTL(r):(r.items.length?sectionsByType(r.items.map((it,i)=>({it,r,i})),st):''))}
  else if(r.kind==='honor'){title='تقرير تكريم';sub=`${esc(g.name)}${r.domain?` — ميدان ${esc(domName(st,r.domain))}`:''}`;body=honorsSection([r],true)+supL}
  else{title='مَعين القيم';sub=`${esc(g.name)} — ${GRADES[st][(r.grade||1)-1]} — ${SEMS[r.sem]}`;const key='k'+(lbc++);LBS[key]=repPh(r);body=`<div class="ds">${maeenBlock(st,g.grade,r)}${thumbs(repPh(r),key)}${r.note?`<div class="nt">${esc(r.note)}</div>`:''}</div>`+supL}
  return `<div class="doc">${docHead(title,sub)}${body}<div class="df">نادي القيم الشبابي — جمعية أصالة لتعزيز القيم | صدر من منصة وتزوّدوا</div></div>${docActs('rep',r.id,canEdit?`<button class="btn s" data-act="edit" data-id="${r.id}">✏️ تعديل</button>`:'')}`}
@@ -1555,15 +1653,15 @@ function vProg(){const r=DB.reports.find(x=>x.id===S.param.id);if(!r||!r.items||
 function adminExcel(){const f=S.af;const rs=filtered();const det=RDET();
  const groups=DB.groups.filter(g=>(!f.stage||g.stage===f.stage)&&(!f.group||g.id===f.group));
  const TK=Object.keys(TYPES);const num=v=>v?v:'';
- const head=['المجموعة','المشرف','المرحلة','الطلاب','أيام التنفيذ','الميادين المنفّذة',...TK.map(k=>TYPES[k].n),'مجموع البرامج','متوسط الحضور','الرحلات','المكرَّمون','الصور'];
+ const head=['المجموعة','المشرف','المرحلة','الطلاب','أيام التنفيذ','الميادين المنفّذة',...TK.map(k=>TYPES[k].n),'مجموع البرامج','متوسط الحضور','الرحلات','أنواع الرحلات','المكرَّمون','الصور'];
  const rows=[head];const tot=new Array(head.length).fill(0);
  groups.forEach(g=>{const gr=rs.filter(r=>r.groupId===g.id);const days=gr.filter(r=>r.kind==='day'&&!r.noSession),trips=gr.filter(r=>r.kind==='trip'),hs=gr.filter(r=>r.kind==='honor');
   const items=collect([...days,...trips]);const {c}=countTypes(items);const att=items.length?Math.round(items.reduce((s,o)=>s+(+o.it.att||0),0)/items.length):0;
   const doms=[...new Set(days.map(r=>r.domain).filter(Boolean))].map(d=>domName(g.stage,d)).join('، ');
-  const row=[g.name,g.supervisor||'',STAGES[g.stage],g.students,days.length,doms,...TK.map(k=>c[k]),items.length,att,trips.length,hs.reduce((s,h)=>s+(+h.count||0),0),photoCount(gr)];
+  const row=[g.name,g.supervisor||'',STAGES[g.stage],g.students,days.length,doms,...TK.map(k=>c[k]),items.length,att,trips.length,tripTypes(trips),hs.reduce((s,h)=>s+(+h.count||0),0),photoCount(gr)];
   row.forEach((v,i)=>{if(typeof v==='number'&&i!==head.indexOf('متوسط الحضور'))tot[i]+=v});rows.push(row.map(v=>v===0?'':v))});
  if(groups.length>1){tot[0]='المجموع';tot[1]='';tot[2]='';tot[5]='';const ai=head.indexOf('متوسط الحضور');tot[ai]='';rows.push(tot.map(v=>v===0?'':v))}
- const sheets=[{name:'ملخص المجموعات',rows,widths:[22,18,14,8,10,30,...TK.map(()=>12),12,12,9,11,8]}];
+ const sheets=[{name:'ملخص المجموعات',rows,widths:[22,18,14,8,10,30,...TK.map(()=>12),12,12,9,26,11,8]}];
  if(det){const pr=[['المجموعة','التاريخ','الميدان','النوع','نوع اللقاء','العنوان','الملقي','الحضور','الصور','المحاور','القيم المعزَّزة']];
   const VC={};
   rs.filter(r=>r.kind==='day'||r.kind==='trip').sort((a,b)=>rDate(a)<rDate(b)?-1:1).forEach(r=>{const g=G(r.groupId);collect([r]).forEach(o=>{const it=o.it,t=TYPES[it.type]||{n:it.type};
@@ -2175,7 +2273,9 @@ function evSection(g,dom,term){const ev=evDoc(g,dom,term);if(!ev)return'';const 
  ${(ev.story||'').trim()?`<div class="ds"><h3 class="o"><span>🌱 قصة نجاح</span></h3><div class="story">${esc(ev.story)}</div></div>`:''}`}
 // ===== استبانة الطلاب (لكل ميدان) =====
 function domProgs(g,dom,term){const rs=DB.reports.filter(r=>r.groupId===g.id&&r.term===term&&r.domain===dom&&(r.kind==='day'||r.kind==='trip'));const out=[];
- collect(rs).forEach(o=>{const it=o.it;if(it.type==='sport')return;const t=it.title||(TYPES[it.type]||{}).n;if(t&&!out.includes(t))out.push(t)});return out.slice(0,24)}
+ collect(rs).forEach(o=>{const it=o.it;if(it.type==='sport')return;const t=it.title||(TYPES[it.type]||{}).n;if(t&&!out.includes(t))out.push(t)});
+ rs.filter(r=>r.kind==='trip').forEach(r=>(r.items||[]).forEach(it=>{if(it.type!=='sport'&&it.title&&!out.includes(it.title))out.push(it.title)}));
+ DB.reports.filter(r=>r.groupId===g.id&&r.term===term&&r.kind==='trip').forEach(r=>(r.prog||[]).forEach(p=>{const t=p.link&&+p.link.d===+dom&&p.link.t;if(t&&!out.includes(t))out.push(t)}));return out.slice(0,24)}
 function svCard(g,dom,term){const sv=pubFind('svs',g.id,term,dom);const rs=sv?resps().filter(r=>r.sid===sv.id):[];
  if(!sv)return `<div class="card sec noprint imp"><div class="sech">📋 استبانة الطلاب</div><p class="sm mut">عشرة أسئلة قصيرة يجيب عنها الطلاب من جوالاتهم دون حساب ودون ذكر أسمائهم، وتظهر نتائجها هنا وفي التقرير الخارجي.</p><button class="btn w" data-act="svnew" data-dom="${dom}">إنشاء رابط الاستبانة</button></div>`;
  return `<div class="card sec noprint imp"><div class="sech">📋 استبانة الطلاب <small class="mut" style="font-weight:400">${sv.closed?'مغلقة':'مفتوحة'}</small></div>
@@ -2212,7 +2312,7 @@ function termTools(g,term){return `<div class="imptools noprint">${svpCard(g,ter
 // ===== الحصاد: المحرر والنشر =====
 function hvGather(g,scope,dom,term){const rs=DB.reports.filter(r=>r.groupId===g.id&&r.term===term&&(scope==='term'||r.domain===dom));
  const days=rs.filter(r=>r.kind==='day'&&!r.noSession),trips=rs.filter(r=>r.kind==='trip');const items=collect([...days,...trips]);
- const photos=[];items.forEach(o=>(o.it.photos||[]).forEach(p=>photos.push(p)));trips.forEach(r=>(r.photos||[]).forEach(p=>photos.push(p)));
+ const photos=[];items.forEach(o=>(o.it.photos||[]).forEach(p=>photos.push(p)));trips.forEach(r=>tripPhs(r).forEach(p=>photos.push(p)));
  return{rs,days,trips,items,photos}}
 function vHvEdit(){const g=myGroup();const{scope,dom}=S.param;const term=g.term;const D=hvGather(g,scope,dom?+dom:null,term);
  const hv=pubs().find(d=>d.kind==='hv'&&d.groupId===g.id&&d.term===term&&d.scope===scope&&(scope==='term'||+d.domain===+dom));
@@ -2234,7 +2334,7 @@ async function hvPublish(scope,dom){const g=myGroup();const term=g.term;dom=dom?
    progs.push({tl:(TYPES[it.type]||{}).n||'',ic:(TYPES[it.type]||{}).ic||'',title,idea:it.idea||'',photos:(it.photos||[]).filter(x=>sel.has(x)).slice(0,6)})});
   return{name:domName(g.stage,n),goal:(FULL[g.stage]&&FULL[g.stage][n]&&effective(g.stage,n,g.id).goal)||'',progs:progs.slice(0,scope==='term'?6:30)}});
  const words=[];D.items.forEach(o=>{if(o.it.type==='word'&&o.it.title&&!words.includes(o.it.title))words.push(o.it.title)});
- const trips=D.trips.map(r=>({dest:r.dest||'رحلة',photos:[...(r.photos||[]),...collect([r]).flatMap(o=>o.it.photos||[])].filter(x=>sel.has(x)).slice(0,6)}));
+ const trips=D.trips.map(r=>({dest:r.dest||'رحلة',photos:tripPhs(r).filter(x=>sel.has(x)).slice(0,6)}));
  const att=D.items.map(o=>+o.it.att||0);let svp=null;
  if(scope==='term'){svp=pubFind('svp',g.id,term);if(!svp)svp=await savePub({kind:'svp',groupId:g.id,term,gname:g.name,stage:g.stage})}
  const doc=Object.assign(old||{},{kind:'hv',groupId:g.id,term,termLabel:termLabel(term),scope,domain:dom,gname:g.name,sup:g.supervisor||'',stage:STAGES[g.stage],
@@ -2573,7 +2673,7 @@ document.addEventListener('input',e=>{if(S.view==='bulk'){clearTimeout(window.BK
 function bulkMeta(path,k){const g=myGroup();const d=S.draft;const key=path.split('.').slice(1).join('.');const x=bulkList(g,d.domain).find(y=>y.key===key);if(!x)return null;
  return archMeta(g,{kind:'day',term:g.term,date:d.asg[key]||[...d.dates].sort()[0]||today(),domain:d.domain},{type:x.type,title:x.title},k)}
 // ---------- الصور: الحد، الانتقاء، النجمة، الرفع المتتابع ----------
-function phLimit(path){if(S.view==='bulk')return{max:BKMAX,star:true};if(S.view==='trip'&&path==='photos')return{max:BKMAX,star:true};return{max:DAYMAX,star:false}}
+function phLimit(path){if(S.view==='bulk')return{max:BKMAX,star:true};if((S.view==='trip'||S.view==='honor')&&path==='photos')return{max:BKMAX,star:true};return{max:DAYMAX,star:false}}
 function repPh(o){const a=(o&&o.photos)||[];const p=((o&&o.pick)||[]).filter(i=>a[i]);return p.length?p.slice(0,PICKMAX).map(i=>a[i]):a.slice(0,PICKMAX)}
 function phPickModal(){const P=S.phsel;return `<div class="modal" data-act="closemodal"><div class="sheet"><h3>اختر الصور</h3><p class="sm mut">اخترت ${an(P.files.length)} صور، والمتاح ${an(P.room)} فقط${P.room<P.max?` (الحد ${an(P.max)} صور)`:''}. اختر أفضلها.</p>
  <div class="phsel">${P.urls.map((u,i)=>`<div class="p ${P.chosen.includes(i)?'on':''}" data-act="phsel" data-i="${i}"><img src="${u}" alt=""><i>${P.chosen.includes(i)?an(P.chosen.indexOf(i)+1):''}</i></div>`).join('')}</div>
@@ -3626,6 +3726,7 @@ const HELP=[
  {k:'taqweem',t:'🗓️ التقويم',s:['من القائمة ☰ افتح «التقويم»: شهر هجري فيه الإجازات والاختبارات ولقاءاتك.','اضغط أي يوم لترى ما فيه، وشاركه بالواتساب.','«＋ أضف مناسبة»: رحلة أو حفل أو ملاحظة لمجموعتك، فتظهر في التقويم والجدول.','إذا وافق لقاء إجازة يظهر ⚠ في الجدول، فاضغطه وانقله إلى يوم آخر أو أبقه.']},
  {k:'mueen',t:'📖 لقاءات مَعين القيم',s:['من القائمة ☰ افتح «مَعين القيم» وشغّل «لقاءات مَعين القيم».','لكل لقاء: يومه، وتكراره (كل أسبوع أو أسبوع وأسبوع)، والدفعة، وطريقة التوزيع (تناوب بين المسارات أو مسار واحد).','يتوزع المقرر على اللقاءات تلقائيًا، وتراه في «جدول مَعين القيم» وفي الرئيسية قبل اللقاء بيوم.','تبويب «المقرر» يعرض مقرر كل صف وفصل.']},
  {k:'day',t:'📝 تقرير اليوم',s:['اضغط ＋ في الأسفل، ثم «الميدان: تقرير اليوم بالبرامج».','اختر التاريخ، واكتب عدد الحضور مرة واحدة أعلى التقرير.','«👥 المشرفون الحاضرون»: اضغط على من حضر، و«＋ إضافة» لاسم مشرف جديد يُحفظ لمجموعتك.','من «＋ أضف برنامجًا…» اختر النوع (لقاء، كلمة، مشروع…) ثم البرنامج من خطة الميدان.','أضف الصور «🖼️ من الصور» أو «📷 تصوير» بالعرض، حتى ٤ صور.','الفيديو اختياري: بالعرض، حتى ٣٠ ثانية، ويُحفظ في درايف.','اضغط «حفظ التقرير».']},
+ {k:'trip',t:'🚌 تقرير الرحلة',s:['اضغط ＋ ثم «الرحلة».','اختر نوع الرحلة: تابعة لميدان، أو موضوع آخر تكتبه، أو ترفيهية.','«برنامج الرحلة»: سطر لكل فقرة، الوقت (صباحًا، ظهرًا… أو ساعة) ثم الاسم، أو المس اسمًا جاهزًا.','«＋ فقرة» يضيف السطر التالي، وتترتب الفقرات بالوقت، واسحب ☰ لتغيير الترتيب. والرحلة لأكثر من يوم تُقسم بالأيام.','«＋ الملقي، الحضور، الصور» لكل فقرة إن أردت، مع ربطها ببرنامج من الميدان.','صور الرحلة حتى ١٢ صورة، واختر بالنجمة ⭐ أربعًا تظهر أولًا في التقرير.']},
  {k:'bulk',t:'🗂️ تقرير الميدان (الميدان كاملًا مرة واحدة)',s:['اضغط ＋ ثم «تقرير الميدان».','اختر الأيام التي قدّمت فيها يومًا يومًا.','ضع علامة على الأنشطة التي نفّذتها (ما رُفع سابقًا عليه «مرفوع»).','في المراجعة: تتوزع الأنشطة على الأيام، وتستطيع نقل أي نشاط ليوم آخر.','اكتب الحضور والمقدّم مرة واحدة واضغط «طبّق على الكل»، وأضف الصور: حتى ١٢ صورة، والنجمة ⭐ تختار أربعًا للتقرير.','اضغط «⬆️ رفع الميدان»، ولا تغلق الصفحة حتى يكتمل.']},
  {k:'card',t:'📘 بطاقة الميدان وتعديلها',s:['من «الميادين» افتح الميدان: الزاد والروافد، والمحاور، والأنشطة.','اضغط زر ⋮ في زاوية مربع الميدان يظهر شريط: ✏️ تعديل، 📄 منشورات، 📊 تقرير. واضغطه مرة ثانية يختفي.','«✏️ تعديل» تفتح أربعة خيارات. «جزئي»: قلم بجانب كل عنصر لتغيير شيء صغير.','«كامل»: كل المربعات مفتوحة، ثم الربط، ثم الفحص، ثم «اعتماد».','«📥 استيراد»: الصق نصًا من زميل أو مما رتّبه الذكاء الاصطناعي، وتجد الأمر الجاهز في «تجهيز النص». و«تصدير»: لإرسال ميدانك لزميل.','في وضع التعديل يصير المربع رماديًا، وتتنقل من شريطه بين الخيارات، وتنهي بـ«✓ إنهاء».','تعديلك يخص مجموعتك فقط، وتستطيع التراجع أو «إعادة للأصل».']},
  {k:'order',t:'⇅ ترتيب الميادين',s:['من «الميادين» اضغط «⇅ ترتيب الميادين».','اسحب الميدان من المقبض ⠿ إلى مكانه، أو اضغط اسمه واختر مكانه.','داخل الفصل نفسه يتغير الترتيب، وإلى فصل آخر يتبادل الميدانان.','اضغط «حفظ الترتيب». ورقم الدليل لا يتغير.']},
@@ -3978,8 +4079,8 @@ function rerender(){const y=window.scrollY;const sh=document.querySelector('.mod
 function lbHtml(){const{key,i}=S.lb;const a=LBS[key]||[];return `<div class="lb" data-act="lbclose"><img src="${a[i]}" data-stop="1" alt=""><button class="c" data-act="lbclose">✕</button>${a.length>1?`<button class="pv" data-act="lbnav" data-d="-1">›</button><button class="n" data-act="lbnav" data-d="1">‹</button>`:''}<div class="cnt">${an(i+1)} / ${an(a.length)}</div></div>`}
 function newDraft(k){const g=myGroup();
  if(k==='day')return{kind:'day',groupId:g.id,date:today(),term:g.term,domain:g.domain,att:g.students,items:[],noSession:null};
- if(k==='trip')return{kind:'trip',groupId:g.id,term:g.term,domain:g.domain,dest:'',from:today(),to:today(),att:g.students,companions:me().name,photos:[],items:[],rec:''};
- if(k==='honor')return{kind:'honor',groupId:g.id,term:g.term,date:today(),reason:'',domain:null,count:0,htypes:[],photos:[],note:''};
+ if(k==='trip')return{kind:'trip',groupId:g.id,term:g.term,domain:g.domain,ttype:'dom',topic:'',dest:'',from:today(),to:today(),att:g.students,companions:me().name,photos:[],pick:[],items:[],prog:[tpNew(1,'ص')],rec:''};
+ if(k==='honor')return{kind:'honor',groupId:g.id,term:g.term,date:today(),reason:'',domain:null,count:0,htypes:[],photos:[],pick:[],note:''};
  const sem=Math.min(+g.term.split('-')[1],2);return maeenLoad(g,sem,1)}
 function maeenFind(g,sem,grade){return DB.reports.find(r=>r.kind==='maeen'&&r.groupId===g.id&&r.term.split('-')[0]===g.term.split('-')[0]&&r.sem===sem&&(r.grade||1)===grade)}
 function maeenLoad(g,sem,grade){const ex=maeenFind(g,sem,grade);if(ex){const d=JSON.parse(JSON.stringify(ex));d._edit=ex.id;d.grade=d.grade||grade;if(d.n==null)d.n=lvSum(d.secs.quran.lv);return d}return maeenNew(g,sem,grade)}
@@ -5223,6 +5324,7 @@ document.addEventListener('click',async e=>{
  if(a==='hladd'){hlAdd();return}if(a==='hldel'){const d=S.draft;if(d&&d.hl){d.hl.splice(+D.i,1);rerender()}return}
  if(a==='addph'||(el.tagName==='INPUT'&&el.type!=='checkbox'))return;
  if(permGate(a,D)===false)return;
+ if(tripAct(a,D))return;
  if(await accAct(a,D,el))return;
  if(await authAct(a,D))return;
  if(await impactAct(a,D,el))return;
@@ -5309,7 +5411,8 @@ document.addEventListener('click',async e=>{
  case'lbnav':{e.stopPropagation();const a2=LBS[S.lb.key];S.lb.i=(S.lb.i+ +D.d+a2.length)%a2.length;rerender()}break;
  }});
 document.addEventListener('change',async e=>{const el=e.target;
- if(el.dataset.sact){const v=el.value,D=el.dataset;if(bulkSact(el))return;switch(D.sact){
+ if(el.dataset.tphr!=null){tripHour(el);return}
+ if(el.dataset.sact){const v=el.value,D=el.dataset;if(bulkSact(el))return;if(tripSact(el))return;switch(D.sact){
   case'dstage':S.param.st=v;S.dst=v;break;
   case'setstage':S.draft.stage=v;S.draft.grade=1;break;
   case'setgrade':S.draft.grade=+v;break;
@@ -5370,6 +5473,7 @@ async function saveRep(){const d=S.draft;const g=myGroup();
  if(d.kind==='day'&&d.noSession==='أخرى'&&!(d.noSessionOther||'').trim()){toast('اكتب سبب عدم عقد البرنامج');return}
  if(d.items){for(const it of d.items){if(TYPES[it.type].plan&&it.ref==null&&((plan(myGroup().stage,d.domain)||{})[TYPES[it.type].plan]||[]).length){toast('اختر من الخطة أو «أخرى» في: '+TYPES[it.type].n);return}if(['contest','special'].includes(it.type)&&!(it.title||'').trim()){toast('اكتب عنوان: '+TYPES[it.type].n);return}if(it.ref===-1&&!(it.title||'').trim()){toast('اكتب عنوان البرنامج في: '+TYPES[it.type].n);return}if(it.type==='sport'&&!(it.sports||[]).length){toast('حدد ما نُفّذ في الرياضي');return}if(it.type==='sport'&&it.sports.includes('أخرى')&&!(it.sportOther||'').trim()){toast('اكتب نوع الرياضة الأخرى');return}if(it.type==='meet'&&!it.mt){toast('اختر نوع اللقاء');return}if(it.mt==='أخرى'&&!(it.mtOther||'').trim()){toast('اكتب نوع اللقاء');return}if((it.axes||[]).includes('أخرى')&&!(it.axOther||'').trim()){toast('اكتب المحور الآخر في: '+TYPES[it.type].n);return}}}
  if(d.kind==='trip'&&!d.dest.trim()){toast('اكتب وجهة الرحلة');return}
+ if(d.kind==='trip'&&!tripCheck(d))return;
  if(d.kind==='honor'&&!d.reason){toast('اختر سبب التكريم');return}
  if(d.kind==='honor'&&d.reason==='أخرى'&&!(d.reasonOther||'').trim()){toast('اكتب سبب التكريم');return}
  if(d.kind==='honor'&&(d.htypes||[]).includes('أخرى')&&!(d.htypeOther||'').trim()){toast('اكتب نوع التكريم الآخر');return}
