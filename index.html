@@ -1181,10 +1181,13 @@ td.jdwc[data-act] b::after{content:' ‹';color:var(--mut);font-weight:400}
 .tpch{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.tpch button{border:1px solid var(--line);background:#f7f9fb;border-radius:16px;padding:5px 11px;font:inherit;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer}
 .tpm{margin-top:6px;font-size:13px}.tpmo{border-top:1px dashed var(--line);margin-top:8px;padding-top:2px}
 .tpghost{position:fixed;z-index:999;pointer-events:none;opacity:.92;box-shadow:0 10px 26px rgba(0,0,0,.22)}.tpsrc{opacity:.35}.tpr.tpov{box-shadow:0 -3px 0 var(--green)}.tpr.tpova{box-shadow:0 3px 0 var(--green)}.tpday.tpova{background:#eaf5f0}
+.tpvl{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:6px}.tpvs{font-size:13px;color:#7a5210;font-weight:600}
+.tpvbox{border:1px dashed #e0c27a;background:#fffaf0;border-radius:10px;padding:8px;margin-top:8px}.tpvc button.on{background:var(--green);border-color:var(--green);color:#fff}
+.tpvsum{background:#fffaf0;border:1px solid #f0dfb5;border-radius:12px;padding:10px 12px;line-height:1.9;font-size:14px}
 .tpsum{white-space:pre-wrap;line-height:1.95;font-size:14.5px;color:#24384f}
 .tpv{font-size:12.5px;color:#7a5210;margin-top:3px}.tpcard{margin-bottom:0}
 @media print{.ds>h3+.tplw,.ds>h3+.tpldh{break-inside:auto!important}.ds>h3{break-after:avoid}.tpl{break-inside:avoid}}
-@media print{.trdoc .tpsum,.trdoc .tplb .tt,.trdoc .tpcard .tt{font-size:21.4px!important;line-height:1.8}.trdoc .mt,.trdoc .mt span,.trdoc .tpv,.trdoc .tplk,.trdoc .tplt,.trdoc .nt,.trdoc .tpbdg,.trdoc .dh .sub,.trdoc .tile small{font-size:18.7px!important}.trdoc .ds>h3,.trdoc .ds>h3 span,.trdoc .dh h1{font-size:24px!important}.trdoc .tpl{grid-template-columns:110px 1fr}.trdoc .tpldh{font-size:21.4px}}
+@media print{.trdoc .tpvsum,.trdoc .tpsum,.trdoc .tplb .tt,.trdoc .tpcard .tt{font-size:21.4px!important;line-height:1.8}.trdoc .mt,.trdoc .mt span,.trdoc .tpv,.trdoc .tplk,.trdoc .tplt,.trdoc .nt,.trdoc .tpbdg,.trdoc .dh .sub,.trdoc .tile small{font-size:18.7px!important}.trdoc .ds>h3,.trdoc .ds>h3 span,.trdoc .dh h1{font-size:24px!important}.trdoc .tpl{grid-template-columns:110px 1fr}.trdoc .tpldh{font-size:21.4px}}
 .tpbdg{background:var(--goldL);color:#7a5210;font-size:11.5px}
 .phall{display:block;margin-top:6px;font-size:13px}
 .tpldh{font-weight:800;color:var(--navy);margin:10px 0 6px}.tplw{border-inline-start:3px solid var(--gdL,#f3e3bd);margin-inline-start:6px}
@@ -1523,6 +1526,7 @@ function tpRow(p,i,d,g,n){const P='prog.'+i;const isH=/^\d/.test(p.tm||'');
  <button class="tpx" data-act="tpdel" data-i="${i}" aria-label="حذف الفقرة">✕</button></div>
  ${isH?`<div class="tphrw"><span class="sm mut">الساعة</span><input type="time" class="in" data-tphr="${i}" value="${esc(p.tm)}"></div>`:''}
  ${!(p.name||'').trim()?`<div class="tpch">${TPCH.map(c=>`<button data-act="tpchip" data-i="${i}" data-v="${c}">${c}</button>`).join('')}</div>`:''}
+ ${tpValsEd(p,i,d,g)}
  ${p.more?tpMore(p,i,d,g,n):`<button class="lnk2 tpm" data-act="tpmore" data-i="${i}">＋ الملقي، الحضور، الصور${n?'، الربط بالميدان':''}${p.presenter||(p.photos||[]).length||p.link||p.note?' ✓':''}</button>`}</div>`}
 function tpMore(p,i,d,g,n){const P='prog.'+i;const pl=n?plan(g.stage,n,g.id):null;
  const L=pl?[['meet','اللقاءات'],['words','الكلمات'],['proj','المشاريع'],['contestL','المسابقات']].map(([l,lab])=>[(pl[l]||[]).map((x,k)=>[l+':'+k,x.title]),lab]).filter(x=>x[0].length):[];
@@ -1540,7 +1544,7 @@ function vTripForm(){const g=myGroup();const d=S.draft;tripPrep(d);const N=tripD
   prog+=`<div class="tpday" data-day="${k}">${N>1?`<div class="tpdh">اليوم ${DAYN[k-1]} <small>${esc(fmtDate(tpDate(d.from,k),1))}</small></div>`:''}${rows.map(([p,i])=>tpRow(p,i,d,g,n)).join('')}<button class="btn o w s tpadd" data-act="tpadd" data-day="${k}">＋ فقرة</button></div>`}
  return `${appBar(d._edit?'تعديل تقرير الرحلة':'تقرير رحلة',g.name,'home')}<div class="wrap"><div class="card">
  <label class="f" style="margin-top:0">نوع الرحلة</label>${seg}
- ${d.ttype==='dom'?`<label class="f">الميدان</label>${domSel(g.stage,d.domain,'settpdom')}`:d.ttype==='topic'?`<label class="f">الموضوع</label><input class="in" data-bind="topic" value="${esc(d.topic||'')}" placeholder="مثل: يوم رياضي، رحلة بحرية">`:`<p class="sm mut" style="margin:8px 2px 0">بلا ميدان ولا موضوع، ولك أن تربط أي فقرة بالميدان الحالي.</p>`}
+ ${d.ttype==='dom'?`<label class="f">الميدان</label>${domSel(g.stage,d.domain,'settpdom')}${tpAxesEd(d,g)}`:d.ttype==='topic'?`<label class="f">الموضوع</label><input class="in" data-bind="topic" value="${esc(d.topic||'')}" placeholder="مثل: يوم رياضي، رحلة بحرية">`:`<p class="sm mut" style="margin:8px 2px 0">بلا ميدان ولا موضوع، ولك أن تربط أي فقرة بالميدان الحالي.</p>`}
  <label class="f">الوجهة</label><input class="in" data-bind="dest" value="${esc(d.dest)}">
  <label class="f">من</label>${dateF('from',d.from)}<label class="f">إلى</label>${dateF('to',d.to)}
  <label class="f">عدد الطلاب</label>${stepper('att',d.att,0)}
@@ -1554,7 +1558,8 @@ function vTripForm(){const g=myGroup();const d=S.draft;tripPrep(d);const N=tripD
 // بطاقة الرحلة في تقريرها: المكان والنوع والتاريخ والحضور، والمشرفون والمرافقون معًا
 function tripCard(r){const g=G(r.groupId)||{};const nm=[];[...(r.sups||[]),...String(r.companions||'').split(/[،,\n]+/)].forEach(x=>{x=String(x||'').trim();if(x&&!nm.includes(x))nm.push(x)});
  return `<div class="ds"><div class="pr tpcard ${(r.photos||[]).length?'hasp':''}"><div><div class="tt">📍 ${esc(r.dest||'')} <span class="ax tpbdg">${esc(tripSub(r,g.stage))}</span></div><div class="mt"><span>🗓️ ${esc(fmtDate(r.from,1))}${r.to&&r.to!==r.from?' — '+esc(fmtDate(r.to,1)):''}</span><span>👥 ${an(r.att||0)} ${nL(r.att,'طالب','طلاب','طالبًا')}</span></div>${nm.length?`<div class="mt"><span>🧑‍🏫 المشرفون والمرافقون: ${nm.map(esc).join('، ')}</span></div>`:''}${r.rec?`<div class="nt" style="margin-top:6px">${esc(r.rec)}</div>`:''}</div>${(r.photos||[]).length?phBlock(r):''}</div></div>`}
-function tpVals(r,p){if(!p.link)return'';try{const g=G(r.groupId);const x=((plan(g.stage,p.link.d,g.id)||{})[p.link.l]||[])[p.link.k];const v=(x&&x.vals||[]).map(o=>o.name).filter(Boolean);if(!v.length)return'';return `<div class="tpv">يعزز: ${v.map(esc).join('، و')}</div>`}catch(e){return''}}
+function tripValsBox(r){const V=tripValsAll(r);const A=r.axes||[];if(!V.length&&!A.length)return'';return `<div class="ds"><div class="tpvsum">${V.length?`<div><b>🌱 القيم التي عززتها الرحلة:</b> ${V.map(esc).join('، ')}</div>`:''}${A.length?`<div><b>🎯 المحاور التي غطّتها:</b> ${A.map(esc).join('، ')}</div>`:''}</div></div>`}
+function tpVals(r,p){if((p.vals||[]).length)return `<div class="tpv">يعزز: ${p.vals.map(esc).join('، و')}</div>`;if(!p.link)return'';try{const g=G(r.groupId);const x=((plan(g.stage,p.link.d,g.id)||{})[p.link.l]||[])[p.link.k];const v=(x&&x.vals||[]).map(o=>o.name).filter(Boolean);if(!v.length)return'';return `<div class="tpv">يعزز: ${v.map(esc).join('، و')}</div>`}catch(e){return''}}
 // مسودة ملخص الرحلة من بيانات النموذج
 function tripSumDraft(d){const g=myGroup();const T=tripType(d);const nm=[];[...(d.sups||[]),...String(d.companions||'').split(/[،,\n]+/)].forEach(x=>{x=String(x||'').trim();if(x&&!nm.includes(x))nm.push(x)});
  const kind=T==='fun'?'رحلة ترفيهية':T==='topic'?`رحلة «${(d.topic||'').trim()}»`:`رحلة ميدان «${domName(g.stage,d.domain)}»`;
@@ -1563,12 +1568,34 @@ function tripSumDraft(d){const g=myGroup();const T=tripType(d);const nm=[];[...(
  for(let k=1;k<=N;k++){const L=P.filter(p=>p.day===k);if(!L.length)continue;const G2=[];L.forEach(p=>{const key=p.tm||'';const last=G2[G2.length-1];if(last&&last.k===key)last.a.push(p);else G2.push({k:key,a:[p]})});
   const parts=G2.map(x=>{const ph=SP[x.k]||(x.k?'الساعة '+tmLab(x.k):'');const its=x.a.map(p=>`${p.name.trim()}${p.presenter?` مع ${p.presenter.trim()}`:''}${p.note?` (${p.note.trim()})`:''}`).join('، و');return ph?`${ph}: ${its}`:its});
   t+='\n'+(N>1?`اليوم ${DAYN[k-1]}: `:'')+parts.join('. ')+'.'}
+ const VV=tripValsAll(Object.assign({},d,{groupId:g.id}));if(VV.length)t+=`\nوعزّزت الرحلة في الطلاب: ${VV.join('، و')}.`;if((d.axes||[]).length)t+=`\nوغطّت من محاور الميدان: ${d.axes.join('، ')}.`;
  return t+'\nثم عادوا بحمد الله سالمين.'}
+// ---- القيم التي تعززها كل فقرة: من الميدان إن كانت الرحلة تابعة له، وإلا قائمة عامة، ومعها كتابة حرة ----
+const TPGV=['التعاون','التفكر في خلق الله','الأخوة والمحبة','الانضباط والنظام','المبادرة','الصبر','شكر النعم','احترام الآخرين','تحمل المسؤولية','العمل بروح الفريق','المحافظة على الصلاة','الترويح المباح'];
+function tpDomVals(g,n){if(!n)return[];try{const e=effective(g.stage,n,g.id)||{};const zv=e.zv||(FULL[g.stage]&&FULL[g.stage][n]||{}).zv||{};return['q','b','h'].flatMap(t=>(zv[t]||[]).map(v=>v.name)).filter(Boolean)}catch(x){return[]}}
+function tpLinkVals(g,l){try{const x=((plan(g.stage,l.d,g.id)||{})[l.l]||[])[l.k];return(x&&x.vals||[]).map(v=>v.name).filter(Boolean)}catch(e){return[]}}
+function tpValOpts(d,g){const dom=d.ttype==='dom'?tpDomVals(g,d.domain):[];const used=[];(d.prog||[]).forEach(q=>(q.vals||[]).forEach(v=>used.push(v)));const L=[];[...dom,...(dom.length?[]:TPGV),...used].forEach(v=>{if(v&&!L.includes(v))L.push(v)});return{L,dom:dom.length>0}}
+function tpValsEd(p,i,d,g){const V=p.vals||[];if(!p.vOpen)return `<div class="tpvl">${V.length?`<span class="tpvs">يعزز: ${V.map(esc).join('، ')}</span>`:''}<button class="lnk2" data-act="tpvopen" data-i="${i}">${V.length?'تعديل القيم':'＋ القيم التي تعززها'}</button></div>`;
+ const {L,dom}=tpValOpts(d,g);
+ return `<div class="tpvbox"><div class="sm mut" style="margin-bottom:6px">${dom?'من قيم ميدان '+esc(domName(g.stage,d.domain)):'قيم عامة'}، المس ما تعززه الفقرة:</div><div class="tpch tpvc">${L.map(v=>`<button class="${V.includes(v)?'on':''}" data-act="tpval" data-i="${i}" data-v="${esc(v)}">${V.includes(v)?'✓ ':''}${esc(v)}</button>`).join('')}</div>
+ ${dom?`<button class="lnk2" data-act="tpvgen" data-i="${i}">${p.vGen?'إخفاء القيم العامة':'＋ قيم عامة (التعاون، التفكر…)'}</button>${p.vGen?`<div class="tpch tpvc" style="margin-top:6px">${TPGV.filter(v=>!L.includes(v)).map(v=>`<button data-act="tpval" data-i="${i}" data-v="${esc(v)}">${esc(v)}</button>`).join('')}</div>`:''}`:''}
+ <div class="row" style="gap:6px;margin-top:8px"><input class="in grow" id="tpvnew${i}" placeholder="قيمة أخرى تكتبها" maxlength="40"><button class="btn l s" data-act="tpvadd" data-i="${i}">＋ إضافة</button></div>
+ <button class="btn o s" style="margin-top:8px" data-act="tpvclose" data-i="${i}">تم</button></div>`}
+// المحاور التي غطّتها الرحلة (اختياري، للرحلة التابعة لميدان)
+function tpAxesEd(d,g){if(d.ttype!=='dom'||!d.domain)return'';const p0=plan(g.stage,d.domain,g.id);const A=(p0&&p0.axes)||[];if(!A.length)return'';const S0=d.axes||[];
+ return `<label class="f">المحاور التي غطّتها الرحلة <small class="mut" style="font-weight:400">(اختياري)</small></label><div class="tpch tpvc">${A.map(a=>`<button class="${S0.includes(a)?'on':''}" data-act="tpax" data-v="${esc(a)}">${S0.includes(a)?'✓ ':''}${esc(a)}</button>`).join('')}</div>`}
+function tripValsAll(r){const L=[];(r.prog||[]).forEach(p=>{const V=(p.vals||[]).length?p.vals:(p.link?tpLinkVals(G(r.groupId)||{},p.link):[]);V.forEach(v=>{if(!L.includes(v))L.push(v)})});return L}
 function tripAct(a,D){const d=S.draft;if(!d||d.kind!=='trip'||S.view!=='trip')return false;switch(a){
  case'tptype':d.ttype=D.v;if(D.v==='dom'&&!d.domain)d.domain=myGroup().domain;rerender();return true;
  case'tpadd':{const k=+D.day;const L=d.prog.filter(p=>p.day===k);const last=L[L.length-1];const np=tpNew(k,last?tpNext(last.tm):'ص');const at=last?d.prog.indexOf(last)+1:d.prog.filter(p=>p.day<k).length;d.prog.splice(at,0,np);rerender();setTimeout(()=>{const el=document.querySelector(`.tpr[data-i="${at}"]`);el&&el.scrollIntoView({behavior:'smooth',block:'center'})},30);return true}
  case'tpdel':d.prog.splice(+D.i,1);rerender();return true;
  case'tpchip':d.prog[+D.i].name=D.v;rerender();return true;
+ case'tpvopen':d.prog[+D.i].vOpen=1;rerender();return true;
+ case'tpvclose':delete d.prog[+D.i].vOpen;rerender();return true;
+ case'tpvgen':{const p=d.prog[+D.i];p.vGen=p.vGen?0:1;rerender();return true}
+ case'tpval':{const p=d.prog[+D.i];p.vals=p.vals||[];const j=p.vals.indexOf(D.v);j>=0?p.vals.splice(j,1):p.vals.push(D.v);rerender();return true}
+ case'tpvadd':{const el=document.getElementById('tpvnew'+D.i);const v=(el&&el.value||'').trim();if(!v){toast('اكتب القيمة');return true}const p=d.prog[+D.i];p.vals=p.vals||[];if(!p.vals.includes(v))p.vals.push(v);rerender();return true}
+ case'tpax':{d.axes=d.axes||[];const j=d.axes.indexOf(D.v);j>=0?d.axes.splice(j,1):d.axes.push(D.v);rerender();return true}
  case'tpmore':{const p=d.prog[+D.i];p.more=1;if(p.att==null)p.att=d.att!=null?d.att:myGroup().students;rerender();return true}
  case'tpless':delete d.prog[+D.i].more;rerender();return true;
  case'tpsum':if((d.sum||'').trim()){askConfirm('تستبدل ما كتبته في الملخص بمسودة جديدة من البرنامج؟','استبدل','tpsumgo','إلغاء');return true}
@@ -1577,13 +1604,13 @@ function tripAct(a,D){const d=S.draft;if(!d||d.kind!=='trip'||S.view!=='trip')re
 function tripSact(el){const d=S.draft;const D=el.dataset,v=el.value;if(!d||d.kind!=='trip')return false;
  if(D.sact==='settpdom'){d.domain=+v;rerender();return true}
  if(D.sact==='tptm'){const p=d.prog[+D.i];if(v==='h'){p.tm=tpHH(Math.min(23*60,TSLOT.find(x=>x[0]===p.tm)?tmMin(p.tm):540))}else p.tm=v;tpSort(d);rerender();return true}
- if(D.sact==='tplink'){const p=d.prog[+D.i];if(!v){p.link=null}else{const[l,k]=v.split(':');const g=myGroup();const n=d.ttype==='dom'?d.domain:g.domain;const x=((plan(g.stage,n,g.id)||{})[l]||[])[+k];p.link={d:n,l,k:+k,t:x?x.title:''};if(!(p.name||'').trim()&&x)p.name=x.title}rerender();return true}
+ if(D.sact==='tplink'){const p=d.prog[+D.i];if(!v){p.link=null}else{const[l,k]=v.split(':');const g=myGroup();const n=d.ttype==='dom'?d.domain:g.domain;const x=((plan(g.stage,n,g.id)||{})[l]||[])[+k];p.link={d:n,l,k:+k,t:x?x.title:''};if(!(p.name||'').trim()&&x)p.name=x.title;if(!(p.vals||[]).length&&x&&x.vals)p.vals=x.vals.map(o=>o.name).filter(Boolean)}rerender();return true}
  return false}
 function tripHour(el){const d=S.draft;const p=d&&d.prog&&d.prog[+el.dataset.tphr];if(p&&el.value){p.tm=el.value;tpSort(d)}rerender()}
 function tripCheck(d){if(d.ttype==='topic'&&!(d.topic||'').trim()){toast('اكتب موضوع الرحلة');return false}if(d.ttype==='dom'&&!d.domain){toast('اختر ميدان الرحلة');return false}
  d.prog=(d.prog||[]).filter(p=>(p.name||'').trim()||(p.photos||[]).length||(p.note||'').trim()||(p.presenter||'').trim());
  if(d.prog.some(p=>!(p.name||'').trim())){toast('اكتب اسم كل فقرة في برنامج الرحلة');return false}
- d.prog.forEach(p=>{delete p.more;p.name=p.name.trim()});if(d.ttype!=='dom')d.domain=null;return true}
+ d.prog.forEach(p=>{delete p.more;delete p.vOpen;delete p.vGen;p.name=p.name.trim()});if(d.prog.length&&!tripValsAll(Object.assign({},d,{groupId:myGroup().id})).length){toast('اختر قيمة واحدة على الأقل تعززها الرحلة');return false}if(d.ttype!=='dom')d.domain=null;return true}
 // عرض البرنامج في التقرير: خط زمني بالأيام
 function tripTL(r){const P=r.prog||[];if(!P.length)return'';const N=Math.max(1,...P.map(p=>p.day||1));
  let h=`<div class="ds"><h3 class="o"><span>🕘 برنامج الرحلة</span><span>${an(P.length)} ${nL(P.length,'فقرة','فقرات')}</span></h3>`;
@@ -1699,7 +1726,7 @@ function docTerm(g,term,canEdit){lbc=0;const st=g.stage;const rs=groupReports(g.
 function docReport(r,canEdit){lbc=0;const g=G(r.groupId);const st=g.stage;let body='',title='',sub='';const supL=(r.sups||[]).length?`<div class="ds"><div class="sm"><b>👥 المشرفون الحاضرون:</b> ${r.sups.map(esc).join('، ')}</div></div>`:'';
  if(r.kind==='day'){title='تقرير يوم';sub=`${esc(g.name)} — ميدان ${esc(domName(st,r.domain))} — ${esc(fmtDate(r.date))}`;
   body=r.noSession?`<div class="ds"><div class="empty">لم يُعقد البرنامج — السبب: ${esc(oth1(r.noSession,r.noSessionOther))}</div></div>`:tiles([[r.items.length,'برامج'],[Math.max(0,...r.items.map(i=>+i.att||0)),'أعلى حضور','g'],[photoCount([r]),'صورة','o']])+((r.sups||[]).length?`<div class="ds"><div class="sm"><b>👥 المشرفون الحاضرون:</b> ${r.sups.map(esc).join('، ')}</div></div>`:'')+sectionsByType(r.items.map((it,i)=>({it,r,i})),st)}
- else if(r.kind==='trip'){title='تقرير رحلة';sub=`${esc(g.name)} — ${esc(tripSub(r,st))}`;const np=(r.prog||[]).length;body=tiles([[r.att,'طالبًا'],np?[np,nL(np,'فقرة','فقرات'),'g']:[r.items.length,'برامج داخل الرحلة','g'],[photoCount([r]),'صورة','o']])+tripCard(r)+((r.sum||'').trim()?`<div class="ds"><h3><span>📝 ملخص الرحلة</span></h3><div class="tpsum">${esc(r.sum.trim())}</div></div>`:'')+(np?tripTL(r):(r.items.length?sectionsByType(r.items.map((it,i)=>({it,r,i})),st):''))}
+ else if(r.kind==='trip'){title='تقرير رحلة';sub=`${esc(g.name)} — ${esc(tripSub(r,st))}`;const np=(r.prog||[]).length;body=tiles([[r.att,'طالبًا'],np?[np,nL(np,'فقرة','فقرات'),'g']:[r.items.length,'برامج داخل الرحلة','g'],[photoCount([r]),'صورة','o']])+tripCard(r)+tripValsBox(r)+((r.sum||'').trim()?`<div class="ds"><h3><span>📝 ملخص الرحلة</span></h3><div class="tpsum">${esc(r.sum.trim())}</div></div>`:'')+(np?tripTL(r):(r.items.length?sectionsByType(r.items.map((it,i)=>({it,r,i})),st):''))}
  else if(r.kind==='honor'){title='تقرير تكريم';sub=`${esc(g.name)}${r.domain?` — ميدان ${esc(domName(st,r.domain))}`:''}`;body=honorsSection([r],true)+supL}
  else{title='مَعين القيم';sub=`${esc(g.name)} — ${GRADES[st][(r.grade||1)-1]} — ${SEMS[r.sem]}`;const key='k'+(lbc++);LBS[key]=repPh(r);body=`<div class="ds">${maeenBlock(st,g.grade,r)}${thumbs(repPh(r),key)}${r.note?`<div class="nt">${esc(r.note)}</div>`:''}</div>`+supL}
  return `<div class="doc${r.kind==='trip'?' trdoc':''}">${docHead(title,sub)}${body}<div class="df">نادي القيم الشبابي — جمعية أصالة لتعزيز القيم | صدر من منصة وتزوّدوا</div></div>${docActs('rep',r.id,canEdit?`<button class="btn s" data-act="edit" data-id="${r.id}">✏️ تعديل</button>`:'')}`}
