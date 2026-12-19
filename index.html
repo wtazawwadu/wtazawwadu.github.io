@@ -1152,6 +1152,16 @@ td.jdwc[data-act] b::after{content:' ‹';color:var(--mut);font-weight:400}
 .ntsh textarea{min-height:96px;font-size:15px}.ntpg{margin:6px 2px 10px}
 .ntmine{margin-top:14px;border-top:1px solid var(--line,#e3e8ed);padding-top:10px}.ntm{display:flex;gap:8px;align-items:flex-start;padding:7px 0;font-size:13px;border-bottom:1px dashed #e6ebef}.ntm:last-child{border-bottom:0}.ntm small{flex:none;color:#9aa7b2;font-size:11.5px}.ntm small.ok{color:var(--green)}
 .ntbdg{font-style:normal;background:#c0392b;color:#fff;border-radius:10px;font-size:11px;font-weight:700;padding:1px 7px;margin-inline-start:6px;vertical-align:1px}
+.fwst{grid-template-columns:repeat(3,1fr)}.fwst button.on{border-color:var(--green);box-shadow:0 0 0 1.5px var(--green) inset}.fwst button.on b{color:var(--green)}
+.fwg{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:12px;border-top:4px solid var(--c)}
+.fwg h3{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:15px;color:var(--c)}.fwg h3 i{width:10px;height:10px;border-radius:50%;background:var(--c)}.fwg h3 small{font-size:12px;color:var(--mut);font-weight:700}
+.fwi{padding:10px 0;border-top:1px solid #eef1f4}.fwi:first-of-type{border-top:0}
+.fwt{display:flex;gap:10px;align-items:flex-start}.fwic{font-size:20px;line-height:1.3}.fwt b{display:block;font-size:14.5px;line-height:1.5}.fwt small{display:block;font-size:12px;color:var(--mut);margin-top:2px}.fwt small.fwnt{color:#55606c;font-style:italic}
+.fwb{display:flex;gap:6px;margin-top:8px;align-items:center;flex-wrap:wrap}.fwb button{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--line);background:#fff;color:#333;border-radius:10px;padding:6px 10px;cursor:pointer}
+.fwb button.fwok{background:var(--green);border-color:var(--green);color:#fff;flex:1}.fwnote{font-size:12.5px;color:var(--mut)}.fwi.o .fwt b{color:#5a6570}
+.fwft{margin:6px 2px;line-height:1.9}.fwft .lnk{all:unset;cursor:pointer;color:var(--green);font-weight:700;text-decoration:underline}.fwlt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fwty{margin:4px 0 10px}.fwfl{display:flex;flex-direction:column;gap:6px;max-height:55vh;overflow:auto}.fwfl button{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:12px;padding:9px 12px;background:#fff}.fwfl button.on{border-color:var(--green);box-shadow:0 0 0 1.5px var(--green) inset}.fwfl b{display:block;font-size:14px}.fwfl small{font-size:12px;color:var(--mut)}
+.fwhm .ntbdg{margin-inline-start:0}
 .nttab{display:flex;gap:6px;margin:0 0 12px}.nttab button{flex:1;border:1.5px solid var(--line,#dde4ea);background:#fff;border-radius:12px;padding:9px;font:inherit;font-size:14px;cursor:pointer;color:#3a4a5a}.nttab button.on{background:var(--green);border-color:var(--green);color:#fff}.nttab button:not(.on) i{background:var(--green);color:#fff}.nttab i{font-style:normal;background:#fff;color:var(--green);border-radius:10px;padding:0 7px;font-size:12px;font-weight:700}
 .ntc{border-inline-start:4px solid var(--green);padding:12px 14px}.ntc.ts{border-inline-start-color:#9a6817}.ntc.tb{border-inline-start-color:#c0392b}.ntc.rd{opacity:.72;border-inline-start-color:#cfd6de}
 .ntch{gap:8px;align-items:center}.ntk{font-size:12px;font-weight:700;background:#eef8f6;color:var(--green);border-radius:8px;padding:2px 8px}.ntc.ts .ntk{background:#fbf3e4;color:#9a6817}.ntc.tb .ntk{background:#fbeceb;color:#c0392b}
@@ -1328,7 +1338,7 @@ function rdHomeAsk(){if(S.view!=='home'||S.rdAsked||document.querySelector('.cfm
 window.addEventListener('pagehide',()=>rdNow(true));document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')rdNow(true)});
 window.addEventListener('beforeunload',e=>{if(RDF.includes(S.view)&&S.draft&&S.draft.kind){rdNow(true);e.preventDefault();e.returnValue='';return''}});
 // ---- صفحات ونوافذ التعديل التي لها زر حفظ: تنبيه قبل الخروج دون حفظ ----
-const SAVEACTS=['savegroup','accsave','jdsetsave','mcsave','mcpsave','plsave','clevsave','clitsave','jdfnsave','jdtsressave','savefield','saveitem','saveaxonly','savezadax','ntsend','hvpub'];
+const SAVEACTS=['savegroup','accsave','jdsetsave','mcsave','mcpsave','plsave','clevsave','clitsave','jdfnsave','jdtsressave','savefield','saveitem','saveaxonly','savezadax','ntsend','hvpub','fwsave'];
 const SAVESEL=SAVEACTS.map(a=>`[data-act="${a}"]`).join(',');
 function edSaveBtn(modal){const m=document.querySelector('.modal .sheet');if(modal)return m?m.querySelector(SAVESEL):null;const a=document.getElementById('app');if(!a)return null;return[...a.querySelectorAll(SAVESEL)].find(b=>!b.closest('.modal'))||null}
 function edMark(el){if(!el||!el.closest||el.closest('.drw,.cfm,.rmb')||el.type==='file'||el.dataset.af!=null)return;const inM=!!el.closest('.modal');if(!edSaveBtn(inM))return;if(inM)S.mDirty=true;else if(!['day','trip','honor','maeen'].includes(S.view))S.pDirty=true}
@@ -1986,7 +1996,7 @@ function hkTog(){try{const o=localStorage.getItem('tz_hks')==='1';localStorage.s
 function hkHintX(){try{localStorage.setItem('tz_hkhint','1')}catch(x){}rerender()}
 
 // ---------- «زاد الطريق» design: login + supervisor dashboard ----------
-const IC={swap:'<path d="M4 8h15l-4-4M20 16H5l4 4"/>',msg:'<path d="M4 5.5h16v10.5H10l-4.5 3.5V16H4z"/><path d="M8 9.5h8M8 12.5h5"/>',share:'<circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 13.3l7.4 4.4M15.7 6.3l-7.4 4.4"/>',wa:'<path d="M3.6 20.4l1.2-4A8.6 8.6 0 1 1 8 19.3z"/><path fill="currentColor" stroke="none" d="M9.3 7.4c.3-.1.6 0 .7.3l.8 1.7c.1.3 0 .6-.2.8l-.6.6c.6 1.2 1.5 2.1 2.7 2.7l.6-.6c.2-.2.5-.3.8-.2l1.7.8c.3.1.4.4.3.7l-.3 1c-.2.6-.8.9-1.4.8-3.1-.6-5.5-3-6.1-6.1-.1-.6.2-1.2.8-1.4z"/>',xedit:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',xdoc:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8M8 17h5"/>',xchart:'<path d="M3 3v18h18"/><path d="M8 16v-4M13 16V8M18 16v-7"/>',xfull:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/>',xin:'<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>',xout:'<path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 21h14"/>',
+const IC={fw:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',swap:'<path d="M4 8h15l-4-4M20 16H5l4 4"/>',msg:'<path d="M4 5.5h16v10.5H10l-4.5 3.5V16H4z"/><path d="M8 9.5h8M8 12.5h5"/>',share:'<circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 13.3l7.4 4.4M15.7 6.3l-7.4 4.4"/>',wa:'<path d="M3.6 20.4l1.2-4A8.6 8.6 0 1 1 8 19.3z"/><path fill="currentColor" stroke="none" d="M9.3 7.4c.3-.1.6 0 .7.3l.8 1.7c.1.3 0 .6-.2.8l-.6.6c.6 1.2 1.5 2.1 2.7 2.7l.6-.6c.2-.2.5-.3.8-.2l1.7.8c.3.1.4.4.3.7l-.3 1c-.2.6-.8.9-1.4.8-3.1-.6-5.5-3-6.1-6.1-.1-.6.2-1.2.8-1.4z"/>',xedit:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',xdoc:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8M8 17h5"/>',xchart:'<path d="M3 3v18h18"/><path d="M8 16v-4M13 16V8M18 16v-7"/>',xfull:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/>',xin:'<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>',xout:'<path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 21h14"/>',
  arr:'<path d="M9 5l7 7-7 7"/>',
  menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
  help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.1-2.5 3.6M12 17.2v.3"/>',
@@ -2048,7 +2058,7 @@ function bottomNav(cur){const it=(k,i,l,act,extra)=>`<button class="bn ${cur===k
  return `<nav class="bnav">${it('dash','home','الرئيسية','tab','data-v="dash"')}${it('domains','book','الميادين','go','data-to="domains"')}<button class="bn plus" data-act="go" data-to="newkind" aria-label="إضافة">${ic('plus',26)}</button>${it('reports','list','التقارير','tab','data-v="reports"')}${it('group','gear','المجموعة','go','data-to="groupset"')}</nav>`}
 // الشريط السفلي في كل الصفحات: يُضاف لكل صفحة ليس فيها شريط، ولا يُضاف للنماذج وصفحات لها شريط أسفلها
 const GNAV_SKIP=['day','trip','honor','maeen','bulk','domrebuild','dompub','domorder','hved','roles','addgroup'];
-const GNAV_SUP={home:'dash',jadwal:'dash',taqweem:'dash',mueen:'dash',plansum:'dash',bulletin:'dash',help:'dash',domains:'domains',domain:'domains',domrep:'reports',open:'reports',prog:'reports',share:'reports',groupset:'group'};
+const GNAV_SUP={home:'dash',jadwal:'dash',taqweem:'dash',mueen:'dash',plansum:'dash',bulletin:'dash',fawait:'dash',help:'dash',domains:'domains',domain:'domains',domrep:'reports',open:'reports',prog:'reports',share:'reports',groupset:'group'};
 const GNAV_ADM={admin:'admin',planadmin:'admin',admingroup:'admin',taqweem:'admin',maeencur:'admin',help:'admin',adminrep:'adminrep',extrep:'adminrep',domains:'domains',domain:'domains',domrep:'adminrep',accounts:'accounts',notes:'admin'};
 function gnav(h){try{const u=me();if(!S.acc||!u||PUBLIC.includes(S.view)||FREE.includes(S.view)||GNAV_SKIP.includes(S.view))return h;
  if(/class="bnav|class="(jdbar|ordbar|pubback|pubsh)\b/.test(h))return h;
@@ -2069,6 +2079,7 @@ function vHome(){const g=myGroup();if(!g)return vLogin();
  return `<div class="nx fm app">${nxTop(g)}<main class="pad">${banner()}${accNotes()}
  ${hmDom(g)}
  ${hmWeek(g)}
+ ${hmFw(g)}
  ${hmRoad(g)}
  <div class="sect"><h2>آخر التقارير</h2>${rs.length>2?`<button class="lnk" data-act="tab" data-v="reports">الكل ${ic('chev',16)}</button>`:''}</div>
  ${rs.length?`<div class="tl2">${rs.slice(0,2).map(r=>repCard(r)).join('')}</div>`:`<div class="nx-card nx-empty">${ic('flag',28)}<div>ابدأ بأول تقرير لهذا الفصل</div></div>`}
@@ -2105,7 +2116,7 @@ function openMenu(){closeMenu();const u=me();const a=curAcc();const adm=u&&u.rol
  const groups=adm?[[it('home','لوحة المدير','data-act="mnav" data-to="admin"'),it('msg','ملاحظات المشرفين'+(ntn?`<i class="ntbdg">${an(ntn)}</i>`:''),'data-act="mnav" data-to="notes"'),it('flag','متابعة الخطط','data-act="mnav" data-to="planadmin"'),it('list','التقرير الداخلي','data-act="mnav" data-to="adminrep"')],
    [it('book','الميادين','data-act="mnav" data-to="domains"'),it('quran','المقررات','data-act="mnav" data-to="maeencur"'),it('cal','تقويم التعليم','data-act="mnav" data-to="taqweem"')],
    [it('users','الحسابات','data-act="mnav" data-to="accounts"'),...acc],other]
-  :[[it('home','الرئيسية','data-act="mnav" data-v="dash"'),it('book','الميادين','data-act="mnav" data-to="domains"'),it('grid','الجدول','data-act="mnav" data-to="jadwal"'),it('cal','التقويم','data-act="mnav" data-to="taqweem"'),it('quran','مَعين القيم','data-act="mnav" data-to="mueen"'),it('plus','إضافة','data-act="mnav" data-to="newkind"'),it('list','التقارير','data-act="mnav" data-v="reports"')],
+  :[[it('home','الرئيسية','data-act="mnav" data-v="dash"'),it('book','الميادين','data-act="mnav" data-to="domains"'),it('grid','الجدول','data-act="mnav" data-to="jadwal"'),it('cal','التقويم','data-act="mnav" data-to="taqweem"'),it('quran','مَعين القيم','data-act="mnav" data-to="mueen"'),it('plus','إضافة','data-act="mnav" data-to="newkind"'),it('list','التقارير','data-act="mnav" data-v="reports"'),it('fw','الفوائت'+((()=>{const n=g?fwCount(g):0;return n?`<i class="ntbdg">${an(n)}</i>`:''})()),'data-act="mnav" data-to="fawait"')],
    [it('gear','المجموعة','data-act="mnav" data-to="groupset"'),...(GAS?[it('users','مشرفو المجموعة','data-act="mnav" data-to="members"')]:[]),...acc],other];
  const el=document.createElement('div');el.className='drw';el.innerHTML=`<div class="drw-bg" data-act="closemenu"></div><aside class="drw-p"><div class="drw-h"><span class="lgb"><img src="${LOGO.w}" alt=""></span>${multi?`<button class="drw-sw" data-act="mnav" data-sw="1" aria-label="تبديل اللوحة"><span><b>${esc((a&&a.name)||(u&&u.name)||'')}</b><small>${adm?'المدير':esc(g?g.name:'')}</small></span><i>${ic('swap',15)}</i></button>`:`<div><b>${esc((a&&a.name)||(u&&u.name)||'')}</b><small>${adm?'المدير':esc(g?g.name:'')}</small></div>`}<button class="drw-x" data-act="closemenu" aria-label="إغلاق">✕</button></div>
  <div class="drw-sc">${groups.map(x=>x.filter(Boolean)).filter(x=>x.length).map(x=>`<div class="drw-l">${x.join('')}</div>`).join('')}</div>
@@ -3768,6 +3779,7 @@ const HELP=[
  {k:'pub',t:'📄 منشورات الميدان',s:['من «الميادين» افتح الميدان، واضغط ⋮ في زاوية مربعه، ثم «📄 منشورات».','في الأعلى اختر المنشور: للطالب، أو لولي الأمر، أو للمشرف. تظهر المعاينة صفحة صفحة، وتتنقل بينها بالسهمين.','«⬇️ تنزيل»: اختر PDF أو صورًا، ثم لمن: المعروض الآن، أو أحد الثلاثة، أو الجميع.','«✏️ محتوى»: تفتح نافذة من أسفل الشاشة فيها عبارات الصفحة التي أمامك فقط، وتبقى المعاينة ظاهرة فوقها. وفيها «↩️ رجوع للنص الأصلي لهذه الصفحة»، و«🤖 اكتب العبارات بالذكاء الاصطناعي».','«🎨 شكل»: النمط وعدد الألوان وقوتها والخلفية، وصورة الغلاف، أو «✨ أبهرني» لتصميم مفاجئ. التصميم مشترك بين المنشورات الثلاثة.','الحفظ تلقائي عند التوقف عن الكتابة أو إغلاق النافذة أو تغيير الصفحة، وتجد زر «💾 حفظ» أسفل النافذة. إخفاء أي عنصر لا يحذف شيئًا من بطاقة الميدان.']},
  {k:'ai',t:'🤖 التجهيز بالذكاء الاصطناعي',s:['في بطاقة الميدان، تحت كل مشروع زر «📋 بطاقة المشروع» (تملأ حقولها وتخرج البطاقة بلا ذكاء اصطناعي)، وتحت كل لقاء «🤖 جهّز درس اللقاء»، وتحت كل كلمة «🤖 جهّز الكلمة».','١) للدرس والكلمة: اضغط زر ChatGPT أو Claude أو Gemini، فيُنسخ الأمر ويُفتح التطبيق، ويبحث في المصادر المعتمدة بنفسه.','٢) الصق الأمر هناك، ثم الصق الرد كاملًا هنا في الموقع واضغط «✔️ اعتماد». لا يقبل الموقع إلا الرد المرتب بالعناوين.','بعد الاعتماد: «👁️ عرض» للقراءة، أو «🖨️ أوراق للمشرف» للطباعة أو حفظ PDF، و«🔄 تجهيز جديد» إذا عدّلت العنصر.','كل معلومة موسومة: ✅ مصدر معتمد أو 🌐 إنترنت مفتوح. ⚠️ يراجعه المشرف قبل الاستخدام، فالذكاء الاصطناعي قد يخطئ.']},
  {k:'edtop',t:'💾 الحفظ والمشرفون الحاضرون',s:['زر «💾 حفظ» في أعلى شاشات تعديل الميدان (الكلي والجزئي)، فلا تغطيه لوحة المفاتيح.','أسماء المشرفين: تضيفها في «إعدادات المجموعة» بزر «＋ إضافة»، وتحذفها بـ ✕ (ليس شرطًا أن يكون لهم حساب).','في كل تقرير (يوم، الميدان، الرحلة، التكريم، مَعين القيم) تظهر الأسماء كلها بعلامة ✓، فأزلها عمن غاب، ويمكنك إضافة اسم جديد هناك.']},
+ {k:'fawait',t:'⏳ الفوائت',s:['من القائمة ☰ اختر «الفوائت»، أو المس سطر «الفوائت» في الرئيسية إذا ظهر.','يُجمع فيها تلقائيًا ما فات من الأسابيع الماضية: لقاء أو كلمة أو مشروع أو مسابقة لم يُسجَّل في تقرير ولم يُعلَّم عليه «تم»، ومحور ميدان انتهى ولم يُنفَّذ فيه شيء.','متى تيسّر لك وقت فعوّض البند ثم المس «✓ عوّضتُ»، أو «أجّل» أسبوعًا أو أسبوعين أو شهرًا، أو «احذف» إن لم يعد يلزم.','«＋ أضف بندًا فاتك» لتضيف شيئًا بنفسك، و«تغيير» أسفل الصفحة لتحدد من أي أسبوع يبدأ الجمع.']},
  {k:'notes',t:'💬 ملاحظات ومقترحات',s:['من القائمة ☰ اختر «ملاحظات ومقترحات».','اختر: ملاحظة أو مقترح أو خلل في الموقع، واكتب ثم «إرسال».','تصل إلى المدير مع اسم مجموعتك والصفحة التي كنت فيها، وترى تحتها هل قرأها.']},
  {k:'install',t:'📲 تثبيت الموقع على الجوال',s:['افتح الموقع في كروم.','اضغط ⋮ أعلى الشاشة، ثم «تثبيت التطبيق».','تظهر أيقونة «وتزوّدوا» في الشاشة الرئيسية، ويفتح بملء الشاشة.','إذا نزل تحديث يظهر لك شريط «🔄 يوجد تحديث جديد».']}];
 const HELPADM=[
@@ -4105,7 +4117,7 @@ function saveView(){try{if(S.acc&&!PUBLIC.includes(S.view)&&!FORMS.includes(S.vi
 function loadView(){try{const o=JSON.parse(sessionStorage.getItem('tz_view')||'null');if(o&&o.me===S.me&&o.v){S.view=o.v;S.param=o.p||{};if(o.t)S.tab=o.t;if(o.s)S.sub=o.s}}catch(e){}}
 function render(){if(S.pendJoin&&MODE!=='loading'){S.draft={_k:'join',code:S.pendJoin,name:'',phone:'',email:'',pw:'',pw2:''};S.pendJoin=null;S.view='join';S.param={}}
  if(S.view!=='public'&&!S.acc&&GAS&&TOK&&!LOADED.a&&savedAcc()){document.getElementById('app').innerHTML=`<div class="resume"><img src="${LOGO.w}" alt="وتزوّدوا">${dhikrBox()}</div>`;return}
- if(!S.acc&&!PUBLIC.includes(S.view))S.view='login';if(S.acc&&!FREE.includes(S.view)&&!PUBLIC.includes(S.view)&&!me())S.view='roles';const V={myacc:vMyAcc,members:vMembers,notes:vNotes,forgot:vForgot,join:vJoin,login:vLogin,signup:vSignup,home:vHome,groupset:vGroupSet,newkind:vNewKind,day:vDayForm,trip:vTripForm,honor:vHonorForm,maeen:vMaeenForm,open:vOpen,prog:vProg,domains:vDomains,help:vHelp,domorder:vOrder,dompub:vPub,bulk:vBulk,domrebuild:vRebuild,domain:vDomain,signin:vSignin,adminsetup:vAdminSetup,claim:vClaim,roles:vRoles,addgroup:vAddGroup,hved:vHvEdit,extrep:vExtRep,public:vPublic,adminrep:vAdmin,accounts:vAdmin,domrep:vDomRep,admin:vAdmin,admingroup:vAdminGroup,share:vShare,jadwal:vJadwal,plansum:vPlanSum,bulletin:vBulletin,planadmin:vPlanAdmin,taqweem:vTaqweem,maeencur:vMaeenCur,mueen:vMueen};
+ if(!S.acc&&!PUBLIC.includes(S.view))S.view='login';if(S.acc&&!FREE.includes(S.view)&&!PUBLIC.includes(S.view)&&!me())S.view='roles';const V={myacc:vMyAcc,members:vMembers,notes:vNotes,forgot:vForgot,join:vJoin,login:vLogin,signup:vSignup,home:vHome,groupset:vGroupSet,newkind:vNewKind,day:vDayForm,trip:vTripForm,honor:vHonorForm,maeen:vMaeenForm,open:vOpen,prog:vProg,domains:vDomains,help:vHelp,domorder:vOrder,dompub:vPub,bulk:vBulk,domrebuild:vRebuild,domain:vDomain,signin:vSignin,adminsetup:vAdminSetup,claim:vClaim,roles:vRoles,addgroup:vAddGroup,hved:vHvEdit,extrep:vExtRep,public:vPublic,adminrep:vAdmin,accounts:vAdmin,domrep:vDomRep,admin:vAdmin,admingroup:vAdminGroup,share:vShare,jadwal:vJadwal,plansum:vPlanSum,bulletin:vBulletin,planadmin:vPlanAdmin,taqweem:vTaqweem,maeencur:vMaeenCur,mueen:vMueen,fawait:vFawait};
  let h;try{h=(V[S.view]||vLogin)()}catch(err){console.error(err);const u=me();S.view=u?(u.role==='admin'?'admin':'home'):'login';S.param={};h=V[S.view]()}saveView();h=gnav(h);if(S.view!=='home'&&S.modal)h+=S.modal;if(S.lb)h+=lbHtml();document.getElementById('app').innerHTML=h;document.documentElement.classList.toggle('mopen',!!document.querySelector('.modal')||!!S.lb);document.documentElement.classList.toggle('hasgnav',!!document.querySelector('.bnav'));if(typeof maybeTour==='function')maybeTour();if(typeof enhanceSel==='function')enhanceSel();rdSave();edView();document.documentElement.classList.toggle('noptr',FORMS.includes(S.view)||!!edSaveBtn(false)||!!edSaveBtn(true));rdHomeAsk();
  if(S.focus!=null&&FORMS.includes(S.view)){const f=S.focus;S.focus=null;setTimeout(()=>{const its=document.querySelectorAll('.it');its[f]&&its[f].scrollIntoView({block:'start'})},40)}
 }
@@ -4735,6 +4747,98 @@ function hmShut(){S.modal=null;if(S.modalH){S.modalH=false;S.skipPop=true;histor
 (function(){let y0=0,dy=0,sh=null;document.addEventListener('touchstart',e=>{const t=e.target.closest&&e.target.closest('.hmsh');if(!t||(t.scrollTop>0&&!e.target.closest('.hmgrab'))||e.target.closest('select,button,textarea,input')){sh=null;return}sh=t;y0=e.touches[0].clientY;dy=0},{passive:true});
  document.addEventListener('touchmove',e=>{if(!sh)return;dy=e.touches[0].clientY-y0;if(dy>0){sh.style.transition='none';sh.style.transform='translateY('+dy+'px)'}},{passive:true});
  document.addEventListener('touchend',()=>{if(!sh)return;const t=sh;sh=null;if(dy>70){t.style.transition='transform .18s';t.style.transform='translateY(100%)';setTimeout(()=>{hmShut();rerender()},170)}else{t.style.transition='transform .18s';t.style.transform=''}},{passive:true})})();
+// ---------- الفوائت: ما فات ولم يُؤدَّ، يعوّضه المشرف متى تيسّر ----------
+// g.fw={s:{مفتاح:{st:'ok'|'later'|'del',d:تاريخ الفعل,to:تاريخ رجوع المؤجل}},L:[{id,ty,t,n,nt,d}],from:{فصل:أسبوع}}
+// يُجمع تلقائيًا: عنصر في أسبوع مضى من الجدول (لقاء، مسابقة، كلمة، مشروع) لم يُعلَّم «تم» ولم يُسجَّل في تقرير يوم أو رحلة،
+// ومحور ميدان انتهى لم يمسّه أي عنصر نُفّذ. الجمع يبدأ من أسبوع أول تقرير أو أول «تم» في الفصل، أو من أسبوع يختاره المشرف.
+const FW_TY={m:['🎤','لقاء'],c:['🏆','مسابقة'],w:['🕌','كلمة'],p:['🛠️','مشروع'],ax:['🧭','محور'],b:['📌','برنامج'],o:['📝','أخرى']};
+const FW_ADD=[['m','لقاء'],['b','برنامج'],['ax','محور'],['o','أخرى']];
+let FWC=null;
+function fwCan(){return !GAS||anyEdit()}
+function fwData(g){const f=g.fw||{};return{s:f.s||{},L:f.L||[],from:f.from||{}}}
+function fwTermAuto(g,t,today){const c=(g.jd||{})[t]||{};if(!c.start||c.start>today)return{L:[],from:null};
+ return plWith(t,()=>{const R=jdSemRows(g);const tw=jdWk(today);
+  const rs=(DB.reports||[]).filter(r=>r.groupId===g.id&&r.term===t&&((r.kind==='day'&&!r.noSession)||r.kind==='trip'));
+  const dk={},axd={};rs.forEach(r=>(r.items||[]).forEach(it=>{const k=it.type==='contest'?'contest':itemKey(it);if(k)dk[r.domain+'|'+k]=1;(it.axes||[]).forEach(a=>axd[r.domain+'|'+a]=1)}));
+  const E={};const eff=n=>E[n]||(E[n]=jdEff(g,n));
+  const rk=(n,ref)=>{const[k,id]=ref.split(':');if(k==='c')return 'contest';const e=eff(n);if(!e)return null;const L=k==='m'?e.meet:k==='p'?e.proj:e.words;const i=(L||[]).findIndex(o=>o.id===id);if(i<0)return null;return(k==='m'?'meet:':k==='p'?'proj:':'word:')+i};
+  // أول نشاط في الفصل
+  let from=(g.fw&&g.fw.from&&g.fw.from[t])||null;
+  if(!from){const ws=[];rs.forEach(r=>{const d=r.kind==='trip'?r.from:r.date;if(d)ws.push(jdWk(d))});
+   R.rows.forEach(r=>{if(r.a&&!r.off&&[...r.it.m,...r.it.w,...r.it.p].some(x=>jdIsDone(c,jdDK(r.a.n,x.r))))ws.push(r.w)});
+   (DB.reports||[]).filter(r=>r.groupId===g.id&&r.term===t&&r.kind==='day'&&r.noSession&&r.date).forEach(r=>ws.push(jdWk(r.date)));
+   from=ws.length?ws.sort()[0]:null}
+  if(!from)return{L:[],from:null};
+  const out=[];const dw={};
+  R.rows.forEach(r=>{if(r.off||!r.a)return;const n=r.a.n;const D=dw[n]||(dw[n]={first:r.w,last:r.w,wn:r.wn});D.last=r.w;
+   if(r.w>=tw||r.w<from)return;
+   [...r.it.m,...r.it.w,...r.it.p].forEach(x=>{const done=jdIsDone(c,jdDK(n,x.r))||(()=>{const k=rk(n,x.r);return k&&dk[n+'|'+k]})();
+    if(done){(x.ax||[]).forEach(a=>axd[n+'|'+a]=1);return}
+    const ty=x.k==='m'&&x.ic==='🏆'?'c':x.k;out.push({key:t+'|'+n+'|'+x.r,t,n,ty,title:x.title,lab:x.lab,ic:x.ic,w:r.w,wn:r.wn,auto:1})})});
+  Object.entries(dw).forEach(([n,D])=>{if(D.last>=tw||D.last<from)return;const e=eff(+n);if(!e)return;
+   (e.axes||[]).forEach(a=>{if(!a||!a.title||axd[n+'|'+a.title])return;out.push({key:t+'|'+n+'|ax:'+(a.id||a.title),t,n:+n,ty:'ax',title:a.title,lab:'محور لم يُنفَّذ فيه شيء',ic:FW_TY.ax[0],w:D.last,wn:0,auto:1})})});
+  return{L:out,from}})}
+function fwAll(g){const today=jdToday();let sig='';try{sig=[g.id,today,EDV,JSON.stringify(g.jd||{}),JSON.stringify(g.fw||{}),(DB.reports||[]).length,(DB.reports||[]).filter(r=>r.groupId===g.id).map(r=>r.id+(r.items||[]).length).join(',')].join('#')}catch(e){}
+ if(FWC&&FWC.sig===sig)return FWC.v;const F=fwData(g);const L=[];const froms={};
+ Object.keys(g.jd||{}).sort().forEach(t=>{try{const A=fwTermAuto(g,t,today);froms[t]=A.from;A.L.forEach(x=>L.push(x))}catch(e){}});
+ F.L.forEach(m=>L.push({key:'u|'+m.id,t:m.t||g.term,n:m.n||null,ty:m.ty||'o',title:m.title||'',nt:m.nt||'',ic:(FW_TY[m.ty]||FW_TY.o)[0],lab:(FW_TY[m.ty]||FW_TY.o)[1]+' – أضفته أنت',d:m.d,w:m.d?jdWk(m.d):'',auto:0}));
+ L.forEach(x=>{const s=F.s[x.key];x.s=s||null;x.st=!s?'p':s.st==='later'?(s.to&&s.to>today?'l':'p'):s.st==='ok'?'o':s.st==='del'?'d':'p'});
+ const v={L,froms};FWC={sig,v};return v}
+function fwCount(g){try{return fwAll(g).L.filter(x=>x.st==='p').length}catch(e){return 0}}
+function fwWkTxt(x){if(!x.w)return'';const th=jdAdd(x.w,4);return(x.wn?'الأسبوع '+(JD_ORD[x.wn]||an(x.wn))+' – ':'')+jdHD(th)}
+function fwRow(g,x,can){const ty=FW_TY[x.ty]||FW_TY.o;const k=esc(x.key);const s=x.s||{};
+ const meta=[x.auto?x.lab:ty[1]+' – أضفته أنت',x.ty==='ax'?(x.w?'انتهى ميدانه '+jdHD(jdAdd(x.w,4)):''):fwWkTxt(x)].filter(Boolean).join(' – ');
+ let btns='';if(can){if(x.st==='p')btns=`<button class="fwok" data-act="fwset" data-k="${k}" data-v="ok">✓ عوّضتُ</button><button data-act="fwlater" data-k="${k}">🕓 أجّل</button><button data-act="fwset" data-k="${k}" data-v="del">🗑 احذف</button>`;
+  else if(x.st==='l')btns=`<span class="fwnote grow">مؤجَّل إلى ${esc(jdHD(s.to))}</span><button data-act="fwset" data-k="${k}" data-v="">أرجعه الآن</button>`;
+  else if(x.st==='o')btns=`<span class="fwnote grow">✓ عُوِّض ${s.d?esc(jdHD(s.d)):''}</span><button data-act="fwset" data-k="${k}" data-v="">تراجع</button>`;
+  else if(x.st==='d')btns=`<span class="fwnote grow">محذوف</span><button data-act="fwset" data-k="${k}" data-v="">استرجع</button>`}
+ else if(x.st==='l')btns=`<span class="fwnote">مؤجَّل إلى ${esc(jdHD(s.to))}</span>`;else if(x.st==='o')btns=`<span class="fwnote">✓ عُوِّض</span>`;
+ return `<div class="fwi ${x.st}"><div class="fwt"><span class="fwic">${x.ic||ty[0]}</span><div class="grow"><b>${esc(x.title)}</b><small>${esc(meta)}</small>${x.nt?`<small class="fwnt">${esc(x.nt)}</small>`:''}</div></div>${btns?`<div class="fwb">${btns}</div>`:''}</div>`}
+function vFawait(){const g=myGroup();if(!g)return vHome();const can=fwCan();const A=fwAll(g);const tab=S.fwTab||'p';
+ const cnt=k=>A.L.filter(x=>x.st===k).length;const L=A.L.filter(x=>x.st===tab);
+ const grp={};L.forEach(x=>{const k=x.n?String(x.n):'_';(grp[k]=grp[k]||[]).push(x)});
+ const keys=Object.keys(grp).sort((a,b)=>{const wa=grp[a].map(x=>x.w||'9').sort()[0],wb=grp[b].map(x=>x.w||'9').sort()[0];return a==='_'?1:b==='_'?-1:wa<wb?-1:wa>wb?1:0});
+ const body=keys.map(k=>{const its=grp[k].slice().sort((a,b)=>(a.ty==='ax')-(b.ty==='ax')||(a.w||'').localeCompare(b.w||''));const col=k==='_'?'#6b7a8c':domCol(g,+k);
+  return `<section class="fwg" style="--c:${col}"><h3><i></i><span class="grow">${k==='_'?'بلا ميدان':esc(domName(g.stage,+k))}</span><small>${an(its.length)}</small></h3>${its.map(x=>fwRow(g,x,can)).join('')}</section>`}).join('');
+ const empty={p:A.L.length?'لا شيء ينتظر التعويض الآن. أحسنت!':'لا فوائت. تُجمع هنا تلقائيًا بعد أول تقرير أو أول ✓ في الجدول، ويمكنك أن تضيف بندًا بنفسك.',l:'لا شيء مؤجَّل.',o:'لم تعوّض شيئًا بعد.',d:'لا شيء محذوف.'}[tab];
+ const fr=A.froms[g.term];const setc=!!((g.jd||{})[g.term]||{}).start;
+ return `${appBar('الفوائت',g.name,'home')}<div class="wrap fw">
+ <p class="sm mut" style="margin:10px 2px 0">ما فات ولم يُؤدَّ: لقاء أو برنامج أو محور لم يُسجَّل في تقرير ولم يُعلَّم عليه «تم». عوّضه متى تيسّر لك وقت.</p>
+ <div class="jdst fwst">${[['p','تنتظر'],['l','مؤجَّلة'],['o','عُوِّضت']].map(([k,l])=>`<button class="${tab===k?'on':''}" data-act="fwtab" data-v="${k}"><b>${an(cnt(k))}</b><span>${l}</span></button>`).join('')}</div>
+ ${can?`<button class="btn o w" data-act="fwadd" style="margin-bottom:12px">＋ أضف بندًا فاتك</button>`:''}
+ ${body||`<div class="card empty">${empty}</div>`}
+ <div class="fwft sm mut">${setc?`${fr?`يُجمع تلقائيًا من أسبوع ${esc(jdHD(jdAdd(fr,4)))}`:'لم يبدأ الجمع التلقائي في هذا الفصل بعد.'}${can?` <button class="lnk" data-act="fwfrom">تغيير</button>`:''}`:'حدّد تواريخ الفصل في «الجدول» ليُجمع ما فات تلقائيًا.'}${cnt('d')?` · <button class="lnk" data-act="fwtab" data-v="d">المحذوفة (${an(cnt('d'))})</button>`:''}</div>
+ <div style="height:90px"></div></div>`}
+function fwLaterSheet(k){return `<div class="modal" data-act="closemodal"><div class="sheet jdsh hmsh" data-stop="1"><div class="hmgrab"><i></i></div><h3 style="margin:0 0 4px">🕓 أجّل إلى</h3><p class="sm mut" style="margin:0 0 10px">يختفي من «تنتظر» ثم يرجع إليها في موعده.</p>
+ <div class="fwlt">${[[7,'أسبوع'],[14,'أسبوعين'],[30,'شهر']].map(([d,l])=>`<button class="btn l" data-act="fwlaterdo" data-k="${esc(k)}" data-d="${d}">${l}</button>`).join('')}</div></div></div>`}
+function fwAddSheet(g){const d=S.fwd||(S.fwd={ty:'m',title:'',n:g.domain||'',nt:''});const doms=Object.keys(PLANS[g.stage]||{});
+ return `<div class="modal" data-act="closemodal"><div class="sheet jdsh hmsh" data-stop="1"><div class="hmgrab"><i></i></div><h3 style="margin:0 0 10px">＋ بند فاتك</h3>
+ <label class="sm mut">النوع</label><div class="ntty fwty">${FW_ADD.map(([k,l])=>`<button class="${d.ty===k?'on':''}" data-act="fwty" data-v="${k}">${l}</button>`).join('')}</div>
+ <label class="sm mut">ما الذي فات؟</label><input class="in" id="fwdt" maxlength="160" placeholder="مثل: لقاء الأسبوع الثاني في ميدان الصحة" value="${esc(d.title)}">
+ <label class="sm mut" style="display:block;margin-top:10px">الميدان</label><select class="in" id="fwdn"><option value="" ${d.n?'':'selected'}>بلا ميدان</option>${doms.map(n=>`<option value="${n}" ${String(d.n)===String(n)?'selected':''}>${esc(domName(g.stage,n))}</option>`).join('')}</select>
+ <label class="sm mut" style="display:block;margin-top:10px">ملاحظة (اختياري)</label><textarea class="in" id="fwdnt" rows="2" maxlength="400" placeholder="لماذا فات، أو متى تنوي تعويضه">${esc(d.nt)}</textarea>
+ <button class="btn g w" style="margin-top:12px" data-act="fwsave">حفظ</button></div></div>`}
+function fwFromSheet(g){const c=(g.jd||{})[g.term]||{};let rows=[];try{rows=plWith(g.term,()=>jdSemRows(g)).rows.filter(r=>!r.off&&r.w<=jdWk(jdToday()))}catch(e){}const cur=((g.fw||{}).from||{})[g.term]||'';
+ return `<div class="modal" data-act="closemodal"><div class="sheet jdsh hmsh" data-stop="1"><div class="hmgrab"><i></i></div><h3 style="margin:0 0 4px">من أي أسبوع تُجمع الفوائت؟</h3><p class="sm mut" style="margin:0 0 10px">ما قبل هذا الأسبوع لا يُحسب. «تلقائي» يبدأ من أول تقرير أو أول ✓ في الفصل.</p>
+ <div class="fwfl"><button class="${cur?'':'on'}" data-act="fwfromdo" data-v="">تلقائي</button>${rows.map(r=>`<button class="${cur===r.w?'on':''}" data-act="fwfromdo" data-v="${r.w}"><b>الأسبوع ${JD_ORD[r.wn]||an(r.wn)}</b><small>${esc(jdHD(jdAdd(r.w,4)))}${r.a?' – '+esc(domName(g.stage,r.a.n)):''}</small></button>`).join('')}</div></div></div>`}
+async function fwPut(g,f){const o=fwData(g);g.fw=Object.assign({},{s:o.s,L:o.L,from:o.from},f);FWC=null;rerender();try{await saveGroup(g)}catch(e){toast('تعذّر الحفظ')}}
+document.addEventListener('input',e=>{const el=e.target;if(!el||!S.fwd)return;if(el.id==='fwdt')S.fwd.title=el.value;else if(el.id==='fwdnt')S.fwd.nt=el.value});
+document.addEventListener('change',e=>{const el=e.target;if(el&&el.id==='fwdn'&&S.fwd)S.fwd.n=el.value});
+async function fwAct(a,D){if(a.indexOf('fw')!==0)return false;const g=myGroup();if(!g)return false;
+ if(a==='fwtab'){S.fwTab=D.v;rerender();window.scrollTo(0,0);return true}
+ if(!fwCan()){noPerm('rep');return true}
+ if(a==='fwset'){const o=fwData(g);const s=Object.assign({},o.s);if(D.v)s[D.k]={st:D.v,d:jdToday()};else delete s[D.k];await fwPut(g,{s});toast(D.v==='ok'?'✓ عُوِّض، جزاك الله خيرًا':D.v==='del'?'حُذف من الفوائت':'رجع إلى ما ينتظر');return true}
+ if(a==='fwlater'){jdOpen(fwLaterSheet(D.k));return true}
+ if(a==='fwlaterdo'){const o=fwData(g);const s=Object.assign({},o.s);const to=jdAdd(jdToday(),+D.d||7);s[D.k]={st:'later',d:jdToday(),to};hmShut();await fwPut(g,{s});toast('أُجِّل إلى '+jdHD(to));return true}
+ if(a==='fwadd'){S.fwd={ty:'m',title:'',n:g.domain||'',nt:''};jdOpen(fwAddSheet(g));return true}
+ if(a==='fwty'){S.fwd.ty=D.v;S.modal=fwAddSheet(g);rerender();return true}
+ if(a==='fwsave'){const d=S.fwd||{};const t=String(d.title||'').replace(/\s+/g,' ').trim();if(!t){toast('اكتب ما الذي فات');return true}
+  const o=fwData(g);const L=o.L.slice();L.push({id:'f'+uid(),ty:d.ty||'o',title:t.slice(0,160),n:d.n?+d.n:null,nt:String(d.nt||'').trim().slice(0,400),t:g.term,d:jdToday()});
+  S.fwd=null;S.mDirty=false;hmShut();S.fwTab='p';await fwPut(g,{L});toast('أُضيف إلى الفوائت');return true}
+ if(a==='fwfrom'){jdOpen(fwFromSheet(g));return true}
+ if(a==='fwfromdo'){const o=fwData(g);const from=Object.assign({},o.from);if(D.v)from[g.term]=D.v;else delete from[g.term];hmShut();await fwPut(g,{from});return true}
+ return false}
+function hmFw(g){const n=fwCount(g);if(!n)return'';return `<button class="hmfull fwhm" data-act="go" data-to="fawait"><span>⏳</span><b>الفوائت</b><i class="ntbdg">${an(n)}</i><small class="grow">تنتظر التعويض متى تيسّر</small>${ic('chev',16)}</button>`}
 // ---------- ملاحظات ومقترحات: يكتبها المشرف فتصل المدير ----------
 // تُحفظ في pub (kind:'note') ولا يراها إلا المدير ومجموعة الكاتب؛ ومن ليست له صلاحية التقارير تُحفظ في recs بمفتاح note:
 const NT_TY=[['n','ملاحظة'],['s','مقترح'],['b','خلل في الموقع']];
@@ -5366,6 +5470,7 @@ document.addEventListener('click',async e=>{
  if(await impactAct(a,D,el))return;
  if(await ordAct(a,D))return;
  if(await calAct(a,D))return;
+ if(await fwAct(a,D))return;
  if(await jdAct(a,D))return;
  if(await pubAct(a,D))return;
  if(seenAct(a))return;
