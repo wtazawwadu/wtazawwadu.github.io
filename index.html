@@ -94,9 +94,9 @@ textarea.in{min-height:72px;resize:vertical}
 .bar3 i{display:block;height:100%}
 .leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mut)}.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:4px;vertical-align:middle}
 .modal{position:fixed;inset:0;background:rgba(10,20,30,.5);z-index:50;display:flex;align-items:flex-end;justify-content:center;touch-action:none;overscroll-behavior:contain}
-.modal .sheet{background:#fff;width:100%;max-width:640px;max-height:94vh;max-height:94dvh;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;border-radius:20px 20px 0 0;padding:16px 16px 0}
+.modal .sheet{background:#fff;width:100%;max-width:640px;max-height:94vh;max-height:94dvh;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
 html.mopen,html.mopen body{overflow:hidden}
-.modal .sheet>.acts:last-child{position:sticky;bottom:0;background:#fff;margin:14px -16px 0;padding:10px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);z-index:2}
+.modal .sheet>.acts:last-child{position:sticky;bottom:0;background:#fff;margin:14px -16px calc(-16px - env(safe-area-inset-bottom));padding:10px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);z-index:2}
 .modal .sheet h3{margin:0 0 10px;color:var(--navy)}
 .lb{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:60;display:flex;align-items:center;justify-content:center}
 .lb img{max-width:96vw;max-height:84vh;border-radius:8px}
@@ -137,7 +137,7 @@ html.mopen,html.mopen body{overflow:hidden}
 .hb .t{flex:1;height:12px;background:var(--bg);border-radius:6px;overflow:hidden}.hb .t i{display:block;height:100%;background:var(--green);border-radius:6px}
 .hb b{width:34px;text-align:left}
 .df{padding:10px 16px;border-top:1px solid var(--line);font-size:11.5px;color:var(--mut);text-align:center}
-.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.acts.sfoot>*{margin-top:0!important;flex:1}
 .onlyprint{display:none}
 select.in,.mf.in{height:42px;padding-top:7px;padding-bottom:7px;font-size:14.5px;border-radius:10px;min-height:0}
 .mf.in{height:auto;min-height:42px}
@@ -4165,9 +4165,14 @@ function loadView(){try{const o=JSON.parse(sessionStorage.getItem('tz_view')||'n
 function render(){if(S.pendJoin&&MODE!=='loading'){S.draft={_k:'join',code:S.pendJoin,name:'',phone:'',email:'',pw:'',pw2:''};S.pendJoin=null;S.view='join';S.param={}}
  if(S.view!=='public'&&!S.acc&&GAS&&TOK&&!LOADED.a&&savedAcc()){document.getElementById('app').innerHTML=`<div class="resume"><img src="${LOGO.w}" alt="وتزوّدوا">${dhikrBox()}</div>`;return}
  if(!S.acc&&!PUBLIC.includes(S.view))S.view='login';if(S.acc&&!FREE.includes(S.view)&&!PUBLIC.includes(S.view)&&!me())S.view='roles';const V={myacc:vMyAcc,members:vMembers,notes:vNotes,forgot:vForgot,join:vJoin,login:vLogin,signup:vSignup,home:vHome,groupset:vGroupSet,newkind:vNewKind,day:vDayForm,trip:vTripForm,honor:vHonorForm,maeen:vMaeenForm,open:vOpen,prog:vProg,domains:vDomains,help:vHelp,domorder:vOrder,dompub:vPub,bulk:vBulk,domrebuild:vRebuild,domain:vDomain,signin:vSignin,adminsetup:vAdminSetup,claim:vClaim,roles:vRoles,addgroup:vAddGroup,hved:vHvEdit,extrep:vExtRep,public:vPublic,adminrep:vAdmin,accounts:vAdmin,domrep:vDomRep,admin:vAdmin,admingroup:vAdminGroup,share:vShare,jadwal:vJadwal,plansum:vPlanSum,bulletin:vBulletin,planadmin:vPlanAdmin,taqweem:vTaqweem,maeencur:vMaeenCur,mueen:vMueen,fawait:vFawait};
- let h;try{h=(V[S.view]||vLogin)()}catch(err){console.error(err);const u=me();S.view=u?(u.role==='admin'?'admin':'home'):'login';S.param={};h=V[S.view]()}saveView();h=gnav(h);if(S.view!=='home'&&S.modal)h+=S.modal;if(S.lb)h+=lbHtml();document.getElementById('app').innerHTML=h;document.documentElement.classList.toggle('mopen',!!document.querySelector('.modal')||!!S.lb);document.documentElement.classList.toggle('hasgnav',!!document.querySelector('.bnav'));if(typeof maybeTour==='function')maybeTour();if(typeof enhanceSel==='function')enhanceSel();rdSave();edView();document.documentElement.classList.toggle('noptr',FORMS.includes(S.view)||!!edSaveBtn(false)||!!edSaveBtn(true));rdHomeAsk();
+ let h;try{h=(V[S.view]||vLogin)()}catch(err){console.error(err);const u=me();S.view=u?(u.role==='admin'?'admin':'home'):'login';S.param={};h=V[S.view]()}saveView();h=gnav(h);if(S.view!=='home'&&S.modal)h+=S.modal;if(S.lb)h+=lbHtml();document.getElementById('app').innerHTML=h;document.documentElement.classList.toggle('mopen',!!document.querySelector('.modal')||!!S.lb);document.documentElement.classList.toggle('hasgnav',!!document.querySelector('.bnav'));if(typeof maybeTour==='function')maybeTour();if(typeof enhanceSel==='function')enhanceSel();sheetFoot();rdSave();edView();document.documentElement.classList.toggle('noptr',FORMS.includes(S.view)||!!edSaveBtn(false)||!!edSaveBtn(true));rdHomeAsk();
  if(S.focus!=null&&FORMS.includes(S.view)){const f=S.focus;S.focus=null;setTimeout(()=>{const its=document.querySelectorAll('.it');its[f]&&its[f].scrollIntoView({block:'start'})},40)}
 }
+// زر الحفظ في النوافذ السفلية: يُثبَّت أسفل النافذة فوق شريط الجوال (safe-area) ولا يلتصق بحافة الشاشة
+function sheetFoot(){try{document.querySelectorAll('.modal .sheet').forEach(sh=>{const last=sh.lastElementChild;if(!last||last.classList.contains('acts'))return;
+ const b=[...sh.querySelectorAll(SAVESEL)].filter(x=>!x.closest('.acts')).pop();if(!b)return;let top=b;while(top.parentElement&&top.parentElement!==sh)top=top.parentElement;if(top!==last)return;
+ const mv=top===b||!top.querySelector('input,textarea,select')?top:(b.parentElement!==top&&!b.parentElement.querySelector('input,textarea,select')?b.parentElement:b);
+ const w=document.createElement('div');w.className='acts sfoot';w.appendChild(mv);sh.appendChild(w)})}catch(e){}}
 function rerender(){const y=window.scrollY;const sh=document.querySelector('.modal .sheet');const sy=sh?sh.scrollTop:0;render();window.scrollTo(0,y);const s2=document.querySelector('.modal .sheet');if(s2&&sy)s2.scrollTop=sy}
 function lbHtml(){const{key,i}=S.lb;const a=LBS[key]||[];return `<div class="lb" data-act="lbclose"><img src="${a[i]}" data-stop="1" alt=""><button class="c" data-act="lbclose">✕</button>${a.length>1?`<button class="pv" data-act="lbnav" data-d="-1">›</button><button class="n" data-act="lbnav" data-d="1">‹</button>`:''}<div class="cnt">${an(i+1)} / ${an(a.length)}</div></div>`}
 function newDraft(k){const g=myGroup();
