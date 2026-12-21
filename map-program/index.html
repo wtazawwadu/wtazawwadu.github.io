@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>خريطة برنامج وتزوّدوا</title>
+<meta name="claude:search" content="رسم تشجيري تفاعلي بالعربية يشرح للمشرف برنامج «وتزوّدوا»: فرع الميدان (التخطيط والتنفيذ) وفرع مَعين القيم (القرآن والسنة والسيرة). يضغط المشرف على الفرع فيظهر ما تحته، وعلى المرحلة فتظهر عناوين ميادينها، وزر لمزايا البرنامج، وفي آخره مثال ببطاقة ميدان الوقت أو الصلاة لكل مرحلة. خريطة ذهنية، شجرة، مخطط تنظيمي.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Plex;font-weight:400;src:url(latin-400.woff2)}
+@font-face{font-family:Plex;font-weight:700;src:url(latin-700.woff2)}
+@font-face{font-family:PlexAr;font-weight:400;src:url(arabic-400.woff2)}
+@font-face{font-family:PlexAr;font-weight:700;src:url(arabic-700.woff2)}
+:root{color-scheme:light;--ink:#22303a;--soft:#55646e;--g:#0a655f;--b:#0c5a9a;--gold:#9a6817}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.65 PlexAr,Plex,"IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+button,summary{font:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+p,h1,h2,h3,ul{margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+main{max-width:1180px;margin:auto;padding:22px 16px 120px}
+header{text-align:center}
+header img{width:min(210px,52vw);height:auto;display:block;margin:auto}
+.aya{color:var(--g);font-weight:700;font-size:clamp(17px,4.6vw,22px);line-height:1.8;margin-top:6px;text-wrap:balance}
+h1{font-size:clamp(17px,4.6vw,23px);line-height:1.6;margin:8px auto 0;max-width:34em;text-wrap:balance}
+.ch{text-align:center;font-weight:700;font-size:17px;color:var(--b);background:#e8eff7;border-radius:20px;width:fit-content;margin:14px auto 0;padding:5px 18px}
+.fork{display:block;width:100%;height:54px;margin-top:8px}
+.fork path{fill:none;stroke-width:4;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.heads{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.head{border:3px solid var(--c);border-radius:18px;background:#fff;color:var(--c);padding:12px 8px;min-height:84px;line-height:1.4}
+.head b{display:block;font-size:clamp(20px,5.6vw,26px)}
+.head span{font-size:15px}
+.head[aria-pressed=true]{background:var(--c);color:#fff}
+.g{--c:var(--g);--t:#e6f3f1;--l:#8cc4bf}.b{--c:var(--b);--t:#e8eff7;--l:#8fb4d4}
+.panes{margin-top:0}
+.pane{display:none;padding-top:26px;position:relative}
+.pane.on{display:block}
+.pane::before{content:"";position:absolute;top:0;height:26px;width:4px;background:var(--c);inset-inline-start:calc(25% - 5px)}
+.pane.b::before{inset-inline-start:calc(75% + 1px)}
+.say{background:var(--t);border-radius:16px;padding:14px 16px}
+@media(min-width:900px){
+ .heads,.panes{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+ .pane{display:block}.head,.head[aria-pressed]{background:var(--c);color:#fff;cursor:default}
+ .pane::before,.pane.b::before{inset-inline-start:calc(50% - 2px)}
+}
+</style>
+<main>
+<header><img src="logo.png" alt="وتزوّدوا"><p class="aya">﴿وَتَزَوَّدُوا فَإِنَّ خَيْرَ الزَّادِ التَّقْوَى﴾</p>
+<p class="aya">﴿قُلْ إِنَّ صَلَاتِي وَنُسُكِي وَمَحْيَايَ وَمَمَاتِي لِلَّهِ رَبِّ الْعَالَمِينَ﴾</p>
+<h1>نتزوّد من معين القرآن والسنة، ونقتدي بهدي النبي ﷺ، لنحيا بقيم الإسلام في ميادين الحياة</h1></header>
+<p class="ch">اختر المسار: الميادين أو مَعين القيم</p>
+<svg class="fork" viewBox="0 0 100 54" preserveAspectRatio="none" aria-hidden="true"><path stroke="#0a655f" d="M50 0V14Q50 27 62 27H67Q75 27 75 40V54"/><path stroke="#0c5a9a" d="M50 0V14Q50 27 38 27H33Q25 27 25 40V54"/></svg>
+<div class="heads">
+ <button class="head g" id="h-g" aria-pressed="true"><b>الميادين</b><span>نعيش القيم في الحياة</span></button>
+ <button class="head b" id="h-b" aria-pressed="false"><b>مَعين القيم</b><span>نأخذ القيم من منبعها</span></button>
+</div>
+
+<style>
+.tree{list-style:none;padding:0;margin:0}
+.tree>li{position:relative;padding-inline-start:30px;padding-top:16px}
+/* الجذع والغصن */
+.tree>li::before{content:"";position:absolute;inset-inline-start:8px;top:0;height:100%;width:3px;background:var(--l)}
+.tree>li:last-child::before{display:none}
+.tree>li::after{content:"";position:absolute;inset-inline-start:8px;top:0;width:22px;height:calc(16px + var(--mid,27px));border:solid var(--l);border-width:0 0 3px;border-inline-start-width:3px;border-end-start-radius:14px}
+details{border:2px solid var(--c);border-radius:14px;background:#fff}
+summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 14px;font-weight:700;font-size:18px;line-height:1.4}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";margin-inline-start:auto;color:var(--c);font-size:26px;line-height:1;width:22px;text-align:center;flex:none}
+details[open]>summary::after{content:"−"}
+.n{flex:none;min-width:34px;height:34px;border-radius:17px;background:var(--c);color:#fff;display:grid;place-items:center;font-size:18px}
+.in{padding:0 14px 14px}
+.lim{--mid:32px}
+.sec>details{background:var(--t)}
+.sec>details>summary{font-size:21px;min-height:60px;color:var(--c);flex-wrap:nowrap}
+.sec small{display:block;font-size:15px;font-weight:400;color:var(--ink)}
+.sec>details>.in{padding:0 12px 14px 12px}
+.sec .tree>li{padding-top:12px;padding-inline-start:26px}
+.sec .tree>li::after{height:calc(12px + 27px);width:18px}
+.rows{display:grid;gap:8px;margin-top:8px}
+.rows>div{background:var(--t);border-radius:10px;padding:9px 12px}
+.rows b{color:var(--c)}
+.coin{margin:12px 26px 0 0;padding:12px 14px;border-radius:14px;background:#fff;border:2px dashed var(--g);font-size:16px}
+.coin b{color:var(--g)}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;text-align:center}
+.st>div{background:#fff;border-radius:12px;padding:8px 4px;line-height:1.35;font-size:15px}
+.st b{display:block;font-size:30px;color:var(--c);line-height:1.2}
+.st button{background:#fff;border:2px solid var(--l);border-radius:12px;padding:8px 4px;line-height:1.35;font-size:15px;color:var(--ink)}
+.st button[aria-expanded=true]{background:var(--c);border-color:var(--c);color:#fff}
+.st button[aria-expanded=true] b{color:#fff}
+.names{background:#fff;border-radius:12px;padding:10px 12px;margin-top:8px;font-size:13.5px;line-height:1.4}
+.names b{color:var(--c)}.names div+div{border-top:1px solid var(--t);margin-top:8px;padding-top:8px}
+.names ul{list-style:none;padding:0;margin-top:5px;display:flex;flex-wrap:wrap;gap:5px}
+.names li{border:1.5px solid var(--l);border-radius:9px;padding:2px 8px}
+.blue{--c:var(--b);--t:#e8eff7}.green{--c:var(--g);--t:#e6f3f1}.gold{--c:var(--gold);--t:#f8f1e1}
+.rows .k1{background:#e8eff7}.rows .k1 b{color:var(--b)}.rows .k2{background:#f7e6ec}.rows .k2 b{color:#a23b5b}.rows .k3{background:#e6f3f1}.rows .k3 b{color:var(--g)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.duo>div{border-radius:12px;overflow:hidden;background:var(--t);text-align:center}
+.duo h3{background:var(--c);color:#fff;font-size:17px;padding:7px 4px}
+.duo p{padding:8px 6px;line-height:1.45;font-size:15px}.duo p b{color:var(--c);display:block;font-size:17px}
+.duo p+p{border-top:2px solid #fff}
+.note{margin-top:14px;padding:12px 14px;border-radius:14px;background:#e8eff7;border-inline-start:5px solid var(--b);font-size:16px}.note b{color:var(--b)}
+.on-step{box-shadow:0 0 0 4px #e3c27d}
+.opt{border-style:dashed}
+.mq>summary{background:var(--c);color:#fff;border-radius:11px}.mq>summary::after{color:#fff}.mq[open]>summary{border-radius:11px 11px 0 0;margin-bottom:10px}
+.bar{position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid #d5dde1;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;gap:10px}
+.bar button{min-height:48px;border-radius:24px;border:2px solid var(--b);background:#fff;color:var(--b);font-weight:700;padding:4px 18px;white-space:nowrap}
+.bar #next{background:var(--b);color:#fff;flex:0 1 260px}
+</style>
+<div class="panes" id="panes"></div>
+<style>
+#ex{margin-top:44px;border-top:3px solid #d5dde1;padding-top:20px;text-align:center}
+#ex h2{font-size:26px;color:var(--ink);line-height:1.4}
+.pick{display:flex;justify-content:center;gap:8px;margin-top:12px}
+.pick button{min-height:48px;flex:0 1 150px;border:2px solid var(--c);border-radius:14px;background:#fff;color:var(--c);font-weight:700;padding:4px 8px}
+.pick button[aria-pressed=true]{background:var(--c);color:#fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px;margin-top:18px}
+.cards button{padding:0;border:1px solid #cfd9de;border-radius:10px;overflow:hidden;background:#fff;display:block;width:100%}
+.cards img{display:block;width:100%;height:auto;aspect-ratio:1405/1988}
+#zoom{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:#fff}
+#zoom div{height:100%;overflow:auto;touch-action:pan-x pan-y pinch-zoom}
+#zoom img{display:block;width:max(1000px,100%);max-width:none;height:auto;margin:auto}
+@media(min-width:1100px){#zoom img{width:1100px}}
+#close{position:fixed;inset-inline-start:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));min-height:48px;padding:4px 24px;border:0;border-radius:24px;background:var(--b);color:#fff;font-weight:700;box-shadow:0 2px 10px #0005}
+</style>
+<style>
+#mz{margin-top:36px}
+#mzb{width:100%;min-height:64px;border:3px solid var(--gold);border-radius:18px;background:#fff;color:var(--gold);font-weight:700;font-size:22px;display:block}
+#mzb[aria-expanded=true]{background:var(--gold);color:#fff}
+#mzl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,45%),1fr));gap:10px;margin-top:12px}
+#mzl[hidden]{display:none}
+#mzl div{background:#f8f1e1;border-radius:14px;padding:12px 10px;text-align:center;font-size:15px;line-height:1.5}
+#mzl b{display:block;color:var(--gold);font-size:19px}
+</style>
+<section id="mz"><button id="mzb" aria-expanded="false" aria-controls="mzl">مزايا البرنامج</button>
+<div id="mzl" hidden><div><b>الشمولية</b>ميادين تغطي جوانب حياة الطالب</div><div><b>التنوع</b>لقاءات وكلمات ومشاريع ومسابقات</div><div><b>التكرار المتجدد</b>تتكرر القيمة، وتُعرض في كل ميدان بما يناسبه، فتترسخ دون ملل</div><div><b>الجاهزية</b>كل ميدان ببطاقة جاهزة للتنفيذ</div><div><b>الترابط</b>كل نشاط مربوط بمحور وقيمة</div><div><b>المرونة</b>تقديم وتأخير وتعديل وإضافة</div></div></section>
+<section id="ex"><h2>مثال تطبيقي</h2><p>اختر الميدان والمرحلة، ثم اضغط البطاقة لتكبيرها.</p>
+<div class="pick green" id="pd"><button data-d="waqt" aria-pressed="false">الوقت</button><button data-d="salah" aria-pressed="false">الصلاة</button></div>
+<div class="pick blue" id="ps"><button data-s="el" aria-pressed="false">ابتدائي</button><button data-s="mid" aria-pressed="false">متوسط</button><button data-s="sec" aria-pressed="false">ثانوي</button></div>
+<div class="cards" id="cards"></div></section>
+</main>
+<dialog id="zoom" aria-label="البطاقة مكبّرة"><div><img id="zi" alt=""></div><button id="close">إغلاق</button></dialog>
+<div class="bar"><button id="next">ابدأ</button><button id="all">افتح الكل</button></div>
+
+<script>{
+const rows=a=>`<div class="rows">${a.map(([k,v])=>`<div><b>${k}:</b> ${v}</div>`).join('')}</div>`;
+const leaf=(t,n,body,cls='')=>`<li><details class="step ${cls}"><summary>${n?`<span class="n">${n}</span>`:''}<span>${t}</span></summary><div class="in">${body}</div></details></li>`;
+const sec=(t,s,body)=>`<li class="sec lim"><details class="step"><summary><span>${t}<small>${s}</small></span></summary><div class="in">${body}</div></details></li>`;
+const tree=a=>`<ul class="tree">${a.join('')}</ul>`;
+
+const ST=[
+['el','ابتدائي عليا','٢٤','٨',[['الصف الرابع','الإيمان بالله، الوقت، الأسرة، القرآن الكريم، شهر الخير، مكارم الأخلاق، الصلاة، الصحة'],['الصف الخامس','الرسول ﷺ، معرفة الذات، الصحبة، الذكر، الانفعالات، التواصل، آيات الله في الكون، التفكير'],['الصف السادس','أركان الإيمان، العلم، المسؤولية، الاستقامة، العمل، التقنية، القدوات، المجتمع']]],
+['mid','متوسط','٣٣','١١',[['السنة الأولى','الإيمان بالله، الوقت، الصحة، العالم الرقمي، القرآن، الصيام، الهوية والاهتمام، الأسرة، آيات الأرض والسماء، النمو، الصداقة'],['السنة الثانية','الإيمان بالرسول ﷺ، المدرسة، النفس، التواصل، الصلاة، الذكر والدعاء، الأفكار والتفكير، المجتمع، البر والإحسان، الأمن والسلامة، التطوع'],['السنة الثالثة','أركان الإيمان، العلم والتعلم، الوطن، الإدارة، الاستقامة، القدوة والاقتداء، المال، الإعلام، الدعوة، العمل والمهن، القيادة']]],
+['sec','ثانوي','٣٣','١١',[['السنة الأولى','العقيدة، الصلاة، الوقت، الصحبة، القرآن الكريم، الصيام، النفس، الأسرة، آيات الأرض والسماء، الصحة، التطوع'],['السنة الثانية','الرسول ﷺ، تزكية النفس، التفكير، التواصل، الذكر، التعلم، المجتمع، العفة، الأمن، العالم الرقمي، التاريخ الإسلامي'],['السنة الثالثة','الوعي الفكري، الاستقامة، الإعلام، تطوير الذات، العلم الشرعي، الأخلاق، المال، اللغة العربية، القيادة، الدعوة إلى الله، الاستعداد الدراسي والمهني']]]];
+const field=`<div class="say">الميدان جانب من حياة الطالب. اضغط المرحلة لترى ميادينها.
+<div class="st">${ST.map(([k,n,a,y])=>`<button id="st-${k}" data-k="${k}" aria-expanded="false" aria-controls="names"><b>${a}</b>${n}<br>${y} في السنة</button>`).join('')}</div><div class="names" id="names" hidden></div></div>`+tree([
+sec('التخطيط','ماذا نريد أن نغرس؟',tree([
+ leaf('المحاور','٥','<p>موضوعات الميدان، ولكل محور ثلاثة آثار مرجوة:</p>'+'<div class="rows"><div class="k1"><b>معرفة:</b> ماذا يعرف الطالب؟</div><div class="k2"><b>شعور:</b> ماذا يستشعر في قلبه؟</div><div class="k3"><b>عمل:</b> ماذا يفعل في يومه؟</div></div>'),
+ leaf('الخلاصة','','<div class="duo"><div class="green"><h3>الزاد القيمي</h3><p><b>قلبي</b>كالمراقبة والشكر</p><p><b>سلوكي</b>كالصدق والأمانة</p></div><div class="blue"><h3>الروافد</h3><p><b>معرفي</b>ما يحتاجه من علم</p><p><b>مهاري</b>ما يحتاجه من مهارة</p></div></div>')
+ ])+'<p class="coin"><b>وجهان لعملة واحدة:</b> المحاور تفصيل الميدان، والزاد والروافد خلاصتها.</p>'),
+sec('التنفيذ','كيف نقدّمه للطلاب؟',tree([
+ leaf('اللقاءات','٤',rows([['معرفي','تغلب عليه المعلومات التي تفيد الطالب في الميدان'],['مهاري','تغلب عليه المهارات التي يحتاجها في الميدان'],['تربوي','يركّز على التغذية القلبية والسلوكية'],['طلابي','يغطي في الغالب جزءًا من الثلاثة بحسب الموضوع']]),'green'),
+ leaf('كلمات بعد الصلاة','٦','<p>كلمات قصيرة، كل كلمة تخدم معنى من معاني الميدان.</p>'),
+ leaf('المشاريع والوسم','٦','<p>ستة مشاريع يطبّق بها الطلاب ما تعلموه، ومعها وسم تفاعلي يجيبون عن سؤاله بإجابة مختصرة.</p>','green'),
+ leaf('المسابقة','١','<p>مسابقة ثقافية أو حركية تخدم هدف الميدان.</p>'),
+ leaf('إضافات اختيارية','','<p>كالزيارات والرحلات التربوية، وما يراه المربي.</p>','opt')
+ ]))]);
+
+const src=(t,s,q,h,l,r,m)=>sec(t,s,tree([leaf('حفظ','',h),leaf('لقاءات','',l),leaf(q,'',r),leaf('المقرر','','<p>واحد للحفظ واللقاءات والقراءة:</p>'+m,'mq')]));
+const S=(a,b,c)=>rows([['ابتدائي عليا',a],['متوسط',b],['ثانوي',c]]);
+const spring=`<div class="say">مسار مستمر مع الميادين، يربط الطالب بالوحي والسيرة، ويُقدَّم لأي تقسيم يراه المربي، سواءً للنشاط كاملًا، أو لدفعة، أو لمجموعة منتخبة.</div>`+tree([
+src('القرآن الكريم','كلام الله، أصل القيم','قراءة التفسير','<p>حفظ المقرر ومراجعته.</p>','<p>في التفسير، وربط الآيات بالقيم وبحياة الطالب.</p>',S('تفسير جزء عمّ للعصيمي، أو تفسير العشر الأخير','المختصر في التفسير، وتفسير العشر الأخير، والقرآن تدبر وعمل','المختصر في التفسير، وتفسير العشر الأخير، والقرآن تدبر وعمل'),S('جزء عمّ','عمّ، ثم تبارك، ثم قد سمع','جزء ٢٧، ثم ٢٦، ثم سورة الكهف')),
+src('السنة النبوية','هدي النبي ﷺ في القول والعمل','قراءة الشرح','<p>حفظ الأحاديث المقررة ومراجعتها.</p>','<p>في شرح الأحاديث المقررة والعمل بها.</p>','<p>قراءة شرح الأحاديث المقررة.</p>',S('أحاديث الأذكار من «مختصر الأذكار والآداب» للقاسم (٤٩ حديثًا)','بعض أحاديث الآداب من الكتاب نفسه، ثم «الأربعون الولدانية»','«الأربعون النووية»، ثم بعض أحاديث «عمدة الأحكام»')),
+src('السيرة النبوية','القيم في حياة النبي ﷺ','قراءة السيرة','<p>منظومة «المنيرة» في الصف الرابع.</p>','<p>تُروى السيرة على ستة فصول دراسية، من قبل البعثة إلى الوفاة، ويتعمق العرض بحسب المرحلة.</p>','<p>القراءة في كتاب المرحلة.</p>',S('منظومة «المنيرة»، و«السيرة النبوية للأطفال والناشئة»','«روضة الأنوار»','«الرحيق المختوم» أو «المختصر في السيرة»'))
+])+'<p class="note"><b>مسار خاص:</b> للطلاب المتقدمين أو المنجزين في حفظ القرآن أو السنة، ينطلقون فيه بما يناسب مستواهم.</p>';
+const $=i=>document.getElementById(i);
+$('panes').innerHTML=`<section class="pane g on" id="p-g" aria-label="الميادين">${field}</section><section class="pane b" id="p-b" aria-label="مَعين القيم">${spring}</section>`;
+const show=k=>{for(const x of 'gb'){$('p-'+x).classList.toggle('on',x===k);$('h-'+x).setAttribute('aria-pressed',x===k)}};
+for(const k of 'gb')$('h-'+k).onclick=()=>{show(k);at=-1;clear();label()};
+const names=$('names');
+document.querySelectorAll('.st button').forEach(b=>b.onclick=()=>{const o=b.getAttribute('aria-expanded')==='true';
+ document.querySelectorAll('.st button').forEach(x=>x.setAttribute('aria-expanded',x===b&&!o));names.hidden=o;
+ if(!o)names.innerHTML=ST.find(x=>x[0]===b.dataset.k)[4].map(([y,t])=>`<div><b>${y}</b><ul>${t.split('، ').map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')});
+let ed='',es='';
+const card=()=>{document.querySelectorAll('#pd button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===ed));
+ document.querySelectorAll('#ps button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===es));
+ $('cards').innerHTML=ed&&es?[1,2].map(n=>`<button data-src="${ed}-${es}-${n}.webp" aria-label="تكبير البطاقة"><img src="${ed}-${es}-${n}.webp" alt="بطاقة المشرف، ميدان ${ed==='waqt'?'الوقت':'الصلاة'}، ${{el:'الابتدائي',mid:'المتوسط',sec:'الثانوي'}[es]}، ${n===1?'التخطيط':'التنفيذ'}"></button>`).join(''):''};
+$('pd').onclick=e=>{const d=e.target.dataset.d;if(d){ed=ed===d?'':d;card()}};
+$('ps').onclick=e=>{const d=e.target.dataset.s;if(d){es=es===d?'':d;card()}};
+$('cards').onclick=e=>{const b=e.target.closest('button');if(!b)return;const im=b.firstChild;$('zi').src=b.dataset.src;$('zi').alt=im.alt;$('zoom').showModal();
+ const w=$('zoom').firstElementChild;w.scrollTop=0;w.scrollLeft=0};
+$('close').onclick=()=>$('zoom').close();
+const mz=o=>{$('mzl').hidden=!o;$('mzb').setAttribute('aria-expanded',o)};$('mzb').onclick=()=>mz($('mzl').hidden);
+const steps=[...document.querySelectorAll('.step')];let at=-1,seq=steps;
+const clear=()=>steps.forEach(s=>s.classList.remove('on-step'));
+const label=()=>{$('next').textContent=at<0?'ابدأ':at<steps.length-1?'التالي':at<steps.length?'المزايا':at===steps.length?'المثال':'أعد من البداية';
+ $('all').textContent=steps.every(s=>s.open)?'أغلق الكل':'افتح الكل'};
+$('next').onclick=()=>{clear();
+ if(at===steps.length-1||at===steps.length){at++;const m=at===steps.length;if(m)mz(true);$(m?'mz':'ex').scrollIntoView({block:m?'center':'start',behavior:'smooth'});label();return}
+ if(at>steps.length){at=-1;mz(false);steps.forEach(s=>s.open=false);show('g');scrollTo({top:0,behavior:'smooth'});label();return}
+ if(at<0){const k=$('h-b').getAttribute('aria-pressed')==='true'?'p-b':'p-g',f=x=>x.closest('.pane').id===k;seq=[...steps.filter(f),...steps.filter(x=>!f(x))]}
+ const s=seq[++at];show(s.closest('.pane').id.slice(2));
+ // نغلق ما سبق ونبقي الفرع الأب مفتوحًا
+ steps.forEach(x=>x.open=x===s||x.contains(s));
+ s.classList.add('on-step');s.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});label()};
+$('all').onclick=()=>{const o=!steps.every(s=>s.open);steps.forEach(s=>s.open=o);clear();at=-1;label()};
+document.addEventListener('toggle',label,true);
+steps[0].open=true;label();
+}</script></body></html>
