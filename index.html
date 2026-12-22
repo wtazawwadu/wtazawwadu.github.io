@@ -1292,12 +1292,15 @@ async function initStore(){try{if(window.claude&&window.claude.use){DBX=await wi
  window.netOk=()=>{if(netNote&&LOADED.g){netNote='';softRender()}};
  DBX.collection('groups').onSnapshot(q=>{DB.groups=q.docs.map(d=>Object.assign(JSON.parse(JSON.stringify(d.data())),{id:d.id}));LOADED.g=true;done();if(!S.acc)restoreMe();softRender()},onErr);
  DBX.collection('reports').onSnapshot(q=>{DB.reports=q.docs.map(d=>Object.assign(JSON.parse(JSON.stringify(d.data())),{id:d.id}));LOADED.r=true;done();softRender()},onErr);
- DBX.collection('accounts').onSnapshot(q=>{DB.accounts=q.docs.map(d=>Object.assign(JSON.parse(JSON.stringify(d.data())),{id:d.id}));LOADED.a=true;done();if(!S.acc)restoreMe();softRender()},onErr);
+ DBX.collection('accounts').onSnapshot(q=>{DB.accounts=q.docs.map(d=>Object.assign(JSON.parse(JSON.stringify(d.data())),{id:d.id}));LOADED.a=true;done();if(!S.acc)restoreMe();else if(accGuard())return;softRender()},onErr);
  DBX.collection('edits').onSnapshot(q=>{const o={};q.docs.forEach(d=>o[d.id]=JSON.parse(JSON.stringify(d.data())));DB.edits=o;bumpEdits();LOADED.e=true;done();softRender()},onErr);
  DBX.collection('recs').onSnapshot(q=>{const o={};q.docs.forEach(d=>o[d.id]=d.data().v||'');DB.recs=o;LOADED.c=true;done();softRender()},onErr);
  if(GAS){DBX.collection('pub').onSnapshot(q=>{DB.pub=q.docs.map(d=>Object.assign(JSON.parse(JSON.stringify(d.data())),{id:d.id}));softRender()},()=>{});
   DBX.collection('resp').onSnapshot(q=>{DB.resp=q.docs.map(d=>Object.assign(JSON.parse(JSON.stringify(d.data())),{id:d.id}));softRender()},()=>{})}}
 function softRender(){if(typeof ORDDRAG!=='undefined'&&ORDDRAG)return;if(S.view==='domorder'&&S.ordDirty)return;const ae=document.activeElement;if(ae&&(ae.tagName==='INPUT'||ae.tagName==='TEXTAREA'))return;if(FORMS.includes(S.view)&&S.view!=='newkind')return;if(S.modal&&S.ed)return;if(document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.rec)return;rerender()}
+// من حُذف حسابه أو أُزيل من المجموعة والموقع مفتوح عنده: يخرج منها عند أول تحديث
+function accGuard(){if(!GAS||!S.me)return false;const a=ACC(S.acc);if(a&&(S.me==='admin'?a.admin:(a.groups||[]).includes(S.me.slice(2))))return false;
+ S.modal=null;S.draft=null;S.hist=[];S.param={};S.me=null;if(a)S.view='roles';else{S.acc=null;S.view='signin'}rememberMe();render();toast(a?'لم تعد هذه اللوحة ضمن حسابك':'انتهى الدخول، سجّل الدخول من جديد');return true}
 function restoreMe(){try{const ac=localStorage.getItem('tz_acc_'+MODE);const m=localStorage.getItem('tz_me_'+MODE);const a=ac&&ACC(ac);if(!a)return;S.acc=a.id;const r=rolesOf(a);if(m&&r.some(x=>x.id===m)){S.me=m;S.view=m==='admin'?'admin':'home';loadView()}else if(r.length===1){S.me=r[0].id;S.view=S.me==='admin'?'admin':'home'}else S.view='roles'}catch(e){}}
 function rememberMe(){try{S.me?localStorage.setItem('tz_me_'+MODE,S.me):localStorage.removeItem('tz_me_'+MODE);S.acc?localStorage.setItem('tz_acc_'+MODE,S.acc):localStorage.removeItem('tz_acc_'+MODE)}catch(e){}}
 async function write(fn){if(MODE!=='cloud')return save();try{await fn();return true}catch(e){try{await new Promise(r=>setTimeout(r,600+Math.random()*600));await fn();return true}catch(e2){toast(e2&&e2.code==='quota_exceeded'?'امتلأت مساحة البيانات':(e2&&e2.msg)||'تعذّر الحفظ، حاول مرة أخرى');try{if(GAS&&DBX&&DBX.pull)DBX.pull()}catch(e3){}return false}}}
@@ -1864,10 +1867,12 @@ function vAdminGroup(){const g=G(S.param.id);const t=S.param.tab||'term';const r
  let body='';if(t==='term')body=docTerm(g,g.term,false);else if(t==='dom')body=`<div class="chips noprint" style="margin-bottom:6px">${doms.map(n=>`<button class="chip ${n===dsel?'on':''}" data-act="agdom" data-v="${n}">${esc(domName(g.stage,n))}</button>`).join('')}</div>`+docDomain(g,dsel,g.term,false);
  else body=`<div class="card lst" style="padding:0">${rs.map(r=>`<div class="li" data-act="open" data-id="${r.id}"><div class="ico">${KIC[r.kind]}</div><div class="grow"><b>${esc(rTitle(r))}</b><small>${esc(rSub(r))}</small></div></div>`).join('')}</div>`;
  return `${appBar(g.name,STAGES[g.stage],'admin')}<div class="wrap"><div class="tabs">${[['term','تقرير الفصل'],['dom','تقرير الميدان'],['list','كل التقارير']].map(([k,v])=>`<button class="tab ${t===k?'on':''}" data-act="agtab" data-v="${k}">${v}</button>`).join('')}</div>${body}
- ${GAS?`<div class="card sec noprint"><div class="sech">👥 مشرفو المجموعة</div>${memberRows(g,true)}</div>`:''}${adminGroupDomCard(g)}<div class="card sec noprint dzone"><div class="sech">⚠️ حذف المجموعة</div><p class="sm mut">يحذف المجموعة وتقاريرها كلها (${an(rs.length)} تقريرًا) واستباناتها وحصادها نهائيًا، ولا يمكن التراجع. حساب المشرف يبقى، وصورها في Drive تبقى.</p><button class="btn d w" data-act="gdelask" data-id="${g.id}">🗑️ حذف المجموعة</button></div></div>`}
+ ${GAS?`<div class="card sec noprint"><div class="sech">👥 مشرفو المجموعة</div>${hasMain(g)?'':'<p class="sm pend">لا مشرف رئيسي لهذه المجموعة. أرسل رمز دعوة لمشرفها الجديد، وبعد انضمامه اضغط «اجعله الرئيسي».</p>'}${memberRows(g,true)}<div class="hr" style="border-top:1px solid var(--line);margin:10px 0"></div>${inviteBox(g)}</div>`:''}${adminGroupDomCard(g)}<div class="card sec noprint dzone"><div class="sech">⚠️ حذف المجموعة</div><p class="sm mut">يحذف المجموعة وتقاريرها كلها (${an(rs.length)} تقريرًا) واستباناتها وحصادها نهائيًا، ولا يمكن التراجع. حساب المشرف يبقى، وصورها في Drive تبقى.</p><button class="btn d w" data-act="gdelask" data-id="${g.id}">🗑️ حذف المجموعة</button></div></div>`}
 async function deleteGroup(g){busyOn();let fail=0;
  try{const rs=DB.reports.filter(r=>r.groupId===g.id);const ps=(DB.pub||[]).filter(d=>d.groupId===g.id);
-  if(MODE==='cloud'){for(const r of rs){try{await DBX.collection('reports').doc(r.id).delete()}catch(e){fail++}}for(const d of ps){try{await DBX.collection('pub').doc(d.id).delete()}catch(e){fail++}}
+  if(MODE==='cloud'&&srv6()){await DBX.collection('groups').doc(g.id).delete()}
+  else if(MODE==='cloud'){const v=INV.find(x=>x.gid===g.id);if(v)try{await api('uninvite',{code:v.id})}catch(e){}
+   for(const r of rs){try{await DBX.collection('reports').doc(r.id).delete()}catch(e){fail++}}for(const d of ps){try{await DBX.collection('pub').doc(d.id).delete()}catch(e){fail++}}
    for(const a of (DB.accounts||[]).filter(a=>(a.groups||[]).includes(g.id))){const x=JSON.parse(JSON.stringify(a));x.groups=(x.groups||[]).filter(id=>id!==g.id);try{await DBX.collection('accounts').doc(x.id).set(clean(x))}catch(e){fail++}}
    if(!fail)await DBX.collection('groups').doc(g.id).delete()}
   if(!fail){DB.reports=DB.reports.filter(r=>r.groupId!==g.id);DB.pub=(DB.pub||[]).filter(d=>d.groupId!==g.id);DB.resp=(DB.resp||[]).filter(r=>r.gid!==g.id);(DB.accounts||[]).forEach(a=>a.groups=(a.groups||[]).filter(id=>id!==g.id));DB.groups=DB.groups.filter(x=>x.id!==g.id);if(MODE!=='cloud')save()}}
@@ -4005,7 +4010,7 @@ function vSignin(){const d=S.draft||(S.draft={phone:'',pw:''});
  <label class="f">رقم الجوال</label><input class="in" inputmode="tel" data-bind="phone" value="${esc(d.phone)}" placeholder="05xxxxxxxx">
  <label class="f">كلمة المرور</label><input class="in" type="password" data-bind="pw" value="${esc(d.pw)}" placeholder="٤ خانات فأكثر">
  <button class="btn w abtn" data-act="signin">دخول</button>
- <div class="alinks">${GAS?`<a href="#" data-act="go" data-to="forgot">نسيت كلمة المرور؟</a>`:''}<a href="#" data-act="go" data-to="signup">تسجيل مجموعة جديدة</a>${GAS?`<a href="#" data-act="go" data-to="join">الانضمام إلى مجموعة برمز دعوة</a>`:''}${orphanGroups().length?`<a href="#" data-act="go" data-to="claim">مجموعة مسجّلة سابقًا بلا حساب؟</a>`:''}${!hasAdmin()&&MODE!=='loading'?`<a href="#" data-act="go" data-to="adminsetup">إنشاء حساب المدير (أول مرة)</a>`:''}</div>
+ <div class="alinks">${GAS?`<a href="#" data-act="go" data-to="forgot">نسيت كلمة المرور؟</a>`:''}<a href="#" data-act="go" data-to="signup">تسجيل مجموعة جديدة</a>${GAS?`<a href="#" data-act="go" data-to="join">الانضمام إلى مجموعة برمز دعوة</a>`:''}${orphanGroups().length&&(!GAS||srv6())?`<a href="#" data-act="go" data-to="claim">مجموعة مسجّلة سابقًا بلا حساب؟</a>`:''}${!hasAdmin()&&MODE!=='loading'?`<a href="#" data-act="go" data-to="adminsetup">إنشاء حساب المدير (أول مرة)</a>`:''}</div>
  ${MODE==='local'?`<p class="sm mut" style="text-align:center;margin-top:12px">للتجربة: المدير 0500000000، والمشرفون 0500000001 إلى 0500000003، وكلمة المرور 1234 · <a href="#" data-act="reset" style="color:var(--mut)">إعادة البيانات</a></p>`:''}
  <p class="sm mut" style="text-align:center;margin-top:10px">${MODE==='cloud'&&!GAS?'الدخول هنا تنظيمي للتجربة، والحماية الكاملة في الموقع النهائي.':''}</p>
  <button class="lnk2" data-act="go" data-to="login">→ العودة للواجهة</button>`)}
@@ -4022,6 +4027,7 @@ function vSignup(){const d=S.draft||(S.draft={name:'',phone:'',pw:'',pw2:'',gnam
  <label class="f">المرحلة</label>${selF('stage',Object.entries(STAGES),d.stage,'اختر المرحلة',null,'setstage')}
  <label class="f">عدد طلاب المجموعة</label>${stepper('students',d.students,1)}
  <label class="f">المكان (اختياري)</label><input class="in" data-bind="place" value="${esc(d.place)}">
+ ${GAS&&CFG.newgroup?'<p class="sm mut">تنتظر المجموعة الجديدة موافقة المدير، وتتصفح الموقع حتى يوافق.</p>':''}
  <button class="btn g w abtn" data-act="register">إنشاء الحساب والمجموعة</button>
  <button class="lnk2" data-act="go" data-to="signin">→ لديّ حساب، تسجيل الدخول</button>`)}
 function vAdminSetup(){const d=S.draft||(S.draft={name:'',phone:'',pw:'',pw2:''});
@@ -4030,15 +4036,15 @@ function vAdminSetup(){const d=S.draft||(S.draft={name:'',phone:'',pw:'',pw2:''}
  <label class="f">رقم الجوال</label><input class="in" inputmode="tel" data-bind="phone" value="${esc(d.phone)}">${GAS?` <label class="f">البريد الإلكتروني <small class="mut" style="font-weight:400">(لاستعادة كلمة المرور)</small></label><input class="in" type="email" dir="ltr" inputmode="email" data-bind="email" value="${esc(d.email||'')}" placeholder="name@example.com">`:''}
  <label class="f">كلمة المرور</label><input class="in" type="password" data-bind="pw" value="${esc(d.pw)}">
  <label class="f">تأكيد كلمة المرور</label><input class="in" type="password" data-bind="pw2" value="${esc(d.pw2)}">
- <button class="btn w abtn" data-act=""mkadmin">إنشاء حساب المدير</button><button class="lnk2" data-act="go" data-to="signin">→ رجوع</button>`)}
+ <button class="btn w abtn" data-act="mkadmin">إنشاء حساب المدير</button><button class="lnk2" data-act="go" data-to="signin">→ رجوع</button>`)}
 function vClaim(){const d=S.draft||(S.draft={gid:'',name:'',phone:'',pw:'',pw2:''});const og=orphanGroups();
- return authShell('ربط مجموعة سابقة','للمجموعات التي سُجّلت قبل إضافة الدخول',`
+ return authShell('ربط مجموعة سابقة',GAS?'للمجموعات التي بلا مشرف، ويحتاج الربط موافقة المدير':'للمجموعات التي سُجّلت قبل إضافة الدخول',`
  <label class="f">المجموعة</label>${selF('gid',og.map(g=>[g.id,g.name+' — '+(g.supervisor||'')]),d.gid,'اختر المجموعة')}
  <label class="f">اسم المشرف</label><input class="in" data-bind="name" value="${esc(d.name)}">
  <label class="f">رقم الجوال</label><input class="in" inputmode="tel" data-bind="phone" value="${esc(d.phone)}">${GAS?` <label class="f">البريد الإلكتروني <small class="mut" style="font-weight:400">(لاستعادة كلمة المرور)</small></label><input class="in" type="email" dir="ltr" inputmode="email" data-bind="email" value="${esc(d.email||'')}" placeholder="name@example.com">`:''}
  <label class="f">كلمة المرور</label><input class="in" type="password" data-bind="pw" value="${esc(d.pw)}">
  <label class="f">تأكيد كلمة المرور</label><input class="in" type="password" data-bind="pw2" value="${esc(d.pw2)}">
- <button class="btn w abtn" data-act=""claim">ربط المجموعة بحسابي</button><button class="lnk2" data-act="go" data-to="signin">→ رجوع</button>`)}
+ <button class="btn w abtn" data-act="claim">ربط المجموعة بحسابي</button><button class="lnk2" data-act="go" data-to="signin">→ رجوع</button>`)}
 function vRoles(){const a=curAcc();if(!a)return vSignin();const r=rolesOf(a);
  return authShell('أهلًا '+esc(a.name),'اختر اللوحة التي تريد الدخول إليها',`<div class="llist">${r.map(x=>`<button class="lr" data-act="role" data-id="${x.id}"><span class="la ${x.id==='admin'?'adm':''}">${x.id==='admin'?ic('shield',18):esc(initial(x.label))}</span><span class="grow"><b>${esc(x.label)}</b><small>${esc(x.sub)}</small></span>${ic('chev',16)}</button>`).join('')}
  <button class="lr add" data-act="go" data-to="addgroup"><span class="la">${ic('plus',16)}</span><span class="grow"><b>إضافة مجموعة أخرى</b><small>تُربط بحسابك نفسه</small></span>${ic('chev',16)}</button>${GAS?`<button class="lr add" data-act="go" data-to="join"><span class="la">${ic('users',16)}</span><span class="grow"><b>الانضمام إلى مجموعة برمز دعوة</b><small>من مشرفها الرئيسي</small></span>${ic('chev',16)}</button>`:''}</div>
@@ -4056,16 +4062,17 @@ function vAddGroup(){const a=curAcc();if(!a)return vSignin();let d=S.draft;if(!d
 function pwOk(d){if(!/^\d{9,15}$/.test(normPhone(d.phone))){toast('اكتب رقم جوال صحيحًا');return false}if(GAS&&!okEmail(d.email)){toast('اكتب بريدًا إلكترونيًا صحيحًا');return false}if(String(d.pw||'').length<4){toast('كلمة المرور ٤ خانات فأكثر');return false}if(d.pw2!=null&&d.pw!==d.pw2){toast('كلمتا المرور غير متطابقتين');return false}return true}
 // ---------- الحسابات (الإصدار ٥): كلمة المرور، البريد، عدة مشرفين في المجموعة ----------
 let INV=[],CFG={};
+const srv6=()=>(CFG.v||0)>=6; // الخادم الإصدار ٦: حذف الحساب وموافقة المجموعة الجديدة. ما دونه تُخفى هذه الأزرار
 const PERMS=[['dom','تعديل الميادين'],['tab','تعديل الجداول'],['rep','إضافة التقارير']];
 const PERM_MSG={dom:'تعديل الميادين',tab:'تعديل الجداول',rep:'إضافة التقارير',main:'هذا الإجراء'};
 const okEmail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(e||'').trim());
 function roleIn(a,gid){if(!a||!(a.groups||[]).includes(gid))return null;if(a.admin)return{main:true};const p=(a.perms||{})[gid];return p||{main:true}}
 function myRole(){const u=me();if(!u)return null;if(u.role==='admin'||!GAS)return{main:true};return roleIn(curAcc(),u.groupId)||{main:true}}
 function canDo(k){const r=myRole();return !!(r&&!r.pending&&(r.main||(k!=='main'&&r[k])))}
-function noPerm(k){toast(myRole()&&myRole().pending?'انضمامك ينتظر موافقة المدير':'ليست لديك صلاحية '+PERM_MSG[k]+'، اطلبها من المشرف الرئيسي');try{if(GAS&&DBX&&DBX.pull)DBX.pull()}catch(e){}return false}
+function noPerm(k){toast(myRole()&&myRole().pending?(myRole().ask==='group'?'مجموعتك تنتظر موافقة المدير':'انضمامك ينتظر موافقة المدير'):'ليست لديك صلاحية '+PERM_MSG[k]+'، اطلبها من المشرف الرئيسي');try{if(GAS&&DBX&&DBX.pull)DBX.pull()}catch(e){}return false}
 const permOr=k=>canDo(k)||noPerm(k);
 const anyEdit=()=>canDo('tab')||canDo('dom')||canDo('rep');
-function roleTxt(r){if(!r)return'';if(r.main)return'المشرف الرئيسي';if(r.pending)return'ينتظر موافقة المدير';const p=PERMS.filter(([k])=>r[k]).map(x=>x[1]);return p.length?'مشرف: '+p.join('، '):'مطّلع'}
+function roleTxt(r){if(!r)return'';if(r.pending)return'ينتظر موافقة المدير';if(r.main)return'المشرف الرئيسي';const p=PERMS.filter(([k])=>r[k]).map(x=>x[1]);return p.length?'مشرف: '+p.join('، '):'مطّلع'}
 // يمنع الأزرار التي يعرف الموقع أنها خارج صلاحية المشرف (والخادم يمنع الباقي)
 function permGate(a,D){if(!GAS||S.view==='admin')return true;
  if(a==='newrep'||a==='editat')return permOr('rep');
@@ -4075,11 +4082,11 @@ function permGate(a,D){if(!GAS||S.view==='admin')return true;
 function members(gid){return (DB.accounts||[]).filter(a=>(a.groups||[]).includes(gid)).sort((x,y)=>(roleIn(y,gid).main?1:0)-(roleIn(x,gid).main?1:0)||String(x.name).localeCompare(String(y.name),'ar'))}
 function accNotes(){if(!GAS)return'';const a=curAcc();if(!a)return'';let h='';
  if(!a.email){let x=0;try{x=+localStorage.getItem('tz_mailx')||0}catch(e){}if(Date.now()-x>7*864e5)h+=`<div class="hmmail"><button class="grow" data-act="go" data-to="myacc">📧 <b>أرفق بريدك</b> لتستعيد كلمة المرور بنفسك</button><button class="x" data-act="hmmailx" aria-label="إغلاق">✕</button></div>`}
- const u=me();if(u&&u.role==='sup'){const r=roleIn(a,u.groupId);if(r&&!r.main)h+=`<div class="accn v"><span>👁️</span><div class="grow"><b>${r.pending?'انضمامك ينتظر موافقة المدير':'أنت '+(PERMS.some(([k])=>r[k])?'مشرف':'مطّلع')+' في هذه المجموعة'}</b><small>${r.pending?'ترى المجموعة الآن، وتستطيع التعديل بعد الموافقة وما يمنحك المشرف الرئيسي.':'صلاحياتك: '+(PERMS.filter(([k])=>r[k]).map(x=>x[1]).join('، ')||'العرض فقط')+'. يمنحك غيرها المشرف الرئيسي.'}</small></div></div>`}
+ const u=me();if(u&&u.role==='sup'){const r=roleIn(a,u.groupId);if(r&&(!r.main||r.pending))h+=`<div class="accn v"><span>${r.pending?'⏳':'👁️'}</span><div class="grow"><b>${r.pending?(r.ask==='group'?'مجموعتك الجديدة تنتظر موافقة المدير':r.ask==='claim'?'ربطك بالمجموعة ينتظر موافقة المدير':'انضمامك ينتظر موافقة المدير'):'أنت '+(PERMS.some(([k])=>r[k])?'مشرف':'مطّلع')+' في هذه المجموعة'}</b><small>${r.pending?r.main?'تتصفح الموقع الآن، وتبدأ التعديل وكتابة التقارير بعد الموافقة.':'ترى المجموعة الآن، وتستطيع التعديل بعد الموافقة وما يمنحك المشرف الرئيسي.':'صلاحياتك: '+(PERMS.filter(([k])=>r[k]).map(x=>x[1]).join('، ')||'العرض فقط')+'. يمنحك غيرها المشرف الرئيسي.'}</small></div></div>`}
  return h}
 const pwRule=p=>String(p||'').length>=4||(toast('كلمة المرور ٤ خانات فأكثر'),false);
 const fmtExp=t=>{try{return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{weekday:'long',day:'numeric',month:'long'}).format(new Date(t))}catch(e){return''}};
-function inviteMsg(v,g){return `السلام عليكم\nأدعوك للإشراف معي على مجموعة «${g.name}» في منصة وتزوّدوا.\n\n١. افتح الرابط:\n${location.origin+location.pathname}#join=${v.code||v.id}\n٢. اكتب اسمك ورقمك وبريدك وكلمة مرور.\n\nرمز الدعوة: ${v.code||v.id}\nصالح حتى ${fmtExp(v.exp)}.`}
+function inviteMsg(v,g){return `السلام عليكم\nأدعوك للإشراف ${S.view==='admingroup'?'':'معي '}على مجموعة «${g.name}» في منصة وتزوّدوا.\n\n١. افتح الرابط:\n${location.origin+location.pathname}#join=${v.code||v.id}\n٢. اكتب اسمك ورقمك وبريدك وكلمة مرور.\n\nرمز الدعوة: ${v.code||v.id}\nصالح حتى ${fmtExp(v.exp)}.`}
 
 // حسابي: الاسم والبريد وتغيير كلمة المرور
 function vMyAcc(){const a=curAcc();if(!a)return vSignin();let d=S.draft;if(!d||d._k!=='myacc')d=S.draft={_k:'myacc',name:a.name||'',email:a.email||'',old:'',pw:'',pw2:''};const u=me();
@@ -4097,19 +4104,24 @@ function vMyAcc(){const a=curAcc();if(!a)return vSignin();let d=S.draft;if(!d||d
  <button class="btn w" data-act="chpass">تغيير كلمة المرور</button></div>
  ${u&&u.role==='sup'?`<button class="btn l w" data-act="go" data-to="members">👥 مشرفو المجموعة</button>`:''}</div>`}
 
+const pendBtns=(g,id)=>`<button class="btn g s" data-act="mbapprove" data-g="${g}" data-id="${id}">موافقة</button><button class="btn l s red" data-act="mbrej" data-g="${g}" data-id="${id}">رفض</button>`;
+const hasMain=g=>(DB.accounts||[]).some(a=>(a.groups||[]).includes(g.id)&&(x=>x&&x.main&&!x.pending)(roleIn(a,g.id)));
+// رمز الدعوة: للمشرف الرئيسي في مجموعته، وللمدير في أي مجموعة
+function inviteBox(g){const v=INV.find(x=>x.gid===g.id&&x.exp>Date.now());const dg=`data-g="${g.id}"`;
+ return v?`<p class="sm">أرسل هذا الرمز لمن تريد أن يشرف ${S.view==='admingroup'?'على المجموعة':'معك'}. يصلح لأكثر من مشرف حتى ${esc(fmtExp(v.exp))}.</p><div class="invc" dir="ltr">${esc(v.id)}</div>
+  <div class="row" style="gap:8px"><button class="btn g grow" data-act="invsend" ${dg}>📤 إرسال الدعوة</button><button class="btn l grow" data-act="invcopy" ${dg}>📋 نسخ</button></div><button class="lnk2" data-act="invcancel" ${dg}>إلغاء الرمز</button>`
+  :`<p class="sm mut">ينشئ رمزًا من ستة أرقام يصلح أسبوعًا، يسجّل به المشرف الجديد بحسابه.</p><button class="btn g w" data-act="invnew" ${dg}>إنشاء رمز دعوة</button>`}
 // مشرفو المجموعة: الرئيسي يدعو ويمنح الصلاحيات ويزيل
 function memberRows(g,asAdm){const mine=S.acc;const iMain=asAdm||canDo('main');
  return members(g.id).map(a=>{const r=roleIn(a,g.id)||{};const self=a.id===mine;
   return `<div class="mbr"><div class="mbh"><span class="la ${r.main?'adm':''}">${esc(initial(a.name||'؟'))}</span><div class="grow"><b>${esc(a.name||a.id)}${self?' <small class="mut">(أنت)</small>':''}</b><small class="${r.pending?'pend':''}">${esc(roleTxt(r))}${asAdm?` · <span dir="ltr">${esc(a.id)}</span>`:''}</small></div></div>
   ${!r.main&&iMain&&!r.pending?`<div class="mbp">${PERMS.map(([k,l])=>`<label class="chk"><input type="checkbox" data-act="permtog" data-g="${g.id}" data-id="${a.id}" data-k="${k}" ${r[k]?'checked':''}> ${l}</label>`).join('')}</div>`:''}
-  <div class="mba">${asAdm&&r.pending?`<button class="btn g s" data-act="mbapprove" data-g="${g.id}" data-id="${a.id}">موافقة</button>`:''}${asAdm&&!r.main&&!r.pending?`<button class="btn l s" data-act="mbmain" data-g="${g.id}" data-id="${a.id}">اجعله الرئيسي</button>`:''}${(!r.main&&iMain&&!self)||(asAdm&&!self)?`<button class="btn l s red" data-act="mbrm" data-g="${g.id}" data-id="${a.id}">إزالة</button>`:''}${self&&!r.main&&!asAdm?`<button class="btn l s red" data-act="mbleave" data-g="${g.id}" data-id="${a.id}">مغادرة المجموعة</button>`:''}</div></div>`}).join('')||'<p class="sm mut">لا يوجد مشرف مرتبط بحساب.</p>'}
-function vMembers(){const g=myGroup();if(!g)return vHome();const iMain=canDo('main');const v=INV.find(x=>x.gid===g.id&&x.exp>Date.now());
+  <div class="mba">${asAdm&&r.pending?pendBtns(g.id,a.id):''}${asAdm&&!r.main&&!r.pending?`<button class="btn l s" data-act="mbmain" data-g="${g.id}" data-id="${a.id}">اجعله الرئيسي</button>`:''}${(!r.main&&iMain&&!self&&!(asAdm&&r.pending))||(asAdm&&!self&&!r.pending)?`<button class="btn l s red" data-act="mbrm" data-g="${g.id}" data-id="${a.id}">إزالة</button>`:''}${self&&!r.main&&!asAdm?`<button class="btn l s red" data-act="mbleave" data-g="${g.id}" data-id="${a.id}">مغادرة المجموعة</button>`:''}</div></div>`}).join('')||'<p class="sm mut">لا يوجد مشرف مرتبط بحساب.</p>'}
+function vMembers(){const g=myGroup();if(!g)return vHome();const iMain=canDo('main');
  return `${appBar('مشرفو المجموعة',g.name,'1')}<div class="wrap">
  <div class="card sec"><div class="sech">👥 المشرفون</div>${memberRows(g,false)}
  <p class="sm mut" style="margin-top:8px">المنضم برمز الدعوة «مطّلع» يرى فقط، حتى يمنحه المشرف الرئيسي صلاحية أو أكثر.</p></div>
- ${iMain?`<div class="card sec"><div class="sech">✉️ إضافة مشرفين آخرين</div>${v?`<p class="sm">أرسل هذا الرمز لمن تريد أن يشرف معك. يصلح لأكثر من مشرف حتى ${esc(fmtExp(v.exp))}.</p><div class="invc" dir="ltr">${esc(v.id)}</div>
-  <div class="row" style="gap:8px"><button class="btn g grow" data-act="invsend">📤 إرسال الدعوة</button><button class="btn l grow" data-act="invcopy">📋 نسخ</button></div><button class="lnk2" data-act="invcancel">إلغاء الرمز</button>`
-  :`<p class="sm mut">ينشئ رمزًا من ستة أرقام يصلح أسبوعًا، يسجّل به المشرف الجديد بحسابه.</p><button class="btn g w" data-act="invnew">إنشاء رمز دعوة</button>`}</div>`:''}</div>`}
+ ${iMain?`<div class="card sec"><div class="sech">✉️ إضافة مشرفين آخرين</div>${inviteBox(g)}</div>`:''}</div>`}
 
 // نسيت كلمة المرور
 function vForgot(){let d=S.draft;if(!d||d._k!=='forgot')d=S.draft={_k:'forgot',phone:'',code:'',pw:'',pw2:'',step:1};
@@ -4142,17 +4154,20 @@ function vJoin(){const a=curAcc();let d=S.draft;if(!d||d._k!=='join')d=S.draft={
 // المدير: الانضمام والحسابات
 function adminJoinCard(){if(!GAS)return'';const now=Date.now();const L=[];(DB.accounts||[]).forEach(a=>Object.entries(a.perms||{}).forEach(([gid,p])=>{if(p&&(p.pending||(p.joined&&now-p.joined<14*864e5))&&G(gid)&&(a.groups||[]).includes(gid))L.push({a,g:G(gid),p})}));
  L.sort((x,y)=>(y.p.pending?1:0)-(x.p.pending?1:0)||(y.p.joined||0)-(x.p.joined||0));
- return `<div class="card sec noprint" style="margin-top:12px"><div class="sech">👥 انضمام المشرفين إلى المجموعات</div>
- <label class="chk"><input type="checkbox" data-act="cfgappr" ${CFG.approval?'checked':''}> الانضمام برمز الدعوة يحتاج موافقتي</label>
- <p class="sm mut">${CFG.approval?'المنضم لا يعدّل شيئًا حتى توافق.':'ينضم المشرف مباشرة، ويظهر لك هنا، وتستطيع إزالته.'}</p>
- ${L.length?L.map(({a,g,p})=>`<div class="mbr"><div class="mbh"><span class="la">${esc(initial(a.name||'؟'))}</span><div class="grow"><b>${esc(a.name)}</b><small class="${p.pending?'pend':''}">${esc(g.name)} · ${p.pending?'ينتظر موافقتك':'انضم حديثًا'}</small></div></div><div class="mba">${p.pending?`<button class="btn g s" data-act="mbapprove" data-g="${g.id}" data-id="${a.id}">موافقة</button>`:''}<button class="btn l s red" data-act="mbrm" data-g="${g.id}" data-id="${a.id}">إزالة</button></div></div>`).join(''):'<p class="sm mut">لا انضمام جديد في آخر أسبوعين.</p>'}</div>`}
+ return `<div class="card sec noprint" style="margin-top:12px"><div class="sech">✅ الموافقات والانضمام</div>
+ <label class="chk"><input type="checkbox" data-act="cfgappr" ${CFG.approval?'checked':''}> المشرف الجديد يحتاج موافقتي</label>
+ <p class="sm mut">${CFG.approval?'من ينضم برمز دعوة لا يعدّل شيئًا حتى توافق.':'معطّلة: ينضم المشرف برمز الدعوة مباشرة، ويظهر لك هنا، وتستطيع إزالته.'}</p>
+ ${srv6()?`<label class="chk"><input type="checkbox" data-act="cfggrp" ${CFG.newgroup?'checked':''}> المجموعة الجديدة تحتاج موافقتي</label>
+ <p class="sm mut">${CFG.newgroup?'من يسجّل مجموعة جديدة يتصفح فقط حتى توافق.':'معطّلة: تعمل المجموعة الجديدة مباشرة بعد تسجيلها.'}</p>`:''}
+ ${L.length?L.map(({a,g,p})=>`<div class="mbr"><div class="mbh"><span class="la">${esc(initial(a.name||'؟'))}</span><div class="grow"><b>${esc(a.name)}</b><small class="${p.pending?'pend':''}">${esc(g.name)} · ${p.pending?(p.ask==='group'?'مجموعة جديدة تنتظر موافقتك':p.ask==='claim'?'يطلب ربط المجموعة بحسابه':'مشرف جديد ينتظر موافقتك'):'انضم حديثًا'}</small></div></div><div class="mba">${p.pending?pendBtns(g.id,a.id):`<button class="btn l s red" data-act="mbrm" data-g="${g.id}" data-id="${a.id}">إزالة</button>`}</div></div>`).join(''):'<p class="sm mut">لا انضمام جديد في آخر أسبوعين.</p>'}${noMainCard()}</div>`}
+function noMainCard(){const L=DB.groups.filter(g=>!hasMain(g)&&!members(g.id).some(a=>(roleIn(a,g.id)||{}).pending));return L.length?`<div class="sech" style="margin-top:12px">⚠️ مجموعات بلا مشرف رئيسي</div>${L.map(g=>`<div class="mbr"><div class="mbh"><div class="grow"><b>${esc(g.name)}</b></div><button class="btn l s" data-act="go" data-to="admingroup" data-id="${g.id}">فتح</button></div></div>`).join('')}`:''}
 function adminJoinBadge(){if(!GAS)return'';const now=Date.now();let p=0,n=0;(DB.accounts||[]).forEach(a=>Object.entries(a.perms||{}).forEach(([gid,x])=>{if(!x||!G(gid)||!(a.groups||[]).includes(gid))return;if(x.pending)p++;else if(x.joined&&now-x.joined<7*864e5)n++}));
- if(!p&&!n)return'';return `<div class="accn"><span>👥</span><div class="grow"><b>${p?an(p)+' ينتظر موافقتك':an(n)+' انضم حديثًا'}</b><small>مشرفون انضموا إلى المجموعات برمز دعوة</small></div><button class="btn s" data-act="go" data-to="accounts">عرض</button></div>`}
+ if(!p&&!n)return'';return `<div class="accn"><span>👥</span><div class="grow"><b>${p?an(p)+' ينتظر موافقتك':an(n)+' انضم حديثًا'}</b><small>${p?'مشرف جديد أو مجموعة جديدة':'مشرفون انضموا إلى المجموعات برمز دعوة'}</small></div><button class="btn s" data-act="go" data-to="accounts">عرض</button></div>`}
 function accRow(a){const gs=(a.groups||[]).map(gid=>G(gid)?esc(G(gid).name)+' <small class="mut">('+esc(roleTxt(roleIn(a,gid)))+')</small>':'').filter(Boolean).join('، ');
  return `<div class="mbr"><label class="chk" style="margin:0"><input type="checkbox" data-act="togadmin" data-id="${a.id}" ${a.admin?'checked':''}> <b>${esc(a.name)}</b> — <span dir="ltr">${esc(a.id)}</span></label>
  <div class="sm" style="margin:2px 0 6px">${gs||'<span class="mut">بلا مجموعة</span>'}</div>
  <div class="sm ${a.email?'':'mut'}">${a.email?'📧 <span dir="ltr">'+esc(a.email)+'</span>':'📧 لم يُضف بريدًا بعد'}</div>
- ${GAS&&a.id!==S.acc?`<div class="mba"><button class="btn l s" data-act="admreset" data-id="${a.id}">🔑 رمز إعادة تعيين كلمة المرور</button></div>`:''}</div>`}
+ ${GAS&&a.id!==S.acc?`<div class="mba"><button class="btn l s" data-act="admreset" data-id="${a.id}">🔑 رمز إعادة تعيين كلمة المرور</button>${srv6()&&!a.admin?`<button class="btn l s red" data-act="accdel" data-id="${a.id}">🗑️ حذف الحساب</button>`:''}</div>`:''}</div>`}
 
 async function accAct(a,D,el){const d=S.draft;
  switch(a){
@@ -4173,14 +4188,22 @@ async function accAct(a,D,el){const d=S.draft;
   try{const j=await api('join',p);if(j.tok)setTok(j.tok);await DBX.pull();const me_=ACC(acc?acc.id:p.phone);S.draft=null;
    toast(j.pending?'انضممت إلى «'+j.gname+'»، وتنتظر موافقة المدير':'انضممت إلى «'+j.gname+'»');if(me_){S.acc=me_.id;enterRole('g:'+j.gid)}else go('signin',{},true)}
   catch(e){toast(e.msg||'تعذّر الاتصال')}return true}
- case'invnew':case'invcancel':{const g=myGroup();if(!g||!permOr('main'))return true;
+ case'invnew':case'invcancel':{const g=D.g?G(D.g):myGroup();if(!g||!(S.view==='admingroup'||permOr('main')))return true;
   try{if(a==='invnew'){const j=await api('invite',{gid:g.id});INV=INV.filter(x=>x.gid!==g.id).concat([{id:j.code,gid:g.id,exp:j.exp}])}else{const v=INV.find(x=>x.gid===g.id);if(v)await api('uninvite',{code:v.id});INV=INV.filter(x=>x.gid!==g.id);toast('أُلغي الرمز')}rerender()}catch(e){toast(e.msg||'تعذّر الاتصال')}return true}
- case'invsend':case'invcopy':{const g=myGroup();const v=g&&INV.find(x=>x.gid===g.id);if(!v)return true;const t=inviteMsg(v,g);a==='invsend'?shrSendTxt(t):shrCopyTxt(t);return true}
+ case'invsend':case'invcopy':{const g=D.g?G(D.g):myGroup();const v=g&&INV.find(x=>x.gid===g.id);if(!v)return true;const t=inviteMsg(v,g);a==='invsend'?shrSendTxt(t):shrCopyTxt(t);return true}
  case'permtog':{const acc=ACC(D.id);const r=Object.assign({},roleIn(acc,D.g)||{});r[D.k]=el.checked;
   try{await api('setperm',{gid:D.g,id:D.id,perm:{dom:!!r.dom,tab:!!r.tab,rep:!!r.rep}});acc.perms=Object.assign({},acc.perms||{},{[D.g]:Object.assign({},(acc.perms||{})[D.g]||{},{dom:!!r.dom,tab:!!r.tab,rep:!!r.rep})});toast('حُفظت الصلاحية');DBX.pull()}catch(e){el.checked=!el.checked;toast(e.msg||'تعذّر الاتصال')}rerender();return true}
  case'mbrm':case'mbleave':{const acc=ACC(D.id);S.cfmP={g:D.g,id:D.id};askConfirm(a==='mbleave'?'مغادرة المجموعة؟ لن تراها بعد ذلك إلا بدعوة جديدة.':'إزالة '+esc(acc?acc.name:'')+' من مجموعة «'+esc((G(D.g)||{}).name||'')+'»؟','إزالة'.replace('إزالة',a==='mbleave'?'مغادرة':'إزالة'),'mbrmdo','إلغاء');return true}
  case'mbrmdo':{const p=S.cfmP;S.cfmP=null;document.querySelectorAll('.cfm').forEach(x=>x.remove());if(!p)return true;const self=p.id===S.acc;
   try{await api('rmmember',{gid:p.g,id:p.id});await DBX.pull();toast(self?'غادرت المجموعة':'أُزيل المشرف');if(self){const acc=curAcc();if(acc)afterSignin(acc)}else rerender()}catch(e){toast(e.msg||'تعذّر الاتصال')}return true}
+ case'mbrej':{const acc=ACC(D.id),p=acc&&roleIn(acc,D.g)||{};S.cfmP={g:D.g,id:D.id};const gn=esc((G(D.g)||{}).name||'');askConfirm(p.ask==='group'?'رفض مجموعة «'+gn+'»؟ تُحذف المجموعة، ويبقى حساب '+esc(acc?acc.name:'')+'.':'رفض طلب '+esc(acc?acc.name:'')+' في مجموعة «'+gn+'»؟','رفض','mbrejdo','إلغاء');return true}
+ case'mbrejdo':{const p=S.cfmP;S.cfmP=null;document.querySelectorAll('.cfm').forEach(x=>x.remove());if(!p)return true;
+  try{await api(srv6()?'reject':'rmmember',{gid:p.g,id:p.id});await DBX.pull();toast('رُفض الطلب');if(S.view==='admingroup'&&!G(p.g))go('admin',{},true);else rerender()}catch(e){toast(e.msg||'تعذّر الاتصال')}return true}
+ case'accdel':{const acc=ACC(D.id);if(!acc)return true;S.cfmP={id:D.id};const gs=(acc.groups||[]).map(G).filter(Boolean);const alone=gs.filter(g=>{const r=roleIn(acc,g.id);return r&&r.main});
+  askConfirm('حذف حساب '+esc(acc.name)+' نهائيًا؟ يخرج من جواله ولا يستطيع الدخول.'+(gs.length?'<br>تبقى مجموعاته وتقاريرها: '+gs.map(g=>'«'+esc(g.name)+'»').join('، ')+'.':'')+(alone.length?'<br>وتصير بلا مشرف رئيسي حتى تعيّن غيره: '+alone.map(g=>'«'+esc(g.name)+'»').join('، ')+'.':''),'حذف الحساب','accdeldo','إلغاء');return true}
+ case'accdeldo':{const p=S.cfmP;S.cfmP=null;document.querySelectorAll('.cfm').forEach(x=>x.remove());if(!p)return true;
+  try{await api('delacct',{id:p.id});await DBX.pull();toast('حُذف الحساب');rerender()}catch(e){toast(e.msg||'تعذّر الاتصال')}return true}
+ case'cfggrp':{try{await api('setcfg',{newgroup:el.checked});CFG.newgroup=el.checked;toast(el.checked?'صارت المجموعة الجديدة تحتاج موافقتك':'صارت المجموعة الجديدة تعمل مباشرة')}catch(e){el.checked=!el.checked;toast(e.msg||'تعذّر الاتصال')}rerender();return true}
  case'mbmain':{try{await api('setmain',{gid:D.g,id:D.id});await DBX.pull();toast('صار المشرف الرئيسي للمجموعة');rerender()}catch(e){toast(e.msg||'تعذّر الاتصال')}return true}
  case'mbapprove':{try{await api('approve',{gid:D.g,id:D.id});await DBX.pull();toast('تمت الموافقة');rerender()}catch(e){toast(e.msg||'تعذّر الاتصال')}return true}
  case'cfgappr':{try{await api('setcfg',{approval:el.checked});CFG.approval=el.checked;toast(el.checked?'صار الانضمام يحتاج موافقتك':'صار الانضمام مباشرًا')}catch(e){el.checked=!el.checked;toast(e.msg||'تعذّر الاتصال')}rerender();return true}
@@ -4189,6 +4212,8 @@ async function accAct(a,D,el){const d=S.draft;
  case'rcsend':shrSendTxt(S.rcT||'');return true;
  case'rccopy':shrCopyTxt(S.rcT||'');return true;
  }return false}
+// بعد ربط مجموعة بالحساب: نقرأ من الخادم هل تنتظر موافقة المدير، ثم ندخلها
+async function grpDone(id,gid,msg){if(GAS){try{await DBX.pull()}catch(e){}}S.acc=id;const r=roleIn(ACC(id),gid);toast(r&&r.pending?msg+'، وتنتظر موافقة المدير':msg);enterRole('g:'+gid)}
 async function authAct(a,D){const d=S.draft;
  switch(a){
  case'signin':{const ph=normPhone(d.phone);if(GAS){const r=await gasLogin(ph,await hashPw(ph,d.pw));if(r==='nouser')toast('الرقم غير مسجّل');else if(r==='badpass')toast('كلمة المرور غير صحيحة');else if(r==='ok'){const acc=ACC(ph);if(!acc){toast('تعذّر تحميل الحساب، حاول مرة أخرى');return true}S.draft=null;afterSignin(acc)}return true}const acc=ACC(ph);if(!acc){toast('الرقم غير مسجّل');return true}if(acc.pass!==await hashPw(ph,d.pw)){toast('كلمة المرور غير صحيحة');return true}S.draft=null;afterSignin(acc);return true}
@@ -4197,17 +4222,17 @@ async function authAct(a,D){const d=S.draft;
   const gid=uid();const ng={id:gid,supervisor:d.name.trim(),name:d.gname.trim(),stage:d.stage,students:d.students,place:d.place,domain:META.dist[d.stage][1][0][0],ys:'1-1',term:'1448-1'};
   if(!(await saveNewGroup(ng)))return true;
   if(!acc){acc={id:ph,name:d.name.trim(),pass:h,admin:false,groups:[],created:Date.now()};DB.accounts.push(acc)}acc.groups=[...new Set([...(acc.groups||[]),gid])];if(GAS&&okEmail(d.email))acc.email=d.email.trim().toLowerCase();
-  if(MODE==='cloud'){if(!(await saveAcc(acc)))return true}else save();S.draft=null;toast('أُنشئت المجموعة');S.acc=acc.id;enterRole('g:'+gid);return true}
+  if(MODE==='cloud'){if(!(await saveAcc(acc)))return true}else save();S.draft=null;await grpDone(acc.id,gid,'أُنشئت المجموعة');return true}
  case'mkadmin':{if(hasAdmin()){toast('حساب المدير موجود');return true}if(!d.name.trim()){toast('اكتب الاسم');return true}if(!pwOk(d))return true;const ph=normPhone(d.phone);const h=await hashPw(ph,d.pw);if(GAS&&S.acc!==ph){const r=await gasLogin(ph,h);if(r==='badpass'){toast('هذا الرقم مسجّل بكلمة مرور أخرى');return true}if(r==='err')return true}let acc=ACC(ph);
   if(acc&&!GAS&&acc.pass!==h){toast('هذا الرقم مسجّل بكلمة مرور أخرى');return true}if(!acc){acc={id:ph,name:d.name.trim(),pass:h,groups:[],created:Date.now()};DB.accounts.push(acc)}acc.admin=true;if(GAS&&okEmail(d.email))acc.email=d.email.trim().toLowerCase();
   if(MODE==='cloud')await saveAcc(acc);else save();S.draft=null;toast('أُنشئ حساب المدير');afterSignin(acc);return true}
  case'claim':{if(!d.gid){toast('اختر المجموعة');return true}if(!d.name.trim()){toast('اكتب الاسم');return true}if(!pwOk(d))return true;const ph=normPhone(d.phone);const h=await hashPw(ph,d.pw);if(GAS&&S.acc!==ph){const r=await gasLogin(ph,h);if(r==='badpass'){toast('هذا الرقم مسجّل بكلمة مرور أخرى');return true}if(r==='err')return true}let acc=ACC(ph);
   if(acc&&!GAS&&acc.pass!==h){toast('هذا الرقم مسجّل بكلمة مرور أخرى');return true}if(!acc){acc={id:ph,name:d.name.trim(),pass:h,admin:false,groups:[],created:Date.now()};DB.accounts.push(acc)}acc.groups=[...new Set([...(acc.groups||[]),d.gid])];if(GAS&&okEmail(d.email))acc.email=d.email.trim().toLowerCase();
-  if(MODE==='cloud')await saveAcc(acc);else save();S.draft=null;toast('رُبطت المجموعة بحسابك');afterSignin(acc);return true}
+  if(MODE==='cloud'){if(!(await saveAcc(acc)))return true}else save();S.draft=null;await grpDone(acc.id,d.gid,'رُبطت المجموعة بحسابك');return true}
  case'addgrp':{const acc=curAcc();if(!acc){toast('سجّل الدخول أولًا');return true}if(!d.gname.trim()){toast('اكتب اسم المجموعة');return true}
   const gid=uid();const ng={id:gid,supervisor:(d.sup||acc.name).trim(),name:d.gname.trim(),stage:d.stage,students:d.students,place:d.place,domain:META.dist[d.stage][1][0][0],ys:'1-1',term:'1448-1'};
   if(!(await saveNewGroup(ng)))return true;acc.groups=[...new Set([...(acc.groups||[]),gid])];
-  if(MODE==='cloud'){if(!(await saveAcc(acc)))return true}else save();S.draft=null;toast('أُنشئت المجموعة وأُضيفت لحسابك');enterRole('g:'+gid);return true}
+  if(MODE==='cloud'){if(!(await saveAcc(acc)))return true}else save();S.draft=null;await grpDone(acc.id,gid,'أُنشئت المجموعة وأُضيفت لحسابك');return true}
  case'role':enterRole(D.id);return true;
  case'switchrole':go('roles',{},true);return true;
  case'togadmin':{const acc=ACC(D.id);if(!acc)return true;if(acc.id===S.acc&&acc.admin){toast('لا تستطيع إلغاء صلاحيتك بنفسك');rerender();return true}acc.admin=!acc.admin;if(MODE==='cloud')await saveAcc(acc);else save();toast(acc.admin?'صار '+acc.name+' مديرًا':'أُلغيت صلاحية المدير');rerender();return true}
